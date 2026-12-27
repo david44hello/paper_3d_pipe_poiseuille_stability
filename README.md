@@ -10,11 +10,24 @@
 
 We prove the first rigorous nonlinear stability theorem with an explicit power-law threshold for 3D periodic Hagen–Poiseuille pipe flow (0, 0, 1 − r²) at high Reynolds number Re = ν⁻¹. For the incompressible Navier–Stokes equations in a unit-radius pipe of fixed axial period L_z > 0 with no-slip walls and constant axial pressure gradient (periodic perturbation pressure), we prove uniform-in-frequency resolvent bounds on non-zero axial modes in a half-plane of width c_*(ν/L_z)^{1/2} (universal c_* > 0), giving enhanced-dissipation semigroup decay at rate c_*(ν/L_z)^{1/2} up to an algebraic Re-prefactor. For all L_z > 0 and Re ≥ Re_0(L_z), real-valued solenoidal no-slip perturbations with ‖u_in‖_{H^3} ≤ ε_0(L_z) Re^{-135/32} yield unique global strong solutions (smooth for t > 0) whose perturbations stay small in L^∞ and decay exponentially, with non-zero axial modes decaying at rate c_*(L_z Re)^{-1/2} up to algebraic Re-prefactors. Real-valued solenoidal no-slip data with ‖u_in‖_{H^1} ≤ ε_1(L_z) Re^{-45/8} likewise yield global strong existence and exponential H^1 decay.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/main/lean
+
+**Partial Lean 4.35.0 formalization of Theorems 1.1–1.3 of version 2 of the paper** (3 compared statements in `lean/RegistryChallenge.lean` proved in `lean/RegistrySolution.lean` with no custom Lean axioms: 0 proved without external hypotheses and 3 proved conditional on explicit typed inputs — Theorems 1.1 and 1.3 are proved given named background hypotheses in `CWZ2023Inputs`, `LinearInputs`, and `LocalTheory`, while Theorem 1.2 is partial and also assumes remaining higher-order $H^3$ estimates from this paper's own proof in `HighInputs.ns_H3_remaining`; all external and remaining hypotheses are passed as explicit typed inputs and are not formalized in Lean). For all 3 compared statements, `lake comparator` checked that the proofs match the stated Lean theorems and `nanoda` 0.4.32 checked the exported proofs. Table 1, Remark 1.4, the non-axisymmetric part of Remark A.5, and Remark B.3(a) are outside the formalization.
+
+The [Lean README](lean/README.md) details all 3 compared statements, hypotheses, partial scope, and omissions. The [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md) index the individual declarations.
+
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pipe_poiseuille_stability/
+
 ## Contents
 
 - `paper/3d_pipe_poiseuille_stability_v2.pdf`: the paper (v2, 45 pages).
 - `paper/3d_pipe_poiseuille_stability_v2.tex`: its LaTeX source.
 - `paper/figures/fig1_pipe_phase_diagram.pdf, paper/figures/fig2_shear_flow_thresholds.pdf, paper/figures/fig3_frequency_regimes.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -22,6 +35,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Lean 4 files and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–now. All rights reserved (see `LICENSE`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -29,6 +43,7 @@ Earlier versions remain available at their tags.
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-25 19:53:04 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981595** (`2026-12-25 20:18:58 UTC`)
+- **`v2-lean`** — [`timestamps/v2-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2-lean/SHA256SUMS.txt) (247 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 20:05:32 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 20:05 UTC`)
 - **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 18:00:54 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981714** (`2026-12-26 18:16:39 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
