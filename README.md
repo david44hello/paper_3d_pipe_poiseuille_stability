@@ -1,9 +1,9 @@
 # Laminar 3D Periodic Pipe Flow Resists Turbulence Below a Power-Law Threshold at High Reynolds Number
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/HJXHM.JJGFK  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25664026  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25697063  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25639316
 
 ## Abstract
@@ -24,8 +24,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pip
 
 ## Contents
 
-- `paper/3d_pipe_poiseuille_stability_v2.pdf`: the paper (v2, 45 pages).
-- `paper/3d_pipe_poiseuille_stability_v2.tex`: its LaTeX source.
+- `paper/3d_pipe_poiseuille_stability_v3.pdf`: the paper (v3, 45 pages).
+- `paper/3d_pipe_poiseuille_stability_v3.tex`: its LaTeX source.
 - `paper/figures/fig1_pipe_phase_diagram.pdf, paper/figures/fig2_shear_flow_thresholds.pdf, paper/figures/fig3_frequency_regimes.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
