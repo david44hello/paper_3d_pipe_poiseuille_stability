@@ -47,7 +47,8 @@ We prove the first rigorous nonlinear stability theorem with an explicit power-l
 \item \textbf{2026-12-25, 19:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25639317}{doi:10.5281/zenodo.25639317} (latest \href{https://doi.org/10.5281/zenodo.25639316}{25639316}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v1}{GitHub v1}
 \item \textbf{2026-12-26, 18:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25664026}{doi:10.5281/zenodo.25664026} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v2}{GitHub v2}
 \item \textbf{2026-12-27, 20:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25697063}{doi:10.5281/zenodo.25697063} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v3}{GitHub v3}
-\item \textbf{2026-12-28, 10:50 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25713323}{doi:10.5281/zenodo.25713323} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v4}{GitHub v4}
+\item \textbf{2026-12-28, 11:01 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25713323}{doi:10.5281/zenodo.25713323} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v4}{GitHub v4}
+\item \textbf{2026-12-28, 21:40 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25730236}{doi:10.5281/zenodo.25730236} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v5}{GitHub v5}
 \end{itemize}}
 \footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -58,19 +59,19 @@ We prove the first rigorous nonlinear stability theorem with an explicit power-l
 \subsection{Background and the Transition Threshold Problem}
 Ever since Osborne Reynolds's pipe experiments in 1883~\cite{Reynolds1883}, a full theory of how smooth flow in a circular pipe turns turbulent has remained elusive. Analytical and numerical studies indicate that Hagen--Poiseuille flow is linearly stable at every Reynolds number~\cite{DrazinReid2004,MeseguerTrefethen2003,SchmidHenningson2001}. Even so, flow in real pipes switches abruptly to turbulence at moderate Reynolds numbers~\cite{Kerswell2005}. Reconciling linear stability with finite-amplitude instability in circular pipes and plane Couette channels is Problem~9 in Yudovich's \emph{Eleven great problems of mathematical hydrodynamics}~\cite{Yudovich2003}.
 
-Kelvin~\cite{Kelvin1887} proposed that the stability basin of a laminar shear flow shrinks as viscosity decreases. Trefethen, Trefethen, Reddy, and Driscoll~\cite{TTRD1993} linked this shrinking to non-normal transient growth. Bedrossian, Germain, and Masmoudi~\cite{BGM2017,BGM2019} then formulated the \emph{transition threshold problem} in PDE form: given a norm $\|\cdot\|_X$, we seek the smallest exponent $\beta = \beta(X) > 0$ such that
-\[
-\|u_{\mathrm{in}}\|_X \ll \mathrm{Re}^{-\beta} \implies \text{nonlinear stability}, \qquad
-\|u_{\mathrm{in}}\|_X \gg \mathrm{Re}^{-\beta} \implies \text{instability}.
-\]
-Asymptotics, experiments, and simulations suggest $\beta \in [1, 3/2]$ for circular pipe flow~\cite{Chapman2002,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. At low Reynolds numbers, up to $\mathrm{Re}_E \approx 81.5$, the energy method of Serrin~\cite{Serrin1959} and Joseph and Carmi~\cite{JosephCarmi1969} gives global stability for perturbations of arbitrary size. In~\cite{Goel2026} we extend this arbitrary-amplitude stability strictly past $\mathrm{Re}_E$ in periodic channels and pipes.
-
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig1_pipe_phase_diagram.pdf}
 \caption{Stability diagram in the $(\mathrm{Re}, \|u_{\mathrm{in}}\|_X)$ plane for 3D periodic Hagen--Poiseuille pipe flow (fixed axial period $L_z > 0$). Top: previous results gave global stability for all perturbation sizes at low Reynolds number ($\mathrm{Re} \le \mathrm{Re}_E \approx 81.5$~\cite{JosephCarmi1969,Serrin1959}, extended strictly past $\mathrm{Re}_E$ in~\cite{Goel2026}) and linear spectral stability at high $\mathrm{Re} \ge \mathrm{Re}_0(L_z)$~\cite{CWZ2023}, leaving the high-$\mathrm{Re}$ nonlinear basin open. Bottom: for $\nu = \mathrm{Re}^{-1} \in (0, \nu_0(L_z)]$, Theorems~\ref{thm:stability} and~\ref{thm:smooth} prove nonlinear stability for real-valued solenoidal no-slip perturbations below $\varepsilon_2(L_z)\,\mathrm{Re}^{-4}$ in $H^1$ and below $\varepsilon_3(L_z)\,\mathrm{Re}^{-173/48}$ in $H^3$. Below $\varepsilon_3(L_z)\,\mathrm{Re}^{-25/6}$ in $H^3$ (Theorem~\ref{thm:smooth}) and below $\varepsilon_1(L_z)\,\mathrm{Re}^{-45/8}$ in $H^1$ (Theorem~\ref{thm:H1}), the non-zero axial modes also decay at the faster rate from the start.}
 \label{fig:phase}
 \end{figure}
+
+Kelvin~\cite{Kelvin1887} proposed that the stability basin of a laminar shear flow shrinks as viscosity decreases. Trefethen, Trefethen, Reddy, and Driscoll~\cite{TTRD1993} linked this shrinking to non-normal transient growth and raised the question of the threshold exponent: how does the smallest amplitude that triggers turbulence scale with $\mathrm{Re}$? They conjectured that it is $O(\mathrm{Re}^{\gamma})$ for some $\gamma < -1$. Bedrossian, Germain, and Masmoudi~\cite{BGM2017,BGM2019} later stated this \emph{transition threshold problem} in PDE form: given a norm $\|\cdot\|_X$, we seek the smallest exponent $\beta = \beta(X) > 0$ such that
+\[
+\|u_{\mathrm{in}}\|_X \ll \mathrm{Re}^{-\beta} \implies \text{nonlinear stability}, \qquad
+\|u_{\mathrm{in}}\|_X \gg \mathrm{Re}^{-\beta} \implies \text{instability}.
+\]
+Asymptotics, experiments, and simulations suggest $\beta \in [1, 3/2]$ for circular pipe flow~\cite{AsenKreiss2006,CWZ2023,HofJuelMullin2003,PeixinhoMullin2007}. The tentative estimate of Trefethen et al.~\cite{TCHMMN2000}, which combined two sets of experiments with an earlier value $3/2$ of Chapman for the pipe, is $3/2 \pm 0.3$ in $L^2$. Chapman predicted the asymptotic exponents $1$ for plane Couette flow and $3/2$ for plane Poiseuille flow~\cite{Chapman2002}. His later value for the pipe is $1$; it is unpublished and is reported in~\cite[Section~7]{MeseguerTrefethen2003} and~\cite[Section~21]{TrefethenEmbree2005}. The minimal seed is the disturbance of smallest energy that triggers turbulence~\cite{PWK2012}. Marensi, Willis, and Kerswell~\cite{MWK2019} compute that its energy scales like $\mathrm{Re}^{-2.83}$, fitted for $3500 \le \mathrm{Re} \le 10^4$ in a periodic pipe five diameters long with constant mass flux. Since the energy is quadratic in the velocity, this is an exponent of about $1.4$ in $L^2$. At low Reynolds numbers, up to $\mathrm{Re}_E \approx 81.5$, the energy method of Serrin~\cite{Serrin1959} and Joseph and Carmi~\cite{JosephCarmi1969} gives global stability for perturbations of arbitrary size. In~\cite{Goel2026} we extend this arbitrary-amplitude stability strictly past $\mathrm{Re}_E$ in periodic channels and pipes.
 
 \begin{figure}[t!]
 \centering
@@ -79,7 +80,7 @@ Asymptotics, experiments, and simulations suggest $\beta \in [1, 3/2]$ for circu
 \label{fig:thresholds}
 \end{figure}
 
-At high Reynolds numbers, rigorous upper bounds on $\beta$ are now known for several flat and periodic shear flows. For three-dimensional plane Couette flow, Bedrossian, Germain, and Masmoudi~\cite{BGM2017} proved $\beta \le 3/2$ in high Sobolev spaces on $\mathbb{T}\times\mathbb{R}\times\mathbb{T}$, and Wei and Zhang~\cite{WeiZhang2021} improved this to $\beta \le 1$ in $H^2$. In a finite no-slip channel $\mathbb{T}\times[-1,1]\times\mathbb{T}$, Chen, Wei, and Zhang~\cite{CWZ2024Couette} proved $\beta \le 1$ in $H^2$ for Couette flow, and Chen, Ding, Lin, and Zhang~\cite{CDLZ2026} proved $\beta \le 7/4$ in $H^4$ for three-dimensional plane Poiseuille flow. Li, Wei, and Zhang~\cite{LWZ2020} also proved $\beta \le 7/4$ in $H^2$ for three-dimensional Kolmogorov flow.
+At high Reynolds numbers, rigorous upper bounds on $\beta$ are now known for several flat and periodic shear flows. For plane Couette flow in a no-slip channel, Kreiss, Lundbladh, and Henningson~\cite{KLH1994} and Liefvendahl and Kreiss~\cite{LiefvendahlKreiss2002} proved such bounds assuming resolvent estimates that they supported by numerical computation. For the flow without walls, Bedrossian, Germain, and Masmoudi proved $\beta \le 3/2$ in high Sobolev spaces~\cite{BGM2017} and $\beta \le 1$ for Gevrey data (see~\cite{BGM2019}) on $\mathbb{T}\times\mathbb{R}\times\mathbb{T}$, and Wei and Zhang~\cite{WeiZhang2021} improved the Sobolev bound to $\beta \le 1$ in $H^2$. In a finite no-slip channel $\mathbb{T}\times[-1,1]\times\mathbb{T}$, Chen, Wei, and Zhang~\cite{CWZ2024Couette} proved $\beta \le 1$ in $H^2$ for Couette flow, and Chen, Ding, Lin, and Zhang~\cite{CDLZ2026} proved $\beta \le 7/4$ in $H^4$ for three-dimensional plane Poiseuille flow. Li, Wei, and Zhang~\cite{LWZ2020} also proved $\beta \le 7/4$ in $H^2$ for three-dimensional Kolmogorov flow.
 
 We consider a periodic circular pipe of unit radius and axial period $L_z > 0$:
 \[
@@ -138,7 +139,7 @@ be the linearized pipe operator. We split $L^2_\sigma(\Omega_L) = H_0 \oplus H$ 
 (P_0 f)(x_h) := \frac{1}{L_z}\int_0^{L_z} f(x_h, z)\,dz, \qquad P_{\ne} := I - P_0.
 \]
 
-Specifically, in~\cite[Theorem~1.1]{CWZ2023} they proved that $m_0(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H_0})\}$ satisfies $m_0(\nu) \le -c\nu$ for small $\nu(L_z+1)$, and in~\cite[Sections~1 and~8.2]{CWZ2023} they proved the better bound $m_1(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H})\} \le -c(\nu/L_z)^{1/2}$. Uniform-in-frequency resolvent bounds for $(s - L_\nu|_H)^{-1}$, quantitative semigroup decay for $e^{t L_\nu}|_H$, and nonlinear stability are not treated there. Earlier, \AA s\'en and Kreiss~\cite{AsenKreiss2006} had proved two resolvent bounds for pipe flow in the unstable half-plane $\operatorname{Re} s \ge 0$. The resolvent norm is at most $C\,\mathrm{Re}$ in a part of the half-plane that excludes a neighborhood of $s = 0$, and this neighborhood grows with $\mathrm{Re}$~\cite[Theorem~3.1]{AsenKreiss2006}. On a single Fourier mode it is at most $C\,\mathrm{Re}^2$ in the whole half-plane if $|l|\,\mathrm{Re} \le 1/16$, $l^2 \ge 4\,\mathrm{Re}$, or $n^2 \ge 16\,|l|\,\mathrm{Re}$~\cite[Theorem~4.2]{AsenKreiss2006}. For a fixed period and large $\mathrm{Re}$, these conditions leave out the non-zero axial modes with $l^2 < 4\,\mathrm{Re}$ and $n^2 < 16\,|l|\,\mathrm{Re}$. They also recall that, by work of Kreiss, Lundbladh, and Henningson~\cite{KLH1994}, a resolvent bound by a power of $\mathrm{Re}$ in the whole unstable half-plane would imply nonlinear stability below a power of $\mathrm{Re}$. Although Wang and Xie~\cite{WangXie2022,WangXie2023} proved steady axisymmetric structural stability, no unconditional time-dependent nonlinear stability theorem with any finite exponent $\beta < \infty$ was known for general three-dimensional perturbations of pipe flow (Figures~\ref{fig:phase} and~\ref{fig:thresholds}, Table~\ref{tab:comparison}).
+Specifically, in~\cite[Theorem~1.1]{CWZ2023} they proved that $m_0(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H_0})\}$ satisfies $m_0(\nu) \le -c\nu$ for small $\nu(L_z+1)$, and in~\cite[Sections~1 and~8.2]{CWZ2023} they proved the better bound $m_1(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H})\} \le -c(\nu/L_z)^{1/2}$. Uniform-in-frequency resolvent bounds for $(s - L_\nu|_H)^{-1}$, quantitative semigroup decay for $e^{t L_\nu}|_H$, and nonlinear stability are not treated there. Earlier, \AA s\'en and Kreiss~\cite{AsenKreiss2006} had proved two resolvent bounds for pipe flow in the unstable half-plane $\operatorname{Re} s \ge 0$. The resolvent norm is at most $C\,\mathrm{Re}$ in a part of the half-plane that excludes a neighborhood of $s = 0$, and this neighborhood grows with $\mathrm{Re}$~\cite[Theorem~3.1]{AsenKreiss2006}. On a single Fourier mode it is at most $C\,\mathrm{Re}^2$ in the whole half-plane if $|l|\,\mathrm{Re} \le 1/16$, $l^2 \ge 4\,\mathrm{Re}$, or $n^2 \ge 16\,|l|\,\mathrm{Re}$~\cite[Theorem~4.2]{AsenKreiss2006}. The first condition holds for the mode with axial wavenumber $l=0$ and angular wavenumber $n=1$, for which computations indicate the largest transient growth~\cite[Section~5]{AsenKreiss2006}. For a fixed period and large $\mathrm{Re}$, these conditions leave out the non-zero axial modes with $l^2 < 4\,\mathrm{Re}$ and $n^2 < 16\,|l|\,\mathrm{Re}$. They also recall that, by work of Kreiss, Lundbladh, and Henningson~\cite{KLH1994}, a resolvent bound by a power of $\mathrm{Re}$ in the whole unstable half-plane would imply nonlinear stability below a power of $\mathrm{Re}$. Although Wang and Xie~\cite{WangXie2022,WangXie2023} proved steady axisymmetric structural stability, no unconditional time-dependent nonlinear stability theorem with any finite exponent $\beta < \infty$ was known for general three-dimensional perturbations of pipe flow (Figures~\ref{fig:phase} and~\ref{fig:thresholds}, Table~\ref{tab:comparison}).
 
 \subsection{Main Results}
 In this paper we prove uniform resolvent estimates, enhanced-dissipation semigroup decay, and the first nonlinear asymptotic stability theorems with explicit algebraic thresholds for three-dimensional periodic pipe flow.
@@ -245,7 +246,7 @@ then in addition, for all $t \ge 0$,
 \end{theorem}
 
 \begin{remark}[Scope and optimality]\label{rem:scope}
-Experiments and simulations point toward a sharper threshold $\beta \in [1, 3/2]$ for circular pipe flow~\cite{CWZ2023,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. Lowering the exponents $\beta \le 4$ in $H^1$ and $\beta \le 173/48$ in $H^3$ of Theorems~\ref{thm:stability} and~\ref{thm:smooth} toward $\beta \le 7/4$ or $\beta = 1$ is a natural open goal; we discuss the missing $H^{-1}$ resolvent and inviscid-damping tools in Section~\ref{sec:discussion}. We work at high Reynolds number $\nu \in (0, \nu_0(L_z)]$ for any fixed period $L_z > 0$, and we do not claim uniformity as $L_z \to \infty$ or sharpness of $\beta$.
+Experiments and simulations point toward a sharper threshold $\beta \in [1, 3/2]$ for circular pipe flow~\cite{CWZ2023,HofJuelMullin2003,PeixinhoMullin2007,TCHMMN2000}. Lowering the exponents $\beta \le 4$ in $H^1$ and $\beta \le 173/48$ in $H^3$ of Theorems~\ref{thm:stability} and~\ref{thm:smooth} toward $7/4$, and then toward this range, is a natural open goal; we discuss the missing $H^{-1}$ resolvent and inviscid-damping tools in Section~\ref{sec:discussion}. We work at high Reynolds number $\nu \in (0, \nu_0(L_z)]$ for any fixed period $L_z > 0$, and we do not claim uniformity as $L_z \to \infty$ or sharpness of $\beta$.
 \end{remark}
 
 \begin{remark}[How the four nonlinear theorems fit together]\label{rem:three}
@@ -881,13 +882,15 @@ We have proved the first rigorous nonlinear stability bounds with explicit power
 
 Theorems~\ref{thm:stability} and~\ref{thm:smooth} give $\beta \le 4$ in $H^1$ and $\beta \le 173/48$ in $H^3$, with decay at the viscous rate. The exponents $\beta \le 25/6$ in $H^3$ and $\beta \le 45/8$ in $H^1$, with the faster decay of the non-zero axial modes from the start, reflect where the linear method of Sections~\ref{sec:prelim}--\ref{sec:spacetime} stops. In Section~\ref{sec:prelim}, we map the forcing $f_{\ne}$ to $(F_1, F_2)$ with two spatial derivatives so that we can apply the $L^2$-level $(W_1, U)$ resolvent bounds of Chen, Wei, and Zhang~\cite{CWZ2023}. That $H^2$ derivative cost flows through the Stokes hierarchy into the leading product $\|v\|_{L^\infty_t L^\infty}\|v\|_{L^2_t H^3} \lesssim \nu^{-135/32} X^2$. Likewise, the semigroup prefactor $\nu^{-33/16}$ in Theorem~\ref{thm:linear}(ii) comes from the one-step Stokes parametrix that trades two spatial derivatives for inverse powers of $\nu$.
 
-Closing the gap to the physical scaling in Yudovich's Problem~9~\cite{Yudovich2003} and pipe experiments~\cite{HofJuelMullin2003,PeixinhoMullin2007} raises four concrete problems.
+Our results leave a gap to the exponents seen in pipe experiments~\cite{HofJuelMullin2003,PeixinhoMullin2007}. In the context of Yudovich's Problem~9~\cite{Yudovich2003}, this gap raises four concrete problems.
 
-\begin{conjecture}[Optimal transition threshold in $H^2$]\label{conj:threshold}
-For every fixed period $L_z > 0$, the transition threshold of three-dimensional periodic Hagen--Poiseuille pipe flow in $H^2(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L)$ is $\beta(H^2) = 1$.
-\end{conjecture}
+\begin{question}[Optimal transition threshold in $H^2$]\label{oq:threshold}
+For every fixed period $L_z > 0$, does the transition threshold of three-dimensional periodic Hagen--Poiseuille pipe flow in $H^2(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L)$ satisfy $\beta(H^2) = 1$?
+\end{question}
 
-\noindent Chen, Wei, and Zhang~\cite[Section~1]{CWZ2023} attribute the conjecture $\beta \le 1$ for pipe flow to Trefethen et al.~\cite{TTRD1993}, and Ma~\cite{Ma2026} posed the problem in $H^2$ at a fixed period. As a first step, weak-type ($H^{-1}$) resolvent bounds and linear inviscid damping for the cylindrical $(W, U)$ system should lower the sufficient exponent for smooth data from $173/48$ to $7/4$, as in 3D plane Poiseuille flow~\cite{CDLZ2026}. To avoid taking two derivatives on $f_{\ne}$, one needs a cylindrical analogue of the $H^{-1}$ Orr--Sommerfeld resolvent bounds near the critical layer $|r - r_0| \lesssim \delta$ in~\cite[Proposition~4.3]{CWZ2023} (cf.\ \cite[Sections~2--4]{CDLZ2026}). Both laboratory threshold scalings~\cite{HofJuelMullin2003,PeixinhoMullin2007} and the plane Couette theorem~\cite{CWZ2024Couette} point toward $\beta = 1$ as the sharp Sobolev exponent.
+\noindent Chapman predicted the exponent $1$ for the pipe, for amplitudes in $L^2$, by an asymptotic analysis. The analysis is unpublished, and the exponent is reported in~\cite[Section~7]{MeseguerTrefethen2003} and~\cite[Section~21]{TrefethenEmbree2005}. Earlier versions of this paper conjectured that $\beta(H^2) = 1$, and Ma~\cite{Ma2026} posed the problem in $H^2$ at a fixed period. If stability means that the solution stays close to the laminar flow in $L^2$ for all times, then lift-up, by which a weak streamwise roll creates a much larger streak, gives $\beta(H^2) \ge 1$~\cite[Proposition~4.1]{GoelRadial2026}. The bound $\beta(H^2) \le 1$ is open. Its analogue holds for plane Couette flow in a finite channel~\cite{CWZ2024Couette}. Trefethen et al.~\cite{TTRD1993} conjectured a threshold amplitude $O(\mathrm{Re}^{\gamma})$ for some $\gamma < -1$, that is, $\beta > 1$, for linearly stable shear flows, which earlier versions of this paper wrongly reported as $\beta \le 1$. The other evidence is mixed. In experiments, impulsive jets give the exponent $1$~\cite{HofJuelMullin2003,PeixinhoMullin2007}, and push-pull disturbances give $1.3$ or $1.5$, depending on their orientation~\cite{PeixinhoMullin2007}. The critical energies computed in~\cite{MWK2019} give about $1.4$ in $L^2$ for the minimal seed, $1.1$ to $1.2$ for random disturbances, and $1.0$ for turbulent snapshots. The random disturbances are drawn from the same finite set of modes at every $\mathrm{Re}$, so their $H^2$ and $L^2$ norms differ by a bounded factor, and their power would speak against $\beta(H^2) = 1$ if it persisted as $\mathrm{Re} \to \infty$. The minimal seed may become finer as $\mathrm{Re}$ grows, and then its exponent in $H^2$ may be smaller than in $L^2$. However, the fits in~\cite{MWK2019} stop at $\mathrm{Re} = 10^4$, and the experiments of~\cite{HofJuelMullin2003} at $1.8 \cdot 10^4$. At such Reynolds numbers, earlier simulations and Chapman's theory both suggest exponents above $1$. Trefethen and Embree suggest that the disturbances of~\cite{HofJuelMullin2003}, which gave $1$, were perhaps not close enough to optimal, and the later results of~\cite{MWK2019,PeixinhoMullin2007} fit this. The theory approaches its limiting exponents only for $\mathrm{Re}$ of order $10^6$ or more~\cite[Section~21]{TrefethenEmbree2005}. So the present evidence does not decide between $\beta(H^2) = 1$ and a larger value.
+
+As a first step toward a smaller exponent, weak-type ($H^{-1}$) resolvent bounds and linear inviscid damping for the cylindrical $(W, U)$ system should lower the sufficient exponent for smooth data from $173/48$ to $7/4$, as in 3D plane Poiseuille flow~\cite{CDLZ2026}. To avoid taking two derivatives on $f_{\ne}$, one needs a cylindrical analogue of the $H^{-1}$ Orr--Sommerfeld resolvent bounds near the critical layer $|r - r_0| \lesssim \delta$ in~\cite[Proposition~4.3]{CWZ2023} (cf.\ \cite[Sections~2--4]{CDLZ2026}).
 
 \begin{conjecture}[Sharp enhanced-dissipation semigroup prefactor]\label{conj:semigroup}
 For every fixed $L_z > 0$ and $\nu \in (0, \nu_0(L_z)]$, the linearized pipe semigroup on $H$ satisfies
@@ -903,13 +906,13 @@ which would improve the $\nu^{-33/16}$ factor in Theorem~\ref{thm:linear}(ii).
 How do the optimal exponent $\beta$ and the constants in the enhanced decay estimates depend on $L_z$ as $L_z \to \infty$, and what is the optimal exponent in the infinite pipe $D \times \mathbb{R}$?
 \end{question}
 
-\noindent Real pipe transition proceeds through localized turbulent puffs and slugs in long pipes where $L_z$ grows with $\mathrm{Re}$~\cite{Kerswell2005}. In our proof, the spectral margin $\mu = c_*(\nu/L_z)^{1/2}$ degenerates as $L_z \to \infty$. A sufficient radius that does not depend on the length is now known. In~\cite[Theorem~1.2]{GoelEnergy2026}, which builds on estimates of the present paper, we prove that at high Reynolds number all real-valued solenoidal no-slip data with $\|u_{\mathrm{in}}\|_{H^1} \le c\,\mathrm{Re}^{-4}$ return to Hagen--Poiseuille flow, with one absolute constant $c > 0$ for all periods $L_z \ge 1$ and for the infinite pipe. For waves of length comparable to $\mathrm{Re}$ or longer, that proof uses computer-assisted results of Chandler~\cite{Chandler2026}. The norm there is not divided by the length, so this radius limits the disturbance as a whole. The optimal exponent remains open for long periods and for the infinite pipe, and so does the $L_z$-dependence of the enhanced decay.
+\noindent Real pipe transition proceeds through localized turbulent puffs and slugs in pipes many diameters long~\cite{Kerswell2005}. In our proof, the spectral margin $\mu = c_*(\nu/L_z)^{1/2}$ degenerates as $L_z \to \infty$. A sufficient radius that does not depend on the length is now known. In~\cite[Theorem~1.2]{GoelEnergy2026}, which builds on estimates of the present paper, we prove that at high Reynolds number all real-valued solenoidal no-slip data with $\|u_{\mathrm{in}}\|_{H^1} \le c\,\mathrm{Re}^{-4}$ return to Hagen--Poiseuille flow, with one absolute constant $c > 0$ for all periods $L_z \ge 1$ and for the infinite pipe. For waves of length comparable to $\mathrm{Re}$ or longer, that proof uses computer-assisted results of Chandler~\cite{Chandler2026}. The norm there is not divided by the length, so this radius limits the disturbance as a whole. The optimal exponent remains open for long periods and for the infinite pipe, and so does the $L_z$-dependence of the enhanced decay.
 
-\begin{question}[Finite-amplitude instability below the threshold]\label{oq:instability}
+\begin{question}[Finite-amplitude instability]\label{oq:instability}
 For some $1 < \beta' < 3/2$ and in suitable norms, do there exist perturbations $u_{\mathrm{in}}$ with $\|u_{\mathrm{in}}\|_X \le \mathrm{Re}^{-\beta'}$ whose 3D Navier--Stokes solutions leave a fixed neighborhood of Hagen--Poiseuille flow at high Reynolds number? For $\beta' < 1$, are there such solutions that do not return to it?
 \end{question}
 
-\noindent For $\beta' < 1$ a temporary departure needs no dependence on $z$. Lift-up turns a streamwise roll of size of order $\mathrm{Re}^{-1}$ into a streak whose size does not depend on $\mathrm{Re}$, at a time of order $\mathrm{Re}$, and the flow then returns to Hagen--Poiseuille flow. Ma~\cite{Ma2026} pointed out this excursion. A short proof, for smooth data of size $C_m\mathrm{Re}^{-1}$ in every $H^m$ and with the departure measured in $L^2$, is in~\cite[Proposition~4.1]{GoelRadial2026}. Since these solutions decay, they do not show a transition to turbulence. Proving nonlinear instability from below to match the upper stability threshold remains open for both 3D plane Poiseuille and pipe Poiseuille flows, and lies at the core of Yudovich's Problem~9~\cite{Yudovich2003}.
+\noindent For $\beta' > 1$, data measured in $H^2$, and a departure measured in $L^2$, such solutions would answer Open Question~\ref{oq:threshold} in the negative. For $\beta' < 1$ a temporary departure needs no dependence on $z$. Lift-up turns a streamwise roll of size of order $\mathrm{Re}^{-1}$ into a streak whose size does not depend on $\mathrm{Re}$, at a time of order $\mathrm{Re}$, and the flow then returns to Hagen--Poiseuille flow. Ma~\cite{Ma2026} pointed out this excursion. A short proof, for smooth data of size $C_m\mathrm{Re}^{-1}$ in every $H^m$ and with the departure measured in $L^2$, is in~\cite[Proposition~4.1]{GoelRadial2026}. Since these solutions decay, they do not show a transition to turbulence. Proving nonlinear instability from below to match the upper stability threshold remains open for both 3D plane Poiseuille and pipe Poiseuille flows, and lies at the core of Yudovich's Problem~9~\cite{Yudovich2003}.
 
 
 \appendix
@@ -2553,10 +2556,20 @@ T.~Li, D.~Wei, and Z.~Zhang,
 \emph{Pseudospectral bound and transition threshold for the 3D Kolmogorov flow},
 Comm.\ Pure Appl.\ Math.\ \textbf{73} (2020), no.~3, 465--557.
 
+\bibitem{LiefvendahlKreiss2002}
+M.~Liefvendahl and G.~Kreiss,
+\emph{Bounds for the threshold amplitude for plane Couette flow},
+J.\ Nonlinear Math.\ Phys.\ \textbf{9} (2002), no.~3, 311--324 (arXiv:math/0302028).
+
 \bibitem{Ma2026}
 Y.~Ma,
 \emph{The transition threshold of Hagen--Poiseuille pipe flow: prove or disprove that perturbations of size $o(1/\mathrm{Re})$ in $H^2$ do not trigger transition},
 Physics Commons, problem PC-90746, December 2026; \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5778}{GitHub issue 5778}
+
+\bibitem{MWK2019}
+E.~Marensi, A.~P.~Willis, and R.~R.~Kerswell,
+\emph{Stabilisation and drag reduction of pipe flows by flattening the base profile},
+J.\ Fluid Mech.\ \textbf{863} (2019), 850--875 (arXiv:1806.05693).
 
 \bibitem{MeseguerTrefethen2003}
 A.~Meseguer and L.~N.~Trefethen,
@@ -2567,6 +2580,11 @@ J.\ Comput.\ Phys.\ \textbf{186} (2003), no.~1, 178--197.
 J.~Peixinho and T.~Mullin,
 \emph{Finite-amplitude thresholds for transition in pipe flow},
 J.\ Fluid Mech.\ \textbf{582} (2007), 169--178.
+
+\bibitem{PWK2012}
+C.~C.~T.~Pringle, A.~P.~Willis, and R.~R.~Kerswell,
+\emph{Minimal seeds for shear flow turbulence: using nonlinear transient growth to touch the edge of chaos},
+J.\ Fluid Mech.\ \textbf{702} (2012), 415--443 (arXiv:1109.2459).
 
 \bibitem{Reynolds1883}
 O.~Reynolds,
@@ -2593,6 +2611,16 @@ Arch.\ Ration.\ Mech.\ Anal.\ \textbf{3} (1959), 1--13.
 R.~Temam,
 \emph{Navier--Stokes Equations: Theory and Numerical Analysis},
 reprint of the 1984 edition, AMS Chelsea Publishing, Providence, RI, 2001.
+
+\bibitem{TCHMMN2000}
+L.~N.~Trefethen, S.~J.~Chapman, D.~S.~Henningson, \'A.~Meseguer, T.~Mullin, and F.~T.~M.~Nieuwstadt,
+\emph{Threshold amplitudes for transition to turbulence in a pipe},
+Report NA~00/17, Oxford University Computing Laboratory, 2000 (arXiv:physics/0007092).
+
+\bibitem{TrefethenEmbree2005}
+L.~N.~Trefethen and M.~Embree,
+\emph{Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators},
+Princeton University Press, Princeton, 2005.
 
 \bibitem{TTRD1993}
 L.~N.~Trefethen, A.~E.~Trefethen, S.~C.~Reddy, and T.~A.~Driscoll,

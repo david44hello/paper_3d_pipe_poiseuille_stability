@@ -1,10 +1,11 @@
 # Laminar 3D Periodic Pipe Flow Resists Turbulence Below a Power-Law Threshold at High Reynolds Number
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-28)  
+**Version:** `v5` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/HJXHM.JJGFK  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25713323  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25639316
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25730236  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25639316  
+**Hexagon Math:** https://hexagonmath.org/2612.09807
 
 ## Abstract
 
@@ -22,14 +23,14 @@ Lean 4.35.0 and nanoda 0.4.32 checked the proofs. The `lake comparator` command 
 
 The [Lean README](lean/README.md) details all 5 compared statements, hypotheses, and omissions. The [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md) index the individual declarations.
 
-Theorem numbers as in version 4 of the paper.
+Theorem numbers as in version 5 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pipe_poiseuille_stability/
 
 ## Contents
 
-- `paper/3d_pipe_poiseuille_stability_v4.pdf`: the paper (v4, 55 pages).
-- `paper/3d_pipe_poiseuille_stability_v4.tex`: its LaTeX source.
+- `paper/3d_pipe_poiseuille_stability_v5.pdf`: the paper (v5, 56 pages).
+- `paper/3d_pipe_poiseuille_stability_v5.tex`: its LaTeX source.
 - `paper/figures/fig1_pipe_phase_diagram.pdf, paper/figures/fig2_shear_flow_thresholds.pdf, paper/figures/fig3_frequency_regimes.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
