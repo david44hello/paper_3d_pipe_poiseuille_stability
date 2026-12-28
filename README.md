@@ -1,14 +1,14 @@
 # Laminar 3D Periodic Pipe Flow Resists Turbulence Below a Power-Law Threshold at High Reynolds Number
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-27)  
+**Version:** `v4` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/HJXHM.JJGFK  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25697063  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25713323  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25639316
 
 ## Abstract
 
-We prove the first rigorous nonlinear stability theorem with an explicit power-law threshold for 3D periodic Hagen–Poiseuille pipe flow (0, 0, 1 − r²) at high Reynolds number Re = ν⁻¹. For the incompressible Navier–Stokes equations in a unit-radius pipe of fixed axial period L_z > 0 with no-slip walls and constant axial pressure gradient (periodic perturbation pressure), we prove uniform-in-frequency resolvent bounds on non-zero axial modes in a half-plane of width c_*(ν/L_z)^{1/2} (universal c_* > 0), giving enhanced-dissipation semigroup decay at rate c_*(ν/L_z)^{1/2} up to an algebraic Re-prefactor. For all L_z > 0 and Re ≥ Re_0(L_z), real-valued solenoidal no-slip perturbations with ‖u_in‖_{H^3} ≤ ε_0(L_z) Re^{-135/32} yield unique global strong solutions (smooth for t > 0) whose perturbations stay small in L^∞ and decay exponentially, with non-zero axial modes decaying at rate c_*(L_z Re)^{-1/2} up to algebraic Re-prefactors. Real-valued solenoidal no-slip data with ‖u_in‖_{H^1} ≤ ε_1(L_z) Re^{-45/8} likewise yield global strong existence and exponential H^1 decay.
+We prove the first rigorous nonlinear stability theorem with an explicit power-law threshold for 3D periodic Hagen–Poiseuille pipe flow (0, 0, 1 − r²) at high Reynolds number Re = ν⁻¹. For the incompressible Navier–Stokes equations in a unit-radius pipe of fixed axial period L_z > 0 with no-slip walls and constant axial pressure gradient (periodic perturbation pressure), we prove uniform-in-frequency resolvent bounds on non-zero axial modes in a half-plane of width c_*(ν/L_z)^{1/2} (universal c_* > 0), giving enhanced-dissipation semigroup decay at rate c_*(ν/L_z)^{1/2} up to an algebraic Re-prefactor. For all L_z > 0 and Re ≥ Re_0(L_z), real-valued solenoidal no-slip perturbations with ‖u_in‖_{H^1} ≤ ε_2(L_z) Re^{-4} or ‖u_in‖_{H^3} ≤ ε_3(L_z) Re^{-173/48} yield unique global strong solutions that decay exponentially in H^1 at rate c/Re. If ‖u_in‖_{H^3} ≤ ε_3(L_z) Re^{-25/6} or ‖u_in‖_{H^1} ≤ ε_1(L_z) Re^{-45/8}, the non-zero axial modes decay at the faster rate c_*(L_z Re)^{-1/2} up to algebraic Re-prefactors. If ‖u_in‖_{H^3} ≤ ε_0(L_z) Re^{-135/32}, the perturbations also stay small in L^∞.
 
 ## Lean 4 Verification
 
@@ -28,8 +28,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pip
 
 ## Contents
 
-- `paper/3d_pipe_poiseuille_stability_v3.pdf`: the paper (v3, 45 pages).
-- `paper/3d_pipe_poiseuille_stability_v3.tex`: its LaTeX source.
+- `paper/3d_pipe_poiseuille_stability_v4.pdf`: the paper (v4, 55 pages).
+- `paper/3d_pipe_poiseuille_stability_v4.tex`: its LaTeX source.
 - `paper/figures/fig1_pipe_phase_diagram.pdf, paper/figures/fig2_shear_flow_thresholds.pdf, paper/figures/fig3_frequency_regimes.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
@@ -39,7 +39,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 files and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–now. All rights reserved (see `LICENSE`).
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

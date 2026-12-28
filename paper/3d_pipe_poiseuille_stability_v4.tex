@@ -40,13 +40,14 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove the first rigorous nonlinear stability theorem with an explicit power-law threshold for 3D periodic Hagen--Poiseuille pipe flow $(0,0,1-r^2)$ at high Reynolds number $\mathrm{Re} = \nu^{-1}$. For the incompressible Navier--Stokes equations in a unit-radius pipe of fixed axial period $L_z > 0$ with no-slip walls and constant axial pressure gradient (periodic perturbation pressure), we prove uniform-in-frequency resolvent bounds on non-zero axial modes in a half-plane of width $c_*(\nu/L_z)^{1/2}$ (universal $c_* > 0$), giving enhanced-dissipation semigroup decay at rate $c_*(\nu/L_z)^{1/2}$ up to an algebraic $\mathrm{Re}$-prefactor. For all $L_z > 0$ and $\mathrm{Re} \ge \mathrm{Re}_0(L_z)$, real-valued solenoidal no-slip perturbations with $\|u_{\mathrm{in}}\|_{H^3} \le \varepsilon_0(L_z)\,\mathrm{Re}^{-135/32}$ yield unique global strong solutions (smooth for $t > 0$) whose perturbations stay small in $L^\infty$ and decay exponentially, with non-zero axial modes decaying at rate $c_*(L_z\mathrm{Re})^{-1/2}$ up to algebraic $\mathrm{Re}$-prefactors. Real-valued solenoidal no-slip data with $\|u_{\mathrm{in}}\|_{H^1} \le \varepsilon_1(L_z)\,\mathrm{Re}^{-45/8}$ likewise yield global strong existence and exponential $H^1$ decay.\footnotemark[2]
+We prove the first rigorous nonlinear stability theorem with an explicit power-law threshold for 3D periodic Hagen--Poiseuille pipe flow $(0,0,1-r^2)$ at high Reynolds number $\mathrm{Re} = \nu^{-1}$. For the incompressible Navier--Stokes equations in a unit-radius pipe of fixed axial period $L_z > 0$ with no-slip walls and constant axial pressure gradient (periodic perturbation pressure), we prove uniform-in-frequency resolvent bounds on non-zero axial modes in a half-plane of width $c_*(\nu/L_z)^{1/2}$ (universal $c_* > 0$), giving enhanced-dissipation semigroup decay at rate $c_*(\nu/L_z)^{1/2}$ up to an algebraic $\mathrm{Re}$-prefactor. For all $L_z > 0$ and $\mathrm{Re} \ge \mathrm{Re}_0(L_z)$, real-valued solenoidal no-slip perturbations with $\|u_{\mathrm{in}}\|_{H^1} \le \varepsilon_2(L_z)\,\mathrm{Re}^{-4}$ or $\|u_{\mathrm{in}}\|_{H^3} \le \varepsilon_3(L_z)\,\mathrm{Re}^{-173/48}$ yield unique global strong solutions that decay exponentially in $H^1$ at rate $c/\mathrm{Re}$. If $\|u_{\mathrm{in}}\|_{H^3} \le \varepsilon_3(L_z)\,\mathrm{Re}^{-25/6}$ or $\|u_{\mathrm{in}}\|_{H^1} \le \varepsilon_1(L_z)\,\mathrm{Re}^{-45/8}$, the non-zero axial modes decay at the faster rate $c_*(L_z\mathrm{Re})^{-1/2}$ up to algebraic $\mathrm{Re}$-prefactors. If $\|u_{\mathrm{in}}\|_{H^3} \le \varepsilon_0(L_z)\,\mathrm{Re}^{-135/32}$, the perturbations also stay small in $L^\infty$.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HJXHM.JJGFK}{mathpreprints.org/HJXHM.JJGFK} and \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-25, 19:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25639317}{doi:10.5281/zenodo.25639317} (latest \href{https://doi.org/10.5281/zenodo.25639316}{25639316}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v1}{GitHub v1}
 \item \textbf{2026-12-26, 18:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25664026}{doi:10.5281/zenodo.25664026} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v2}{GitHub v2}
 \item \textbf{2026-12-27, 20:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25697063}{doi:10.5281/zenodo.25697063} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v3}{GitHub v3}
+\item \textbf{2026-12-28, 10:50 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25713323}{doi:10.5281/zenodo.25713323} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/v4}{GitHub v4}
 \end{itemize}}
 \footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -62,19 +63,19 @@ Kelvin~\cite{Kelvin1887} proposed that the stability basin of a laminar shear fl
 \|u_{\mathrm{in}}\|_X \ll \mathrm{Re}^{-\beta} \implies \text{nonlinear stability}, \qquad
 \|u_{\mathrm{in}}\|_X \gg \mathrm{Re}^{-\beta} \implies \text{instability}.
 \]
-Asymptotics, experiments, and simulations suggest $\beta \in [1, 3/2]$ for circular pipe flow~\cite{Chapman2002,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. At low Reynolds numbers, up to $\mathrm{Re}_E \approx 81.5$, the energy method of Serrin~\cite{Serrin1959} and Joseph and Carmi~\cite{JosephCarmi1969} gives global stability for perturbations of arbitrary size. Recent work~\cite{Goel2026} extends this arbitrary-amplitude stability strictly past $\mathrm{Re}_E$ in periodic channels and pipes.
+Asymptotics, experiments, and simulations suggest $\beta \in [1, 3/2]$ for circular pipe flow~\cite{Chapman2002,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. At low Reynolds numbers, up to $\mathrm{Re}_E \approx 81.5$, the energy method of Serrin~\cite{Serrin1959} and Joseph and Carmi~\cite{JosephCarmi1969} gives global stability for perturbations of arbitrary size. In~\cite{Goel2026} we extend this arbitrary-amplitude stability strictly past $\mathrm{Re}_E$ in periodic channels and pipes.
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig1_pipe_phase_diagram.pdf}
-\caption{Stability diagram in the $(\mathrm{Re}, \|u_{\mathrm{in}}\|_X)$ plane for 3D periodic Hagen--Poiseuille pipe flow (fixed axial period $L_z > 0$). Top: previous results gave global stability for all perturbation sizes at low Reynolds number ($\mathrm{Re} \le \mathrm{Re}_E \approx 81.5$~\cite{JosephCarmi1969,Serrin1959}, extended strictly past $\mathrm{Re}_E$ in~\cite{Goel2026}) and linear spectral stability at high $\mathrm{Re} \ge \mathrm{Re}_0(L_z)$~\cite{CWZ2023}, leaving the high-$\mathrm{Re}$ nonlinear basin open. Bottom: for $\nu = \mathrm{Re}^{-1} \in (0, \nu_0(L_z)]$, Theorems~\ref{thm:main} and~\ref{thm:H1} prove explicit algebraic nonlinear stability basins for real-valued solenoidal no-slip perturbations below $\varepsilon_0(L_z)\,\mathrm{Re}^{-135/32}$ in $H^3 \cap H^1_{0,\sigma}$ and $\varepsilon_1(L_z)\,\mathrm{Re}^{-45/8}$ in $H^1_{0,\sigma}$.}
+\caption{Stability diagram in the $(\mathrm{Re}, \|u_{\mathrm{in}}\|_X)$ plane for 3D periodic Hagen--Poiseuille pipe flow (fixed axial period $L_z > 0$). Top: previous results gave global stability for all perturbation sizes at low Reynolds number ($\mathrm{Re} \le \mathrm{Re}_E \approx 81.5$~\cite{JosephCarmi1969,Serrin1959}, extended strictly past $\mathrm{Re}_E$ in~\cite{Goel2026}) and linear spectral stability at high $\mathrm{Re} \ge \mathrm{Re}_0(L_z)$~\cite{CWZ2023}, leaving the high-$\mathrm{Re}$ nonlinear basin open. Bottom: for $\nu = \mathrm{Re}^{-1} \in (0, \nu_0(L_z)]$, Theorems~\ref{thm:stability} and~\ref{thm:smooth} prove nonlinear stability for real-valued solenoidal no-slip perturbations below $\varepsilon_2(L_z)\,\mathrm{Re}^{-4}$ in $H^1$ and below $\varepsilon_3(L_z)\,\mathrm{Re}^{-173/48}$ in $H^3$. Below $\varepsilon_3(L_z)\,\mathrm{Re}^{-25/6}$ in $H^3$ (Theorem~\ref{thm:smooth}) and below $\varepsilon_1(L_z)\,\mathrm{Re}^{-45/8}$ in $H^1$ (Theorem~\ref{thm:H1}), the non-zero axial modes also decay at the faster rate from the start.}
 \label{fig:phase}
 \end{figure}
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/fig2_shear_flow_thresholds.pdf}
-\caption{Proven transition threshold exponents $\beta$ across the three canonical 3D no-slip wall-bounded shear flows at high Reynolds number. Top: prior nonlinear thresholds covered 3D plane Couette~\cite{CWZ2024Couette} and 3D plane Poiseuille~\cite{CDLZ2026} in flat channels, while circular pipe flow had linear stability only~\cite{CWZ2023}. Bottom: for fixed $L_z > 0$ and $\nu \in (0, \nu_0(L_z)]$, Theorems~\ref{thm:main} and~\ref{thm:H1} give the first finite algebraic exponents $\beta \le 135/32$ (in $H^3 \cap H^1_{0,\sigma}$) and $\beta \le 45/8$ (in $H^1_{0,\sigma}$) for real-valued perturbations of 3D periodic pipe flow.}
+\caption{Proven transition threshold exponents $\beta$ across the three canonical 3D no-slip wall-bounded shear flows at high Reynolds number. Top: prior nonlinear thresholds covered 3D plane Couette~\cite{CWZ2024Couette} and 3D plane Poiseuille~\cite{CDLZ2026} in flat channels, while circular pipe flow had linear stability only~\cite{CWZ2023}. Bottom: for fixed $L_z > 0$ and $\nu \in (0, \nu_0(L_z)]$, Theorem~\ref{thm:stability} gives $\beta \le 4$ in $H^1$ and Theorem~\ref{thm:smooth} gives $\beta \le 173/48$ in $H^3$ for real-valued solenoidal no-slip perturbations of 3D periodic pipe flow. The blue marks are the exponents for the faster decay of the non-zero axial modes from the start, $25/6$ in $H^3$ (Theorem~\ref{thm:smooth}) and $45/8$ in $H^1$ (Theorem~\ref{thm:H1}).}
 \label{fig:thresholds}
 \end{figure}
 
@@ -108,7 +109,8 @@ Base flow & Domain (no-slip BC) & Proven bound ($\|u_{\mathrm{in}}\|_X \le \vare
 3D plane Couette $(y,0,0)$ & $\mathbb{T}\times[-1,1]\times\mathbb{T}$ & $\beta \le 1$ in $H^2$ & \cite{CWZ2024Couette}\\
 3D plane Poiseuille $(1-y^2,0,0)$ & $\mathbb{T}\times[-1,1]\times\mathbb{T}$ & $\beta \le 7/4$ in $H^4$ & \cite{CDLZ2026}\\
 3D pipe Poiseuille $(0,0,1-r^2)$ & $D\times\mathbb{T}_{L_z}$ & Linear stability only ($m_1 \le -c(\nu/L_z)^{1/2}$) & \cite{CWZ2023}\\
-\textbf{3D pipe Poiseuille} & $D\times\mathbb{T}_{L_z}$ & \textbf{$\beta \le 135/32$ ($H^3$), $\beta \le 45/8$ ($H^1$)} & \textbf{Thms.~\ref{thm:main},~\ref{thm:H1}}\\
+\textbf{3D pipe Poiseuille} & $D\times\mathbb{T}_{L_z}$ & \textbf{$\beta \le 173/48$ in $H^3$, $\beta \le 4$ in $H^1$} & \textbf{Thms.~\ref{thm:smooth},~\ref{thm:stability}}\\
+\textbf{\quad with fast decay from $t = 0$} & $D\times\mathbb{T}_{L_z}$ & \textbf{$\beta \le 25/6$ in $H^3$, $\beta \le 45/8$ in $H^1$} & \textbf{Thms.~\ref{thm:smooth},~\ref{thm:H1}}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -136,12 +138,12 @@ be the linearized pipe operator. We split $L^2_\sigma(\Omega_L) = H_0 \oplus H$ 
 (P_0 f)(x_h) := \frac{1}{L_z}\int_0^{L_z} f(x_h, z)\,dz, \qquad P_{\ne} := I - P_0.
 \]
 
-Specifically, in~\cite[Theorem~1.1]{CWZ2023} they proved that $m_0(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H_0})\}$ satisfies $m_0(\nu) \le -c\nu$ for small $\nu(L_z+1)$, and in~\cite[Sections~1 and~8.2]{CWZ2023} they stated the enhanced bound $m_1(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H})\} \le -c(\nu/L_z)^{1/2}$. They did not, however, prove uniform-in-frequency resolvent bounds for $(s - L_\nu|_H)^{-1}$, quantitative semigroup decay for $e^{t L_\nu}|_H$, existence for the associated radial boundary-value problems, or nonlinear stability. Although Wang and Xie~\cite{WangXie2022,WangXie2023} proved steady axisymmetric structural stability, no time-dependent nonlinear stability theorem with any finite exponent $\beta < \infty$ was known for general three-dimensional perturbations of pipe flow (Figures~\ref{fig:phase} and~\ref{fig:thresholds}, Table~\ref{tab:comparison}).
+Specifically, in~\cite[Theorem~1.1]{CWZ2023} they proved that $m_0(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H_0})\}$ satisfies $m_0(\nu) \le -c\nu$ for small $\nu(L_z+1)$, and in~\cite[Sections~1 and~8.2]{CWZ2023} they proved the better bound $m_1(\nu) := \sup\{\operatorname{Re} s : s \in \sigma(L_\nu|_{H})\} \le -c(\nu/L_z)^{1/2}$. Uniform-in-frequency resolvent bounds for $(s - L_\nu|_H)^{-1}$, quantitative semigroup decay for $e^{t L_\nu}|_H$, and nonlinear stability are not treated there. Earlier, \AA s\'en and Kreiss~\cite{AsenKreiss2006} had proved two resolvent bounds for pipe flow in the unstable half-plane $\operatorname{Re} s \ge 0$. The resolvent norm is at most $C\,\mathrm{Re}$ in a part of the half-plane that excludes a neighborhood of $s = 0$, and this neighborhood grows with $\mathrm{Re}$~\cite[Theorem~3.1]{AsenKreiss2006}. On a single Fourier mode it is at most $C\,\mathrm{Re}^2$ in the whole half-plane if $|l|\,\mathrm{Re} \le 1/16$, $l^2 \ge 4\,\mathrm{Re}$, or $n^2 \ge 16\,|l|\,\mathrm{Re}$~\cite[Theorem~4.2]{AsenKreiss2006}. For a fixed period and large $\mathrm{Re}$, these conditions leave out the non-zero axial modes with $l^2 < 4\,\mathrm{Re}$ and $n^2 < 16\,|l|\,\mathrm{Re}$. They also recall that, by work of Kreiss, Lundbladh, and Henningson~\cite{KLH1994}, a resolvent bound by a power of $\mathrm{Re}$ in the whole unstable half-plane would imply nonlinear stability below a power of $\mathrm{Re}$. Although Wang and Xie~\cite{WangXie2022,WangXie2023} proved steady axisymmetric structural stability, no unconditional time-dependent nonlinear stability theorem with any finite exponent $\beta < \infty$ was known for general three-dimensional perturbations of pipe flow (Figures~\ref{fig:phase} and~\ref{fig:thresholds}, Table~\ref{tab:comparison}).
 
 \subsection{Main Results}
 In this paper we prove uniform resolvent estimates, enhanced-dissipation semigroup decay, and the first nonlinear asymptotic stability theorems with explicit algebraic thresholds for three-dimensional periodic pipe flow.
 
-We write $u_0 := P_0 u = (u_{0,h}, u_{0,z})$ with $u_{0,h} = (u_{0,1}, u_{0,2})$, and set $u_{\ne} := P_{\ne} u$. We denote by $L^2_\sigma(\Omega_L)$ and $H^1_{0,\sigma}(\Omega_L)$ the closures of smooth compactly supported divergence-free fields on $\Omega_L$ in $L^2(\Omega_L)$ and $H^1(\Omega_L)$. We use complexified fields in the linear analysis (Theorem~\ref{thm:linear} and Sections~\ref{sec:prelim}--\ref{sec:resolvent}), and real-valued fields in the nonlinear Theorems~\ref{thm:main} and~\ref{thm:H1} and Sections~\ref{sec:spacetime}--\ref{sec:bootstrap}. Let $\lambda_1(D) > 5.78$ be the first Dirichlet eigenvalue of $-\Delta_h$ on $D$. In cylindrical Fourier modes $(\hat u_r, \hat u_\theta, \hat u_z)(r; n, l)\,e^{i(n\theta + lz)}$ with $(n,l) \in \mathbb{Z} \times \frac{2\pi}{L_z}\mathbb{Z}$, we write $\|\phi\|_{L^2_r} := \bigl(\int_0^1 |\phi(r)|^2 r\,dr\bigr)^{1/2}$ for the radial norm and $\tau := \operatorname{Im} s \in \mathbb{R}$ for $s \in \mathbb{C}$.
+We write $u_0 := P_0 u = (u_{0,h}, u_{0,z})$ with $u_{0,h} = (u_{0,1}, u_{0,2})$, and set $u_{\ne} := P_{\ne} u$. We denote by $L^2_\sigma(\Omega_L)$ and $H^1_{0,\sigma}(\Omega_L)$ the closures of smooth compactly supported divergence-free fields on $\Omega_L$ in $L^2(\Omega_L)$ and $H^1(\Omega_L)$. We use complexified fields in the linear analysis (Theorem~\ref{thm:linear} and Sections~\ref{sec:prelim}--\ref{sec:resolvent}), and real-valued fields in the nonlinear Theorems~\ref{thm:main}--\ref{thm:smooth} and Sections~\ref{sec:spacetime}--\ref{sec:bootstrap}. Let $\lambda_1(D) > 5.78$ be the first Dirichlet eigenvalue of $-\Delta_h$ on $D$. In cylindrical Fourier modes $(\hat u_r, \hat u_\theta, \hat u_z)(r; n, l)\,e^{i(n\theta + lz)}$ with $(n,l) \in \mathbb{Z} \times \frac{2\pi}{L_z}\mathbb{Z}$, we write $\|\phi\|_{L^2_r} := \bigl(\int_0^1 |\phi(r)|^2 r\,dr\bigr)^{1/2}$ for the radial norm and $\tau := \operatorname{Im} s \in \mathbb{R}$ for $s \in \mathbb{C}$.
 
 Our first theorem gives uniform resolvent bounds and enhanced-dissipation semigroup decay for $L_\nu$ on $H$.
 
@@ -166,7 +168,7 @@ and the linearized pipe semigroup on $H$ obeys the quantitative enhanced-dissipa
 \end{theorem}
 
 
-Our main theorem proves global nonlinear asymptotic stability in $H^3(\Omega_L)\cap H^1_{0,\sigma}(\Omega_L)$ with transition threshold $\beta \le \frac{135}{32}$ and no extra boundary compatibility conditions.
+Our first nonlinear theorem proves global asymptotic stability in $H^3(\Omega_L)\cap H^1_{0,\sigma}(\Omega_L)$ with transition threshold $\beta \le \frac{135}{32}$ and no extra boundary compatibility conditions.
 
 \begin{theorem}[Nonlinear stability and transition threshold in $H^3$]\label{thm:main}
 There exist universal constants $c_* > 0$ and $c_0 \in (0, \frac{1}{4}\lambda_1(D))$ such that for every axial period $L_z > 0$, there exist constants $\nu_0 = \nu_0(L_z) \in (0,1)$, $\varepsilon_0 = \varepsilon_0(L_z) > 0$, and $C = C(L_z) > 0$ such that whenever $\nu = \mathrm{Re}^{-1} \in (0, \nu_0]$ and the real-valued initial perturbation $u_{\mathrm{in}} \in H^3(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L)$ satisfies
@@ -202,12 +204,56 @@ then~\eqref{eq:pertNS} admits a unique global strong solution $u \in C([0,\infty
 where $\mu = c_*(\nu/L_z)^{1/2}$.
 \end{theorem}
 
+Estimating the two factors $W$ and $u_z$ of the energy production separately, we also admit larger data in $H^1$. The decay is then only at the viscous rate.
+
+\begin{theorem}[Larger data in $H^1$]\label{thm:stability}
+There exists a universal constant $c > 0$ such that for every axial period $L_z > 0$, there exist constants $\nu_0 = \nu_0(L_z) \in (0,1)$, $\varepsilon_2 = \varepsilon_2(L_z) > 0$, and $C = C(L_z) > 0$ such that whenever $\nu \in (0, \nu_0]$ and the real-valued initial perturbation $u_{\mathrm{in}} \in H^1_{0,\sigma}(\Omega_L)$ satisfies
+\begin{equation}\label{eq:threshold-A}
+\|u_{\mathrm{in}}\|_{H^1(\Omega_L)} \le \varepsilon_2\,\nu^{4} = \varepsilon_2\,\mathrm{Re}^{-4},
+\end{equation}
+then~\eqref{eq:pertNS} admits a unique global strong solution $u \in C([0,\infty); H^1_{0,\sigma}(\Omega_L)) \cap L^2_{\mathrm{loc}}([0,\infty); H^2(\Omega_L))$, and for all $t \ge 0$
+\begin{equation}\label{eq:decay-A}
+\|u(t)\|_{L^2(\Omega_L)} \le C\nu^{-1} e^{-c\nu t}\|u_{\mathrm{in}}\|_{H^1(\Omega_L)}, \qquad
+\|u(t)\|_{H^1(\Omega_L)} \le C\nu^{-5/3} e^{-c\nu t}\|u_{\mathrm{in}}\|_{H^1(\Omega_L)}.
+\end{equation}
+\end{theorem}
+
+For data in $H^3$ the linear flow is much smaller, and we can admit more data than in Theorem~\ref{thm:main}.
+
+\begin{theorem}[Larger data in $H^3$]\label{thm:smooth}
+Let $c_*$, $c_0$, and $\mu = c_*(\nu/L_z)^{1/2}$ be as in Theorem~\ref{thm:main}. For every axial period $L_z > 0$, there exist constants $\nu_0 = \nu_0(L_z) \in (0,1)$, $\varepsilon_3 = \varepsilon_3(L_z) > 0$, and $C = C(L_z) > 0$ such that the following holds for all $\nu \in (0, \nu_0]$ and all real-valued initial perturbations $u_{\mathrm{in}} \in H^3(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L)$.
+\begin{enumerate}
+\item[(i)] If
+\begin{equation}\label{eq:threshold-smooth}
+\|u_{\mathrm{in}}\|_{H^3(\Omega_L)} \le \varepsilon_3\,\nu^{173/48} = \varepsilon_3\,\mathrm{Re}^{-173/48},
+\end{equation}
+then~\eqref{eq:pertNS} admits a unique global strong solution $u$ in the same class as in Theorem~\ref{thm:stability}, and for all $t \ge 0$
+\begin{equation}\label{eq:decay-smooth}
+\|u(t)\|_{L^2(\Omega_L)} \le C\nu^{-1} e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)}, \qquad
+\|u(t)\|_{H^1(\Omega_L)} \le C\nu^{-5/4} e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)}.
+\end{equation}
+\item[(ii)] If
+\begin{equation}\label{eq:threshold-fast}
+\|u_{\mathrm{in}}\|_{H^3(\Omega_L)} \le \varepsilon_3\,\nu^{25/6} = \varepsilon_3\,\mathrm{Re}^{-25/6},
+\end{equation}
+then in addition, for all $t \ge 0$,
+\begin{align*}
+\|u_{\ne}(t)\|_{L^2(\Omega_L)} &\le C\nu^{-5/8} e^{-\mu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)}, \qquad \|u_{\ne}(t)\|_{H^1(\Omega_L)} \le C\nu^{-5/4} e^{-\mu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)},\\
+\|u_{0,h}(t)\|_{H^1(D)} &\le C e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)}, \qquad \|u_{0,z}(t)\|_{H^1(D)} \le C\nu^{-1} e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3(\Omega_L)}.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
 \begin{remark}[Scope and optimality]\label{rem:scope}
-Experiments and simulations point toward a sharper threshold $\beta \in [1, 3/2]$ for circular pipe flow~\cite{CWZ2023,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. Lowering our exponent $\beta \le 135/32$ toward $\beta \le 7/4$ or $\beta = 1$ is a natural open goal; we discuss the missing $H^{-1}$ resolvent and inviscid-damping tools in Section~\ref{sec:discussion}. We work at high Reynolds number $\nu \in (0, \nu_0(L_z)]$ for any fixed period $L_z > 0$, and we do not claim uniformity as $L_z \to \infty$ or sharpness of $\beta$.
+Experiments and simulations point toward a sharper threshold $\beta \in [1, 3/2]$ for circular pipe flow~\cite{CWZ2023,HofJuelMullin2003,PeixinhoMullin2007,TTRD1993}. Lowering the exponents $\beta \le 4$ in $H^1$ and $\beta \le 173/48$ in $H^3$ of Theorems~\ref{thm:stability} and~\ref{thm:smooth} toward $\beta \le 7/4$ or $\beta = 1$ is a natural open goal; we discuss the missing $H^{-1}$ resolvent and inviscid-damping tools in Section~\ref{sec:discussion}. We work at high Reynolds number $\nu \in (0, \nu_0(L_z)]$ for any fixed period $L_z > 0$, and we do not claim uniformity as $L_z \to \infty$ or sharpness of $\beta$.
+\end{remark}
+
+\begin{remark}[How the four nonlinear theorems fit together]\label{rem:three}
+Theorems~\ref{thm:stability} and~\ref{thm:smooth}(i) admit the most data for large $\mathrm{Re}$, since $4 < \frac{45}{8}$ in $H^1$ and $\frac{173}{48} < \frac{25}{6} < \frac{135}{32}$ in $H^3$. They give decay of the whole perturbation at the rate $c/\mathrm{Re}$. For the smaller data of Theorems~\ref{thm:main}, \ref{thm:H1}, and~\ref{thm:smooth}(ii), the non-zero axial modes decay at the faster rate $c_*(L_z\mathrm{Re})^{-1/2}$ from the start, up to a power of $\mathrm{Re}$ in front. Theorem~\ref{thm:smooth}(ii) admits more data than Theorem~\ref{thm:main}, which in turn also gives bounds in $H^2$ and $L^\infty$. For data in $H^1$ up to $\mathrm{Re}^{-4}$ we prove the faster rate only from a time of order $\mathrm{Re}\log\mathrm{Re}$ on. By then the $H^1$ norm has fallen below the threshold of Theorem~\ref{thm:H1}, and that theorem applies to the solution from that time on (see the end of Appendix~\ref{app:stability}). Theorem~\ref{thm:stability} comes from our preprint~\cite[Theorem~1.2]{GoelEnergy2026}. There we prove a radius of the form $c\,\mathrm{Re}^{-4}$ with one absolute constant $c > 0$ for all periods $L_z \ge 1$ and for the infinite pipe. For very long waves that proof uses computer-assisted results of Chandler~\cite{Chandler2026}. At a fixed period and large $\mathrm{Re}$ such waves do not occur, and the proof given here does not use those results. The threshold for data in $H^3$, the faster decay of the non-zero axial modes, and the resolvent bounds up to the distance $\mu$ to the left of the imaginary axis are not in~\cite{GoelEnergy2026}. For $\operatorname{Re} s \ge 0$ and $L_z \ge 1$ the resolvent bound there, of order $\mathrm{Re}^2$ in $L^2$, is sharper than~\eqref{eq:thm-lin-L2}.
 \end{remark}
 
 \subsection{Outline of the Proof}
-We build directly on the linear framework of Chen, Wei, and Zhang~\cite{CWZ2023} in four steps, keeping routine technical proofs in Appendices~\ref{app:cylindrical}--\ref{app:H1}.
+We build directly on the linear framework of Chen, Wei, and Zhang~\cite{CWZ2023} in five steps, keeping routine technical proofs in Appendices~\ref{app:cylindrical}--\ref{app:H1} and the proofs of Theorems~\ref{thm:stability} and~\ref{thm:smooth} in Appendix~\ref{app:stability}.
 
 \medskip\noindent\emph{1. Local forcing, exact velocity recovery, and Fredholm existence (Section~\ref{sec:prelim} and Appendix~\ref{app:cylindrical}).}
 For $(s - L_\nu)u = \mathbb{P}f$, the traces $W(1) = \partial_r W(1) = 0$ and $W_1(1) = U(1)$ hold for any forcing $f$. We show that the forcing pair $(F_1, F_2)$ in the $(W, U)$ system is purely local in unprojected $f$, satisfies $\|(F_1, F_2)\|_{L^2} \lesssim \|f\|_{H^2}$, and has no pole singularity at $r = 0$. When we substitute $2il\hat u_z = U - \widehat{\Delta} W$ into the divergence condition, the $l^2$ numerator in the swirl cancels:
@@ -225,8 +271,11 @@ We subtract the damped Stokes heat flow $u_{\mathrm{st}}(t) = e^{-t}e^{-\nu t A_
 \medskip\noindent\emph{4. Zero-mode decoupling and nonlinear bootstrap (Section~\ref{sec:bootstrap} and Appendices~\ref{app:nonlinear}--\ref{app:H1}).}
 On the disk $D$, the rolls $u_{0,h}$ solve a decoupled 2D Navier--Stokes system forced only by $P_0(u_{\ne}\cdot\nabla u_{\ne,h})$, while the streak $u_{0,z}$ solves a scalar heat equation driven by $2(x_h\cdot u_{0,h})$. Every forcing term vanishes on $\partial D$, so $\Delta_h u_{0,z}|_{\partial D} = 0$ for all $t > 0$. This gives a boundary-term-free $H^2(D) \cap L^2_t H^3(D)$ bound with the exact $\nu^{-1}$ lift-up factor. We close all bilinear and trilinear terms under a bootstrap on $X(T)$ and $E_{0,h}(T)$, where the leading product $\|v\|_{L^\infty_t L^\infty}\|v\|_{L^2_t H^3} \lesssim \nu^{-135/32} X^2$ gives Theorem~\ref{thm:main}, and Appendix~\ref{app:H1} gives the parallel proof of Theorem~\ref{thm:H1}.
 
+\medskip\noindent\emph{5. Larger data (Appendix~\ref{app:stability}).}
+For Theorem~\ref{thm:stability} we subtract from each non-zero mode a Stokes flow that is transported by the laminar profile. The remaining part is driven by a purely axial force, and in the radial equations this force appears with at most one radial derivative. We then bound $W$ and the product of the norms of $W$ and $u_z$ in $L^2$ in time. The energy identity turns these two bounds into decay at the rate $c\nu$, and a contraction argument gives the nonlinear theorem. For Theorem~\ref{thm:smooth} we split the non-zero modes into the linear flow of the initial data, which is small by Theorem~\ref{thm:linear}(i), and the part driven by the nonlinear force, which we measure only in $L^2$. One continuity argument then gives both parts.
+
 \medskip\noindent\textbf{Notation.}
-Throughout, $C = C(L_z) > 0$ denotes a positive constant independent of $\nu \in (0, \nu_0]$, $n$, $l$, and $\tau$ that may change from line to line (except within a single displayed chain, as in~\eqref{eq:decay-Linf}). We write $A \lesssim B$ for $A \le C(L_z) B$, and $\|g\|_{L^p_t Y} := \|g\|_{L^p(0, T; Y)}$ on $[0, T]$.
+Throughout, $C = C(L_z) > 0$ denotes a positive constant independent of $\nu \in (0, \nu_0]$, $n$, $l$, and $\tau$ that may change from line to line (except within a single displayed chain, as in~\eqref{eq:decay-Linf}). We write $A \lesssim B$ for $A \le C(L_z) B$, and $\|g\|_{L^p_t Y} := \|g\|_{L^p(0, T; Y)}$ on $[0, T]$. Numbers of statements in~\cite{CLWZ2020,CWZ2023} are those of the arXiv versions.
 
 
 \section{Cylindrical Formulation, Local Forcing, and Exact Velocity Recovery}
@@ -296,7 +345,7 @@ If moreover $u_{(n,l)} \in H^1_0(\Omega_L) \cap \mathcal{E}_{n,l}$, then $\|\nab
 \subsection{Axis Regularity, Boundary Traces, and Local Inhomogeneous Forcing}
 \label{subsec:r0_r1}
 
-Smooth divergence-free fields vanish cleanly at the axis $r = 0$, and the boundary conditions of $(W, U, W_1)$ at $r = 1$ depend only on kinematics, not on the forcing.
+The scalar profiles in Lemma~\ref{lem:r0_bc} vanish at the axis $r = 0$ to a prescribed order, and the boundary conditions of $(W, U, W_1)$ at $r = 1$ depend only on kinematics, not on the forcing.
 
 \begin{lemma}[Axis regularity at $r=0$ and boundary traces at $r=1$]\label{lem:r0_bc}
 Let $n \in \mathbb{Z}$, $l \in \alpha\mathbb{Z}\setminus\{0\}$, and let $u \in C^\infty(\overline{\Omega}_L;\mathbb{C}^3) \cap \mathcal{E}_{n,l}$ satisfy $\nabla\cdot u = 0$ in $\Omega_L$ and $u|_{r=1} = 0$, and define $W := x_h\cdot u = r u_r$ and $U := x_h\cdot\Delta u$.
@@ -461,7 +510,7 @@ A(\rho) &= \bigl|l(\lambda - \rho^2)/\nu\bigr|^{1/2} + |l\rho/\nu|^{1/3} + |l| +
 \widetilde{A} &= \bigl|l(\lambda - 1)/\nu\bigr|^{1/2} + |l/\nu|^{1/3} + 1 + |l|, & \widetilde{A}_1 &:= \bigl(|l(\lambda - 1)/\nu| + 1 + l^2\bigr)^{1/2}. \label{eq:Atilde-def}
 \end{align}
 
-Physically, $A(\rho)$ and $\widetilde{A}$ measure the inverse boundary-layer and critical-layer thickness near $r = \rho$ and the pipe wall $r = 1$ (combining the viscous-advective scale $|l(\lambda - r^2)/\nu|^{1/2}$, the Airy scale $|l/\nu|^{1/3}$, and the wavenumber $|l| + |n/\rho|$). For all $s$ with $\operatorname{Re}(s) \ge -2\mu$ and $\nu \in (0, \nu_0(L_z)]$, Chen, Wei, and Zhang~\cite{CWZ2023} supply three quantitative inputs: (i) an artificial-boundary-condition resolvent bound for $(W^{\mathrm{art}}, W_1^{\mathrm{art}}, U^{\mathrm{art}})$ with $W^{\mathrm{art}}(1) = W_1^{\mathrm{art}}(1) = U^{\mathrm{art}}(1) = 0$ controlling $\|(W_1^{\mathrm{art}}, U^{\mathrm{art}})\|_{L^2}$ and $|\partial_r W^{\mathrm{art}}(1)|$; (ii) a homogeneous boundary corrector $(W^b, W_1^b, U^b)$ with $W^b(1) = 0$, $W_1^b(1) = U^b(1) = 1$, and $|\partial_r W^b(1)| \ge C^{-1} A^{-1}$ that restores $\partial_r W(1) = 0$; and (iii) parallel axisymmetric bounds for $n = 0$. We record the full verbatim statements of these inputs, the disk-lifted $H^2(D)$ density transfer, the explicit universal constant $c_*$ and threshold $\nu_0(L_z)$ in~\eqref{eq:nu0-mu-def}, and minor typographical corrections for~\cite{CWZ2023} in Appendix~\ref{app:resolvent} (Propositions~\ref{prop:cwz-nonaxi}--\ref{prop:cwz-axi} and Remark~\ref{rem:cwz-typos}).
+Physically, $A(\rho)$ and $\widetilde{A}$ measure the inverse boundary-layer and critical-layer thickness near $r = \rho$ and the pipe wall $r = 1$ (combining the viscous-advective scale $|l(\lambda - r^2)/\nu|^{1/2}$, the Airy scale $|l/\nu|^{1/3}$, and the wavenumber $|l| + |n/\rho|$). For all $s$ with $\operatorname{Re}(s) \ge -2\mu$ and $\nu \in (0, \nu_0(L_z)]$, Chen, Wei, and Zhang~\cite{CWZ2023} supply three quantitative inputs: (i) an artificial-boundary-condition resolvent bound for $(W^{\mathrm{art}}, W_1^{\mathrm{art}}, U^{\mathrm{art}})$ with $W^{\mathrm{art}}(1) = W_1^{\mathrm{art}}(1) = U^{\mathrm{art}}(1) = 0$ controlling $\|(W_1^{\mathrm{art}}, U^{\mathrm{art}})\|_{L^2}$ and $|\partial_r W^{\mathrm{art}}(1)|$; (ii) a homogeneous boundary corrector $(W^b, W_1^b, U^b)$ with $W^b(1) = 0$, $W_1^b(1) = U^b(1) = 1$, and $|\partial_r W^b(1)| \ge C^{-1} A^{-1}$ that restores $\partial_r W(1) = 0$; and (iii) parallel axisymmetric bounds for $n = 0$. We record these inputs in our notation, the disk-lifted $H^2(D)$ density transfer, the explicit universal constant $c_*$ and threshold $\nu_0(L_z)$ in~\eqref{eq:nu0-mu-def}, and a remark on the text of~\cite{CWZ2023} in Appendix~\ref{app:resolvent} (Propositions~\ref{prop:cwz-nonaxi}--\ref{prop:cwz-axi} and Remark~\ref{rem:cwz-typos}).
 
 \begin{lemma}[Self-contained spectral margin on $H$]
 \label{lem:spectral-margin}
@@ -589,7 +638,7 @@ Dividing by $\nu\kappa(n,l)^2 \ge 2\mu = 2c_* L_z^{-1/2}\nu^{1/2}$ yields
 \|\hat u\|_{L^2} \le C(L_z)\nu^{-5/8}\bigl(1 + (\nu^{-1/4})^{7/8}\bigr)\|\hat f\|_{H^2} \le C(L_z)\nu^{-27/32}\|\hat f\|_{H^2}.
 \]
 \end{itemize}
-Summing the squared bounds over $(n,l)$ completes the proof of Theorem~\ref{thm:resolvent-H2}.
+Summing over $(n,l)$ the squares of these bounds, and for~\eqref{eq:res-uruz} the products, completes the proof of Theorem~\ref{thm:resolvent-H2}.
 \end{proof}
 
 Applying a one-step Stokes parametrix removes the two spatial derivatives on the forcing and yields the zero-derivative-loss $L^2_\sigma \to L^2_\sigma$ resolvent bound and enhanced-dissipation semigroup decay (proved in Appendix~\ref{app:resolvent}).
@@ -830,7 +879,7 @@ The self-contained pure-$H^1$ space--time estimate and nonlinear bootstrap provi
 
 We have proved the first rigorous nonlinear stability bounds with explicit power-law thresholds for three-dimensional periodic Hagen--Poiseuille pipe flow at high Reynolds numbers. Together with low-Reynolds-number global stability up to and slightly past the energy limit $\mathrm{Re}_E \approx 81.5$~\cite{Goel2026,JosephCarmi1969,Serrin1959}, periodic pipe flow now has rigorous nonlinear stability regions at both ends of the Reynolds-number axis (Figure~\ref{fig:phase}).
 
-Our exponents $\beta \le 135/32$ in $H^3$ and $\beta \le 45/8$ in $H^1$ reflect where the current linear method stops. In Section~\ref{sec:prelim}, we map the forcing $f_{\ne}$ to $(F_1, F_2)$ with two spatial derivatives so that we can apply the $L^2$-level $(W_1, U)$ resolvent bounds of Chen, Wei, and Zhang~\cite{CWZ2023}. That $H^2$ derivative cost flows through the Stokes hierarchy into the leading product $\|v\|_{L^\infty_t L^\infty}\|v\|_{L^2_t H^3} \lesssim \nu^{-135/32} X^2$. Likewise, the semigroup prefactor $\nu^{-33/16}$ in Theorem~\ref{thm:linear}(ii) comes from the one-step Stokes parametrix that trades two spatial derivatives for inverse powers of $\nu$.
+Theorems~\ref{thm:stability} and~\ref{thm:smooth} give $\beta \le 4$ in $H^1$ and $\beta \le 173/48$ in $H^3$, with decay at the viscous rate. The exponents $\beta \le 25/6$ in $H^3$ and $\beta \le 45/8$ in $H^1$, with the faster decay of the non-zero axial modes from the start, reflect where the linear method of Sections~\ref{sec:prelim}--\ref{sec:spacetime} stops. In Section~\ref{sec:prelim}, we map the forcing $f_{\ne}$ to $(F_1, F_2)$ with two spatial derivatives so that we can apply the $L^2$-level $(W_1, U)$ resolvent bounds of Chen, Wei, and Zhang~\cite{CWZ2023}. That $H^2$ derivative cost flows through the Stokes hierarchy into the leading product $\|v\|_{L^\infty_t L^\infty}\|v\|_{L^2_t H^3} \lesssim \nu^{-135/32} X^2$. Likewise, the semigroup prefactor $\nu^{-33/16}$ in Theorem~\ref{thm:linear}(ii) comes from the one-step Stokes parametrix that trades two spatial derivatives for inverse powers of $\nu$.
 
 Closing the gap to the physical scaling in Yudovich's Problem~9~\cite{Yudovich2003} and pipe experiments~\cite{HofJuelMullin2003,PeixinhoMullin2007} raises four concrete problems.
 
@@ -838,29 +887,29 @@ Closing the gap to the physical scaling in Yudovich's Problem~9~\cite{Yudovich20
 For every fixed period $L_z > 0$, the transition threshold of three-dimensional periodic Hagen--Poiseuille pipe flow in $H^2(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L)$ is $\beta(H^2) = 1$.
 \end{conjecture}
 
-\noindent As a first step, weak-type ($H^{-1}$) resolvent bounds and linear inviscid damping for the cylindrical $(W, U)$ system should lower the sufficient exponent from $135/32$ to $7/4$, as in 3D plane Poiseuille flow~\cite{CDLZ2026}. To avoid taking two derivatives on $f_{\ne}$, one needs a cylindrical analogue of the $H^{-1}$ Orr--Sommerfeld resolvent bounds near the critical layer $|r - r_0| \lesssim \delta$ in~\cite[Proposition~4.3]{CWZ2023} (cf.\ \cite[Sections~2--4]{CDLZ2026}). Both laboratory threshold scalings~\cite{HofJuelMullin2003,PeixinhoMullin2007} and the plane Couette theorem~\cite{CWZ2024Couette} point toward $\beta = 1$ as the sharp Sobolev exponent.
+\noindent Chen, Wei, and Zhang~\cite[Section~1]{CWZ2023} attribute the conjecture $\beta \le 1$ for pipe flow to Trefethen et al.~\cite{TTRD1993}, and Ma~\cite{Ma2026} posed the problem in $H^2$ at a fixed period. As a first step, weak-type ($H^{-1}$) resolvent bounds and linear inviscid damping for the cylindrical $(W, U)$ system should lower the sufficient exponent for smooth data from $173/48$ to $7/4$, as in 3D plane Poiseuille flow~\cite{CDLZ2026}. To avoid taking two derivatives on $f_{\ne}$, one needs a cylindrical analogue of the $H^{-1}$ Orr--Sommerfeld resolvent bounds near the critical layer $|r - r_0| \lesssim \delta$ in~\cite[Proposition~4.3]{CWZ2023} (cf.\ \cite[Sections~2--4]{CDLZ2026}). Both laboratory threshold scalings~\cite{HofJuelMullin2003,PeixinhoMullin2007} and the plane Couette theorem~\cite{CWZ2024Couette} point toward $\beta = 1$ as the sharp Sobolev exponent.
 
 \begin{conjecture}[Sharp enhanced-dissipation semigroup prefactor]\label{conj:semigroup}
 For every fixed $L_z > 0$ and $\nu \in (0, \nu_0(L_z)]$, the linearized pipe semigroup on $H$ satisfies
 \[
 \|e^{t L_\nu}\|_{H \to H} \le C(L_z)\,\nu^{-1/2} e^{-c_*(\nu/L_z)^{1/2} t} \qquad \forall\, t \ge 0,
 \]
-with a uniform $O(1)$ prefactor on the radial component $u_r$, improving the $\nu^{-33/16}$ factor in Theorem~\ref{thm:linear}(ii).
+which would improve the $\nu^{-33/16}$ factor in Theorem~\ref{thm:linear}(ii).
 \end{conjecture}
 
-\noindent Over the enhanced-dissipation timescale $(L_z\mathrm{Re})^{1/2}$, lift-up can amplify the axial component by at most $O(\nu^{-1/2})$, while $u_r$ does not experience direct axial lift-up. We therefore expect the $\nu^{-33/16}$ prefactor to be an artifact of the Stokes parametrix rather than sharp linear growth.
+\noindent Over the enhanced-dissipation timescale $(L_z\mathrm{Re})^{1/2}$, we expect lift-up to amplify the axial component by at most $O(\nu^{-1/2})$. We therefore expect the $\nu^{-33/16}$ prefactor to be an artifact of the Stokes parametrix rather than sharp linear growth. Earlier versions of this paper also conjectured a bound on the radial component $u_r$ with a prefactor independent of $\nu$. That bound is false. For every fixed $a > 0$ and all sufficiently large $\mathrm{Re}$ there are axisymmetric fields without swirl in $H$, of unit $L^2$ norm, for which $\|u_r\|_{L^2(\Omega_L)}$ is at least $c\,\mathrm{Re}^{1/3}$ at time $a\,\mathrm{Re}^{1/3}$, with $c > 0$ depending only on $a$ and $L_z$~\cite[Corollary~1.2]{GoelRadial2026}. At that time the exponential factor above tends to $1$ as $\mathrm{Re} \to \infty$. The growth comes from the Orr mechanism, in which the shear undoes an initial tilt of the disturbance. Growth of order $\mathrm{Re}^{1/3}$ is compatible with the factor $\nu^{-1/2}$, and the conjecture as stated here remains open.
 
 \begin{question}[Dependence on the axial period $L_z$ and infinite pipes]\label{oq:Lz}
-How do $\nu_0(L_z)$, $\varepsilon_0(L_z)$, and the optimal exponent $\beta$ depend on $L_z$ as $L_z \to \infty$, and what nonlinear stability threshold holds in the infinite pipe $D \times \mathbb{R}$?
+How do the optimal exponent $\beta$ and the constants in the enhanced decay estimates depend on $L_z$ as $L_z \to \infty$, and what is the optimal exponent in the infinite pipe $D \times \mathbb{R}$?
 \end{question}
 
-\noindent Real pipe transition proceeds through localized turbulent puffs and slugs in long pipes where $L_z$ grows with $\mathrm{Re}$~\cite{Kerswell2005}. In our proof, the spectral margin $\mu = c_*(\nu/L_z)^{1/2}$ degenerates as $L_z \to \infty$, so tracking explicit $L_z$-dependence is needed to connect periodic stability to localized turbulence.
+\noindent Real pipe transition proceeds through localized turbulent puffs and slugs in long pipes where $L_z$ grows with $\mathrm{Re}$~\cite{Kerswell2005}. In our proof, the spectral margin $\mu = c_*(\nu/L_z)^{1/2}$ degenerates as $L_z \to \infty$. A sufficient radius that does not depend on the length is now known. In~\cite[Theorem~1.2]{GoelEnergy2026}, which builds on estimates of the present paper, we prove that at high Reynolds number all real-valued solenoidal no-slip data with $\|u_{\mathrm{in}}\|_{H^1} \le c\,\mathrm{Re}^{-4}$ return to Hagen--Poiseuille flow, with one absolute constant $c > 0$ for all periods $L_z \ge 1$ and for the infinite pipe. For waves of length comparable to $\mathrm{Re}$ or longer, that proof uses computer-assisted results of Chandler~\cite{Chandler2026}. The norm there is not divided by the length, so this radius limits the disturbance as a whole. The optimal exponent remains open for long periods and for the infinite pipe, and so does the $L_z$-dependence of the enhanced decay.
 
 \begin{question}[Finite-amplitude instability below the threshold]\label{oq:instability}
-For $\beta' < 1$ (or $\beta' < 3/2$ in suitable norms), do there exist perturbations $u_{\mathrm{in}}$ with $\|u_{\mathrm{in}}\|_X \le \mathrm{Re}^{-\beta'}$ whose 3D Navier--Stokes solutions leave an $O(1)$ neighborhood of Hagen--Poiseuille flow at high Reynolds number?
+For some $1 < \beta' < 3/2$ and in suitable norms, do there exist perturbations $u_{\mathrm{in}}$ with $\|u_{\mathrm{in}}\|_X \le \mathrm{Re}^{-\beta'}$ whose 3D Navier--Stokes solutions leave a fixed neighborhood of Hagen--Poiseuille flow at high Reynolds number? For $\beta' < 1$, are there such solutions that do not return to it?
 \end{question}
 
-\noindent Proving nonlinear instability from below to match the upper stability threshold remains open for both 3D plane Poiseuille and pipe Poiseuille flows, and lies at the core of Yudovich's Problem~9~\cite{Yudovich2003}.
+\noindent For $\beta' < 1$ a temporary departure needs no dependence on $z$. Lift-up turns a streamwise roll of size of order $\mathrm{Re}^{-1}$ into a streak whose size does not depend on $\mathrm{Re}$, at a time of order $\mathrm{Re}$, and the flow then returns to Hagen--Poiseuille flow. Ma~\cite{Ma2026} pointed out this excursion. A short proof, for smooth data of size $C_m\mathrm{Re}^{-1}$ in every $H^m$ and with the departure measured in $L^2$, is in~\cite[Proposition~4.1]{GoelRadial2026}. Since these solutions decay, they do not show a transition to turbulence. Proving nonlinear instability from below to match the upper stability threshold remains open for both 3D plane Poiseuille and pipe Poiseuille flows, and lies at the core of Yudovich's Problem~9~\cite{Yudovich2003}.
 
 
 \appendix
@@ -868,7 +917,7 @@ For $\beta' < 1$ (or $\beta' < 3/2$ in suitable norms), do there exist perturbat
 \section{Coercivity, Axis Regularity, Local Forcing, and Fredholm Existence}
 \label{app:cylindrical}
 
-This appendix collects the proofs of Lemmas~\ref{lem:coercivity} and~\ref{lem:r0_bc}, the weighted-space coercivity of $-\widehat{\Delta}_1$ and $-\widehat{\Delta}_1^*$ (Lemma~\ref{lem:delta1_coercive}), the proofs of Propositions~\ref{prop:wu_forcing} and~\ref{prop:vel_recovery_axi}, and the self-contained Fredholm existence and uniqueness theorem for the radial ODE systems omitted in~\cite[Section~8.2]{CWZ2023}.
+This appendix collects the proofs of Lemmas~\ref{lem:coercivity} and~\ref{lem:r0_bc}, the weighted-space coercivity of $-\widehat{\Delta}_1$ and $-\widehat{\Delta}_1^*$ (Lemma~\ref{lem:delta1_coercive}), the proofs of Propositions~\ref{prop:wu_forcing} and~\ref{prop:vel_recovery_axi}, and the Fredholm existence and uniqueness theorem for the radial ODE systems. The spectral bounds in~\cite{CWZ2023} do not need existence for the coupled systems, as explained in~\cite[Section~8.2]{CWZ2023}. The resolvent bounds do.
 
 \begin{proof}[Proof of Lemma~\ref{lem:coercivity}]
 In Cartesian components, set $u_\pm := u_1 \pm i u_2 = (u_r \pm i u_\theta)e^{\pm i\theta}$. On the single cylindrical mode $\mathcal{E}_{n,l}$, the three scalar components $(u_+, u_-, u_z)$ carry scalar Fourier modes $(n+1,l)$, $(n-1,l)$, and $(n,l)$, respectively, and satisfy the pointwise identities
@@ -1013,7 +1062,7 @@ Because $\partial_r(x_h\cdot h) = e_r\cdot h + x_h\cdot(e_r\cdot\nabla h)$ satis
 \[
 \sqrt{2\pi L_z}\left\|\frac{2rl^2}{n^2+r^2l^2}\partial_r(r\hat f_r)\right\|_{L^2} \le \|\partial_z f_{(n,l)}\|_{L^2(\Omega_L)} + \|\nabla\partial_z f_{(n,l)}\|_{L^2(\Omega_L)} \le C\|f_{(n,l)}\|_{H^2(\Omega_L)}.
 \]
-\item Finally, $|r\partial_r(\widehat{\nabla\cdot f})| = |\widehat{x_h\cdot\nabla(\nabla\cdot f)}|$ and $\frac{2n^2}{n^2+r^2l^2} \le 2$ give $L^2(\Omega_L)$ norms bounded by $\|\nabla(\nabla\cdot f)\|_{L^2(\Omega_L)} + 2\|\nabla\cdot f\|_{L^2(\Omega_L)} \le C\|f_{(n,l)}\|_{H^2(\Omega_L)}$.
+\item Finally, $|r\partial_r(\widehat{\nabla\cdot f})| = |\widehat{x_h\cdot\nabla(\nabla\cdot f)}|$ and $\frac{2n^2}{n^2+r^2l^2} \le 2$ give $L^2(\Omega_L)$ norms bounded by $\|\nabla(\nabla\cdot f_{(n,l)})\|_{L^2(\Omega_L)} + 2\|\nabla\cdot f_{(n,l)}\|_{L^2(\Omega_L)} \le C\|f_{(n,l)}\|_{H^2(\Omega_L)}$.
 \end{itemize}
 Replacing $f$ by $g = \mathbb{P}f$ in the same estimates gives the second bound in \eqref{eq:F12_H2_bound}.
 
@@ -1165,9 +1214,9 @@ The same Fredholm argument applies directly to the auxiliary elliptic problems w
 \section{Quantitative Inputs from \texorpdfstring{\cite{CWZ2023}}{[CWZ23]}, Resolvent Proofs, and Semigroup Decay}
 \label{app:resolvent}
 
-This appendix records the quantitative artificial-BC and boundary-corrector bounds imported from~\cite{CWZ2023}, the disk-lifted $H^2(D)$ density transfer, the explicit universal constant $c_*$ and threshold $\nu_0(L_z)$, minor typographical corrections for~\cite{CWZ2023}, and the proofs of Lemmas~\ref{lem:spectral-margin} and~\ref{lem:corrector-L2}, Propositions~\ref{prop:WU-box} and~\ref{prop:axi-resolvent}, and Theorem~\ref{thm:semigroup}.
+This appendix records the quantitative artificial-BC and boundary-corrector bounds imported from~\cite{CWZ2023}, the disk-lifted $H^2(D)$ density transfer, the explicit universal constant $c_*$ and threshold $\nu_0(L_z)$, a remark on the text of~\cite{CWZ2023}, and the proofs of Lemmas~\ref{lem:spectral-margin} and~\ref{lem:corrector-L2}, Propositions~\ref{prop:WU-box} and~\ref{prop:axi-resolvent}, and Theorem~\ref{thm:semigroup}.
 
-We summarize in our notation the quantitative estimates from~\cite{CWZ2023} used below (recalling that~\cite{CWZ2023} uses the cylinder-weighted norms $\|f\|_{L^p}^p = \int_0^1 |f(r)|^p\,r\,dr$, so that $\|r J_1\|_{L^1}$ in~\cite[Proposition~7.1]{CWZ2023} equals $\int_0^1 r^2 |J_1(r)|\,dr$, and that every radial solution below is understood in the strong disk-lifted $H^2(D)$ class constructed in Theorem~\ref{thm:fredholm_existence} and Proposition~\ref{prop:fredholm_axi}, which excludes singular logarithmic radial profiles at $r=0$; see Remark~\ref{rem:cwz-typos} for minor typographical corrections and case-verification remarks for~\cite{CWZ2023}).
+We summarize in our notation the quantitative estimates from~\cite{CWZ2023} used below (recalling that~\cite{CWZ2023} uses the cylinder-weighted norms $\|f\|_{L^p}^p = \int_0^1 |f(r)|^p\,r\,dr$, so that $\|r J_1\|_{L^1}$ in~\cite[Proposition~7.1]{CWZ2023} equals $\int_0^1 r^2 |J_1(r)|\,dr$, and that every radial solution below is understood in the strong disk-lifted $H^2(D)$ class constructed in Theorem~\ref{thm:fredholm_existence} and Proposition~\ref{prop:fredholm_axi}, which excludes singular logarithmic radial profiles at $r=0$; see also Remark~\ref{rem:cwz-typos} on the text of~\cite{CWZ2023}).
 
 \emph{Transfer from unweighted $H^2(0,1)$ to disk-lifted $H^2(D)$ solutions.} Although certain radial a priori estimates in~\cite{CWZ2023} (such as~\cite[Proposition~5.6]{CWZ2023}) are stated for unweighted $H^2(0,1)$ profiles, every bound in Propositions~\ref{prop:cwz-nonaxi} and~\ref{prop:cwz-axi} transfers automatically to the disk-lifted $H^2(D)$ solutions of Theorem~\ref{thm:fredholm_existence} and Proposition~\ref{prop:fredholm_axi} by density: for any $L^2((0,1); r\,dr)$ forcing data (in the non-axisymmetric $(W, W_1, U)$ system, the axisymmetric meridional $(\Omega_1, W_2)$ system, or the axisymmetric pure-swirl $\hat u_\theta$ equation), approximating the forcing in $L^2((0,1); r\,dr)$ by smooth compactly supported radial functions $F_j \in C_c^\infty((0,1))$ produces disk-lifted solutions whose elliptic bootstrapping on the smooth disk $D$ places them in $C^\infty(\overline{D})$ (hence their radial profiles lie in $C^\infty([0,1]) \subset H^2(0,1)$). Applying the estimates of~\cite{CWZ2023} to these smooth approximations and passing to the limit via the bounded Fredholm inverses of Theorem~\ref{thm:fredholm_existence} and Proposition~\ref{prop:fredholm_axi} (which converge in $H^2(D)$, hence preserve both weighted radial norms and the wall-derivative trace $\partial_r W(1)$ or $\partial_r W_2(1)$) yields the same estimates for all disk-lifted $H^2(D)$ solutions.
 
@@ -1216,16 +1265,16 @@ Let $n = 0$ and $l \in \frac{2\pi}{L_z}\mathbb{Z}\setminus\{0\}$. There exist un
 \end{enumerate}
 \end{proposition}
 
-\begin{remark}[Typographical and case-coverage clarifications for~\cite{CWZ2023}]
+\begin{remark}[On the text of~\cite{CWZ2023}]
 \label{rem:cwz-typos}
-Several minor typographical slips and one case-split omission in the printed proofs of~\cite{CWZ2023} are clarified as follows:
+We used the arXiv version of~\cite{CWZ2023}. Two points in it need a word. Neither affects its results.
 \begin{enumerate}
-\item[(a)] \emph{Minor typos:} Proposition~6.1 states $\lambda_i \le c_6|\nu nl|^{1/2}$ (and system~(6.1) prints $W$ for $W_1$), whereas its proof in~\cite[Section~6]{CWZ2023} (and the error system~(6.3) and~\cite[Section~8.2]{CWZ2023}) uses $l\lambda_i \le c_6|\nu nl|^{1/2}$ and $W_1$; Proposition~7.2 prints a stray factor $n$ in $l\lambda_i \le c_8|\nu nl|^{1/2}$, whereas its proof uses $l\lambda_i \le c_8|\nu l|^{1/2}$; in Case~2 of Proposition~7.2 (the two displays preceding and including eq.~(7.10)), a stray factor $\nu$ multiplies $\|F\|_{L^2}$, whereas the correct bound without $\nu$ is used in eq.~(7.11). Likewise, the omitted scaling of~\cite[Proposition~5.4]{CWZ2023} follows from~\cite[Proposition~5.3]{CWZ2023} via $r = \rho x$, $l' = \rho l$, $\nu' = \nu/\rho^3$, $\lambda' = \lambda/\rho^2$; the citation of Proposition~5.3 in the Airy residual step of Proposition~5.1 refers to Proposition~5.6; the complex-parameter bound in Proposition~7.1 follows by moving the imaginary part $l\lambda_i J_1$ to the right-hand side and absorbing it via the real-parameter estimate (as in Proposition~4.2); in Lemma~7.1, the trace estimate uses the cylinder-weighted $L^1_r$ product norm $1 = |U(1)|^2 \le \|(2\partial_r U + U/r)U\|_{L^1_r} \le \|2\partial_r U + U/r\|_{L^2_r}\|U\|_{L^2_r}$ (rather than the printed $L^2$ label on the product) and the intermediate line uses $\nu\widetilde{A}_1^2\|U\|_{L^2(0,s)}^2 \le \Psi_3(s)$; and the weighted integral in Lemma~9.9 uses $(1-r)^4$ under the square root (likewise, Lemma~5.2 prints $A_1(s)^{1/2}$ for $A_1(s)$, and Proposition~7.2 Case~2 prints $\nu(n^2+l^2)/3$, $\partial_r W_5(1)$, and $|\partial_r W_{1,e}(1)|$ for $\nu(1+l^2)/3$, $\partial_r W_{1,a}(1)$, and $|\partial_r W_{1,a}(1)|$).
-\item[(b)] \emph{Exhaustive case coverage in Propositions~5.1 and~7.2:} In~\cite[Sections~5.3 and~7]{CWZ2023}, the printed case split (Case~1: $l\lambda_i \le \max(|l(\lambda-1)|/2, \nu(m^2+l^2)/3)$ and $|\nu/l|^{1/3} B_m \ge c^{-1}$; Case~2: $l\lambda_i \ge \max(|l(\lambda-1)|/2, \nu(m^2+l^2)/3)$, with $m = |n|$ for $n\ne 0$ and $m = 1$ for $n = 0$, $B_m^2 := m^2 + l^2 + |l(\lambda-1)|/\nu$) omits the admissible regime where both $l\lambda_i < \max(|l(\lambda-1)|/2, \nu(m^2+l^2)/3)$ and $|\nu/l|^{1/3} B_m < c^{-1}$ (e.g., $s = 0$, $\lambda = 1$, $\nu \ll 1$). Splitting instead exclusively according to $q^{-1/3} B_m \ge c^{-1}$ versus $q^{-1/3} B_m < c^{-1}$ (where $q := |l|/\nu > 1$) is completely exhaustive and closes both proofs without structural modification:
-\begin{itemize}
-\item If $q^{-1/3} B_m \ge c^{-1}$ and $l\lambda_i \le c|\nu m l|^{1/2}$, then violating $l\lambda_i \le \max(|l(\lambda-1)|/2, \nu(m^2+l^2)/3)$ would force $B_m^2 = q|\lambda-1| + m^2 + l^2 \le 5 q l\lambda_i / |l| \le 5 c (m q)^{1/2} \le 5 c (B_m q)^{1/2}$ (since $m \le B_m$), hence $q^{-1/3} B_m \le (5c)^{2/3} < c^{-1}$ for $c > 0$ sufficiently small, a contradiction. Thus Case~1 of~\cite{CWZ2023} applies whenever $q^{-1/3} B_m \ge c^{-1}$.
-\item If $q^{-1/3} B_m < c^{-1}$, then (taking $l > 0$ by complex conjugation) the Airy parameters $L := (2l/\nu)^{1/3} = (2q)^{1/3}$ and $d := \frac{\lambda - 1}{2} - \frac{i(m^2+l^2)\nu}{2l}$ satisfy $|L d| \le 2^{-2/3} q^{-2/3} B_m^2 \le 2^{-2/3} c^{-2}$ and $\operatorname{Im}(L d) \le \frac{1}{2} L \lambda_i = 2^{-2/3} l\lambda_i/(\nu^{1/3} l^{2/3}) \le 2^{-2/3} c (m/q^{1/3})^{1/2} \le 2^{-2/3} c^{1/2}$ (since $m \le B_m < c^{-1} q^{1/3}$), which is $\le \delta_0$ for $c > 0$ small (where the Airy zero-free and logarithmic-derivative bounds in~\cite[Lemmas~9.8--9.9]{CWZ2023} rest on~\cite[Lemmas~8.1--8.3]{CLWZ2020} and~\cite{Romanov1973}). Hence the Airy construction of~\cite[Sections~5.3 and~7]{CWZ2023} applies directly on the entire complementary regime $q^{-1/3} B_m < c^{-1}$, yielding residual $\|F\|_{L^2} \lesssim_c \nu L^{1/2}$, boundary-derivative error $\lesssim_c \nu^{-1/6}|l|^{-5/6}\|F\|_{L^2} \lesssim_c L^{-2}$, and principal Airy lower bound $\ge c' L^{-1}$ (using the $e^{-\beta y}$-weighted Romanov Airy integral with $\beta = \sqrt{m^2+l^2}/L \le c^{-1}$ and $\frac{1}{2}L\lambda_i \le \delta_0$ when $m+|l| \ge L$, non-vanishing on this compact set by~\cite[Lemmas~8.1--8.3]{CLWZ2020} and~\cite{Romanov1973}), which absorbs the error for $\nu/\min(|l|,1)$ sufficiently small and yields~\eqref{eq:cwz-51-52} and~\eqref{eq:cwz-72} on the entire half-plane $l\lambda_i \le c|\nu m l|^{1/2}$.
-\end{itemize}
+\item[(a)] \emph{Misprints.} In Proposition~6.1 the condition should read $l\lambda_i \le c_6|\nu nl|^{1/2}$, and the first two equations of~(6.1) should contain $\widehat{\Delta}_1^*W_1$ and $il(\lambda - r^2)W_1$, as in~(8.2) there. In Proposition~7.2, where $n = 0$, the condition should read $l\lambda_i \le c_8|\nu l|^{1/2}$. The proofs there use these conditions.
+\item[(b)] \emph{The two cases in the proofs of Propositions~5.1 and~7.2.} Let $m := \max(|n|,1)$, $q := |l|/\nu$, $B^2 := m^2 + l^2 + q|\lambda-1|$, and $M := \max\bigl(\tfrac12|l(\lambda-1)|,\, \tfrac13\nu(m^2+l^2)\bigr)$, and let $c \le \frac15$ be the constant $c_4$ or $c_8$ there, so that $l\lambda_i \le c|\nu ml|^{1/2}$ is assumed. The two cases are (1)~$l\lambda_i \le M$ and $q^{-1/3}B \ge c^{-1}$, and (2)~$l\lambda_i \ge M$. They do not cover $l\lambda_i < M$ with $q^{-1/3}B < c^{-1}$, for example $s = 0$, $\lambda = 1$ and $\nu$ small. The arguments given there cover this as well, if one splits according to the size of $q^{-1/3}B$ alone, as in the proof of~\cite[Lemma~5.2]{CWZ2023}. If $l\lambda_i \ge M$, then $B^2 \le 5l\lambda_i/\nu \le 5c(mq)^{1/2} \le 5c(Bq)^{1/2}$, so $q^{-1/3}B \le (5c)^{2/3} < c^{-1}$. Hence $q^{-1/3}B \ge c^{-1}$ implies $l\lambda_i < M$, and the proof of case~(1) applies. If $q^{-1/3}B < c^{-1}$, the proof of case~(2) applies, because it uses only this inequality, the bound on $l\lambda_i$, and that $\nu$ is small. For $l > 0$, $L := (2q)^{1/3}$, and $d := \frac12(\lambda-1) - \frac{i}{2q}(m^2+l^2)$, these give
+\[
+|Ld| \le \tfrac12L\,q^{-1}B^2 \le 2^{-2/3}c^{-2}, \qquad \operatorname{Im}(Ld) \le \tfrac12L\lambda_i \le 2^{-2/3}c\,\bigl(q^{-1/3}m\bigr)^{1/2} \le 2^{-2/3}c^{1/2},
+\]
+and for small $c$ these are the assumptions of~\cite[Lemma~9.9]{CWZ2023}.
 \end{enumerate}
 \end{remark}
 
@@ -1243,7 +1292,7 @@ Then for all $L_z > 0$, all $\nu \in (0, \nu_0(L_z)]$, all $s \in \mathbb{C}$ wi
 Since $L_\nu|_H$ is a relatively compact perturbation of $-\nu A_S|_H$, $s - L_\nu|_H$ is Fredholm of index~$0$ for every $s \in \mathbb{C}$ and $\sigma(L_\nu|_H)$ consists solely of isolated eigenvalues of finite multiplicity. Because $L_\nu$ commutes with $\mathcal{L}_\theta$ and $\partial_z$, it suffices to show $\ker(s - L_\nu)|_{\mathcal{E}_{n,l}} = \{0\}$ for every $(n,l)$ with $l \ne 0$ and every $s$ with $\operatorname{Re} s \ge -3\mu$ (which still satisfies $l\lambda_i \le 3\mu \le \frac34\min(c_1,c_6,c_7,c_8)|\nu l|^{1/2}$ by~\eqref{eq:nu0-mu-def}). Let $u_{(n,l)} \in D(L_\nu)\cap\mathcal{E}_{n,l}$ satisfy $(s - L_\nu)u_{(n,l)} = 0$ (which belongs to $C^\infty(\overline{\Omega}_L)$ by stationary Stokes elliptic bootstrapping on $\Omega_L$).
 \begin{itemize}
 \item If $n \ne 0$, then $(W, W_1, U)$ solves the homogeneous system~\eqref{eq:art-sys} with $F_1 = F_2 = 0$, $W(1) = \partial_r W(1) = 0$, and $W_1(1) = U(1)$ (by Lemma~\ref{lem:r0_bc} and Proposition~\ref{prop:wu_forcing}). If $W_1(1) = U(1) \ne 0$, normalizing by $W_1(1)$ produces a boundary-corrector solution satisfying~\eqref{eq:cwz-61}, contradicting $\partial_r W(1) = 0$. Hence $W_1(1) = U(1) = 0$, so~\eqref{eq:cwz-42-L2} gives $W_1 = U = 0$, and Proposition~\ref{prop:vel_recovery} yields $u_{(n,l)} = 0$.
-\item If $n = 0$, then $(\Omega_1, W_2)$ solves the homogeneous meridional system of Proposition~\ref{prop:wu_forcing} with $W_2(1) = \partial_r W_2(1) = 0$. If $\Omega_1(1) \ne 0$, normalizing by $\Omega_1(1)$ contradicts~\eqref{eq:cwz-72}; hence $\Omega_1(1) = 0$, so~\eqref{eq:cwz-71} forces $\Omega_1 = 0$, and Proposition~\ref{prop:vel_recovery_axi} gives $\hat u_r = \hat u_z = 0$. Independently, the axisymmetric swirl $\hat u_\theta$ solves the homogeneous Dirichlet equation $-\nu\widehat{\Delta}_{(1)}\hat u_\theta + il(\lambda - r^2)\hat u_\theta = 0$ with $\hat u_\theta(0) = \hat u_\theta(1) = 0$, so~\eqref{eq:cwz-71} forces $\hat u_\theta = 0$ as well (closing the pure-swirl $W = 0$ subcase noted in~\cite[Section~8.2]{CWZ2023}).
+\item If $n = 0$, then $(\Omega_1, W_2)$ solves the homogeneous meridional system of Proposition~\ref{prop:wu_forcing} with $W_2(1) = \partial_r W_2(1) = 0$. If $\Omega_1(1) \ne 0$, normalizing by $\Omega_1(1)$ contradicts~\eqref{eq:cwz-72}; hence $\Omega_1(1) = 0$, so~\eqref{eq:cwz-71} forces $\Omega_1 = 0$, and Proposition~\ref{prop:vel_recovery_axi} gives $\hat u_r = \hat u_z = 0$. Independently, the axisymmetric swirl $\hat u_\theta$ solves the homogeneous Dirichlet equation $-\nu\widehat{\Delta}_{(1)}\hat u_\theta + il(\lambda - r^2)\hat u_\theta = 0$ with $\hat u_\theta(0) = \hat u_\theta(1) = 0$, so~\eqref{eq:cwz-71} forces $\hat u_\theta = 0$ as well.
 \end{itemize}
 Thus $\sigma(L_\nu|_H) \subset \{\operatorname{Re} s < -3\mu\}$, so $m_1(\nu) \le -3\mu < -2\mu$.
 \end{proof}
@@ -1340,13 +1389,13 @@ Testing $\widehat{\Delta}_{(1)} W_2^{\mathrm{art}} = \Omega_1^{\mathrm{art}}$ ag
 \begin{equation}\label{eq:axi-bdry-both}
 |\partial_r W_2^{\mathrm{art}}(1)| \le C\min\Bigl(\nu^{-1/6}|l|^{-5/6},\; \bigl(|\nu l|^{1/2} + |\nu\lambda l^2|^{1/3}\bigr)^{-1}\Bigr)\|G_\theta\|_{L^2}.
 \end{equation}
-Next we bound $\widetilde{A}\|\Omega_1^b\|_{L^2}$ directly from the two exhaustive regimes of Remark~\ref{rem:cwz-typos}(b) applied to~\cite[Proposition~7.2]{CWZ2023}:
+Next we bound $\widetilde{A}\|\Omega_1^b\|_{L^2}$ directly in the two cases of Remark~\ref{rem:cwz-typos}(b) applied to~\cite[Proposition~7.2]{CWZ2023}:
 \begin{itemize}
 \item \emph{Case~1 ($|\nu/l|^{1/3}\widetilde{A}_1 \ge c_8^{-1}$, where $\widetilde{A} \sim \widetilde{A}_1$):} Writing $\Omega_1^b = \Omega_{1,a} + \Omega_{1,e}$, \cite[Lemma~7.1]{CWZ2023} gives $\|\Omega_{1,a}\|_{L^2} \le C\widetilde{A}_1^{-1/2}$ and $\|il(1-r^2)\Omega_{1,a}\|_{L^2} \le C|l|\widetilde{A}_1^{-3/2}$, while Proposition~\ref{prop:cwz-axi}(i) gives $|\nu l|^{1/2}\|\Omega_{1,e}\|_{L^2} \le C|l|\widetilde{A}_1^{-3/2}$. Using $|\nu/l|^{1/3}\widetilde{A}_1 \ge c_8^{-1}$,
 \[
 \widetilde{A}\|\Omega_1^b\|_{L^2} \le C\bigl(\widetilde{A}_1^{1/2} + |l/\nu|^{1/2}\widetilde{A}_1^{-1/2}\bigr) \le C\bigl(\widetilde{A}_1^{1/2} + |l/\nu|^{1/3}\bigr).
 \]
-\item \emph{Case~2 ($|\nu/l|^{1/3}\widetilde{A}_1 < c_8^{-1}$, Airy regime where $\widetilde{A} \sim L := |2l/\nu|^{1/3}$):} Taking $l > 0$ without loss of generality by complex conjugation, set $d := \frac{\lambda - 1}{2} - \frac{i(1+l^2)\nu}{2l}$, and let $w(r)$ be the Airy approximate solution of~\cite[Section~7 and Lemma~9.9]{CWZ2023} (with threshold parameter $\delta_0 > 0$ of~\cite[Lemma~9.8]{CWZ2023}, relying on~\cite[Lemmas~8.1--8.3]{CLWZ2020} and~\cite{Romanov1973}) and $F := -\nu\widehat{\Delta}_{(1)}(r^2 w) + il(\lambda - r^2)r^2 w$ its residual. By Remark~\ref{rem:cwz-typos}(b), $|L d| \le 2^{-2/3} c_8^{-2}$ and $\operatorname{Im}(L d) \le 2^{-2/3} c_8^{1/2} \le \delta_0$, so the Airy construction of~\cite[Section~7]{CWZ2023} applies directly: writing $\Omega_1^b = r^2 w + \Omega_{1,e}$, \cite[Lemma~9.9]{CWZ2023} gives $\|r^2 w\|_{L^2} \le C L^{-1/2}$, and the $L^2$ estimate immediately preceding~\cite[eq.~(7.10)]{CWZ2023} (see Remark~\ref{rem:cwz-typos}(a)) gives $|\nu l|^{1/2}\|\Omega_{1,e}\|_{L^2} \le C\|F\|_{L^2} \le C\nu^{5/6}|l|^{1/6}$, so $\|\Omega_{1,e}\|_{L^2} \le C L^{-1} \le C L^{-1/2}$. Thus $\widetilde{A}\|\Omega_1^b\|_{L^2} \le C\widetilde{A}^{1/2}$.
+\item \emph{Case~2 ($|\nu/l|^{1/3}\widetilde{A}_1 < c_8^{-1}$, Airy regime where $\widetilde{A} \sim L := |2l/\nu|^{1/3}$):} Taking $l > 0$ without loss of generality by complex conjugation, set $d := \frac{\lambda - 1}{2} - \frac{i(1+l^2)\nu}{2l}$, and let $w(r)$ be the Airy approximate solution of~\cite[Section~7 and Lemma~9.9]{CWZ2023} (with threshold parameter $\delta_0 > 0$ of~\cite[Lemma~9.8]{CWZ2023}, relying on~\cite[Lemmas~8.1--8.3]{CLWZ2020} and~\cite{Romanov1973}) and $F := -\nu\widehat{\Delta}_{(1)}(r^2 w) + il(\lambda - r^2)r^2 w$ its residual. By Remark~\ref{rem:cwz-typos}(b), $|L d| \le 2^{-2/3} c_8^{-2}$ and $\operatorname{Im}(L d) \le 2^{-2/3} c_8^{1/2} \le \delta_0$, so~\cite[Lemma~9.9]{CWZ2023} applies. It gives $\|r^2 w\|_{L^2} \le C L^{-1/2}$ and, as in~\cite[Section~7]{CWZ2023}, $\|F\|_{L^2} \le C\nu^{5/6}|l|^{1/6}$. The difference $\Omega_{1,e} := \Omega_1^b - r^2 w$ vanishes at $r = 0$ and $r = 1$ and solves the equation of Proposition~\ref{prop:cwz-axi}(i) with the force $-F$. Hence $|\nu l|^{1/2}\|\Omega_{1,e}\|_{L^2} \le C\|F\|_{L^2} \le C\nu^{5/6}|l|^{1/6}$, so $\|\Omega_{1,e}\|_{L^2} \le C L^{-1} \le C L^{-1/2}$. Thus $\widetilde{A}\|\Omega_1^b\|_{L^2} \le C\widetilde{A}^{1/2}$.
 \end{itemize}
 In both cases, $\widetilde{A}\|\Omega_1^b\|_{L^2} \le C\bigl(|l\lambda/\nu|^{1/4} + |l/\nu|^{1/3} + 1 + |l|^{1/2}\bigr)$ (since $|l|/\nu > 1 \implies |l/\nu|^{1/4} \le |l/\nu|^{1/3}$). Pairing the single $\lambda$-dependent term $|l\lambda/\nu|^{1/4}$ (which vanishes identically if $\lambda = 0$) with the second bound in~\eqref{eq:axi-bdry-both} via $(|\nu\lambda l^2|^{1/3})^{3/4}(|\nu l|^{1/2})^{1/4} = \nu^{3/8}|\lambda|^{1/4}|l|^{5/8}$, and pairing the $\lambda$-independent terms $|l/\nu|^{1/3} + 1 + |l|^{1/2}$ with the first bound $\nu^{-1/6}|l|^{-5/6}$ in~\eqref{eq:axi-bdry-both}, we obtain by~\eqref{eq:cwz-72}:
 \begin{align*}
@@ -1922,10 +1971,480 @@ for $\varepsilon_1 = \varepsilon_1(L_z) > 0$ sufficiently small. By continuity, 
 
 
 
+\section{Larger Data: Proofs of Theorems~\texorpdfstring{\ref{thm:stability}}{1.4} and~\texorpdfstring{\ref{thm:smooth}}{1.5}}\label{app:stability}
+
+\subsection{Linear Estimates With the Viscous Weight}\label{sec:viscous}
+
+Theorem~\ref{thm:linear} measures the non-zero modes with the fast weight $e^{\mu t}$. For the largest class of data we use the slower weight $e^{c_0\nu t}$, where $c_0 = \frac14\min\{\lambda_1(D),1\}$ as in~\eqref{eq:nu0-mu-def}, so that $c_0\nu \le \mu$. With this weight all modes can be treated together, and the loss in powers of $\nu$ is smaller. For $0 \le \sigma \le \mu$ consider
+\begin{equation}\label{eq:weighted}
+\partial_t v = (L_\nu + \sigma) v + \mathbb{P} g, \qquad v(0) = v_{\mathrm{in}} .
+\end{equation}
+If $u$ solves~\eqref{eq:pertNS}, then $v = e^{\sigma t}u$ solves~\eqref{eq:weighted} with $g = -e^{\sigma t}u\cdot\nabla u$. For a field $v$ on $(0,T)\times\Omega_L$, $T \le \infty$, put
+\begin{equation}\label{eq:E0E1}
+E_0(v) := \|v\|_{L^\infty_T L^2} + \nu^{1/2}\|\nabla v\|_{L^2_T L^2}, \qquad
+E_1(v) := \|v\|_{L^\infty_T H^1} + \nu^{1/2}\|v\|_{L^2_T H^2},
+\end{equation}
+where $L^p_T Y := L^p(0,T;Y)$. The main linear estimate is the following.
+
+\begin{proposition}[Viscous weight]\label{prop:viscous}
+Let $\sigma = c_0\nu$. For every $L_z > 0$ there are $\nu_0(L_z) > 0$ and $C(L_z)$ such that for $0 < \nu \le \nu_0(L_z)$, $v_{\mathrm{in}} \in L^2_\sigma(\Omega_L)$, and $g \in L^2(0,\infty;L^2(\Omega_L))$, the solution of~\eqref{eq:weighted} satisfies
+\begin{equation}\label{eq:viscous-L2}
+E_0(v) + \|r v_r\|_{L^2_\infty L^2} \le C(L_z)\,\nu^{-1}\bigl(\|v_{\mathrm{in}}\|_{L^2} + \nu^{-1/2}\|g\|_{L^2_\infty L^2}\bigr).
+\end{equation}
+If moreover $v_{\mathrm{in}} \in H^1_{0,\sigma}(\Omega_L)$, then $v \in C([0,\infty);H^1_{0,\sigma}(\Omega_L))$ and
+\begin{equation}\label{eq:viscous-H1}
+E_1(v) \le C(L_z)\,\nu^{-5/3}\bigl(\|v_{\mathrm{in}}\|_{H^1} + \nu^{-1/2}\|g\|_{L^2_\infty L^2}\bigr).
+\end{equation}
+\end{proposition}
+
+\subsection{Two Energy Inequalities}
+We use the $H^2$ regularity of the Stokes problem in the form $\|v\|_{H^2(\Omega_L)} \le C(L_z)\|A_S v\|_{L^2(\Omega_L)}$ for $v \in D(A_S)$. For a fixed period it follows from the theorem for smooth bounded domains~\cite[Chapter~IV]{Galdi2011}, \cite[Chapter~I, Section~2]{Temam2001}: extend $v$ and its mean-zero pressure periodically, multiply by a cutoff in $z$ that equals one on a period, and round the ends of the cylinder outside the support of the cutoff. The pressure is bounded in $L^2$ by means of a bounded right inverse of the divergence on $D \times (0,L_z)$.
+
+\begin{lemma}[Energy inequalities]\label{lem:two-energies}
+Let $0 \le \sigma \le \mu$, and let $v \in C([0,T];H^1_{0,\sigma}(\Omega_L)) \cap L^2(0,T;H^2(\Omega_L))$ solve~\eqref{eq:weighted} with $g \in L^2(0,T;L^2(\Omega_L))$. Then for almost all $t$
+\begin{gather}
+\tfrac12\tfrac{d}{dt}\|v\|_{L^2}^2 + \nu\|\nabla v\|_{L^2}^2 = \sigma\|v\|_{L^2}^2 + 2\operatorname{Re}\langle r v_r, v_z\rangle + \operatorname{Re}\langle g, v\rangle,\label{eq:level1}\\
+\tfrac{d}{dt}\|\nabla v\|_{L^2}^2 + \nu\|A_S v\|_{L^2}^2 \le C(L_z)\Bigl(\|\nabla v\|_{L^2}^2 + \nu^{-1/3}\|\partial_z v_r\|_{L^2}^{4/3}\|\nabla v\|_{L^2}^{2/3} + \nu^{-1}\|r v_r\|_{L^2}^2 + \nu^{-1}\|g\|_{L^2}^2\Bigr).\label{eq:level2}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+The first line is the inner product of~\eqref{eq:weighted} with $v$. The transport term drops out because $\operatorname{Re}\langle V\partial_z v, v\rangle = 0$. For the second line, take the inner product with $A_S v = -\Delta v + \nabla q$, where $q$ has mean zero. Since $\partial_z v = 0$ on $\partial\Omega_L$ and $\nabla V = -2re_r$, integration by parts gives
+\begin{align*}
+\operatorname{Re}\langle V\partial_z v, \Delta v\rangle &= -\operatorname{Re}\langle \nabla V\otimes\partial_z v, \nabla v\rangle - \operatorname{Re}\langle V\partial_z\nabla v, \nabla v\rangle = 2\operatorname{Re}\langle r e_r\otimes\partial_z v, \nabla v\rangle,\\
+-\langle V\partial_z v, \nabla q\rangle &= \langle \nabla V\cdot\partial_z v, q\rangle = -2\langle r\partial_z v_r, q\rangle .
+\end{align*}
+Hence
+\begin{equation}\label{eq:level2-id}
+\begin{aligned}
+\tfrac12\tfrac{d}{dt}\|\nabla v\|_{L^2}^2 + \nu\|A_S v\|_{L^2}^2 = \sigma\|\nabla v\|_{L^2}^2 + \operatorname{Re}\bigl(&2\langle r e_r\otimes\partial_z v, \nabla v\rangle - 2\langle r\partial_z v_r, q\rangle\\
+&+ 2\langle r v_r e_z, A_S v\rangle + \langle g, A_S v\rangle\bigr).
+\end{aligned}
+\end{equation}
+By Lemma~\ref{lem:stokes-pressure} and Young's inequality with exponents $4$ and $\frac43$,
+\[
+2|\langle r\partial_z v_r, q\rangle| \le C(L_z)\|\partial_z v_r\|_{L^2}\|\nabla v\|_{L^2}^{1/2}\|A_S v\|_{L^2}^{1/2}
+\le \tfrac{\nu}{8}\|A_S v\|_{L^2}^2 + C(L_z)\nu^{-1/3}\|\partial_z v_r\|_{L^2}^{4/3}\|\nabla v\|_{L^2}^{2/3}.
+\]
+The last two terms of~\eqref{eq:level2-id} are at most $\frac{\nu}{4}\|A_S v\|_{L^2}^2 + C\nu^{-1}(\|r v_r\|_{L^2}^2 + \|g\|_{L^2}^2)$, and $\sigma \le \mu \le \frac12$. This proves~\eqref{eq:level2}.
+\end{proof}
+
+\subsection{Reduction to Two Factors}
+From here to the end of Appendix~\ref{subsec:sum-modes}, $\sigma = c_0\nu$. We may take $g$ smooth with compact support in $t \in (0,\infty)$; the general case follows by density. All parts of~\eqref{eq:weighted} respect the decomposition~\eqref{eq:Hk_orthog}, so we work on one mode $(n,l)$, with radial norms. Put
+\[
+\mathcal{N} := \|v_{\mathrm{in}}\|_{L^2} + \nu^{-1/2}\|g\|_{L^2_\infty L^2} \qquad\text{(on this mode).}
+\]
+Since $c_0 \le \frac14\lambda_1(D)$, Lemma~\ref{lem:coercivity} gives $\sigma\|v\|_{L^2}^2 \le \frac{\nu}{4}\|\nabla v\|_{L^2}^2$, and $|\langle g,v\rangle| \le \frac{\nu}{4}\|\nabla v\|_{L^2}^2 + C\nu^{-1}\|g\|_{L^2}^2$. Integrating~\eqref{eq:level1} we get
+\begin{equation}\label{eq:two-factors}
+\sup_t\|v\|_{L^2}^2 + \nu\|\nabla v\|_{L^2_\infty L^2}^2 \le C\bigl(\mathcal{N}^2 + \|r v_r\|_{L^2_\infty L^2}\|v_z\|_{L^2_\infty L^2}\bigr).
+\end{equation}
+So it suffices to prove on each mode, with constants independent of $(n,l)$,
+\begin{equation}\label{eq:product-goal}
+\|r v_r\|_{L^2_\infty L^2} \le C(L_z)\nu^{-1}\mathcal{N}, \qquad \|r v_r\|_{L^2_\infty L^2}\|v_z\|_{L^2_\infty L^2} \le C(L_z)\nu^{-2}\mathcal{N}^2 .
+\end{equation}
+
+\emph{Very high modes.} Let $\kappa^2 := \max(|n|-1,0)^2 + l^2$ and $\nu\kappa^2 \ge 4$. By~\eqref{eq:mode_coercivity}, $2|\langle r v_r, v_z\rangle| \le \|v\|_{L^2}^2 \le \frac{\nu}{4}\|\nabla v\|_{L^2}^2$. This term can be absorbed in~\eqref{eq:level1}, and $E_0(v) + \|v\|_{L^2_\infty L^2} \le C\mathcal{N}$.
+
+\emph{The axial mean.} Let $l = 0$. On fields that do not depend on $z$, the projection $\mathbb{P}$ acts on the horizontal components only. So $v_h$ solves a Stokes problem on $D$ without lift-up, and $\|v_h\|_{L^2_\infty L^2} \le C\nu^{-1/2}\mathcal{N}$. The component $v_z$ solves $\partial_t v_z = \nu\Delta_h v_z + c_0\nu v_z + 2rv_r + g_z$ with Dirichlet data. Testing with $v_z$ gives
+\[
+\nu^{1/2}\|v_z\|_{L^2_\infty L^2} \le C\bigl(\|v_{\mathrm{in}}\|_{L^2} + \nu^{-1/2}\|r v_r\|_{L^2_\infty L^2} + \nu^{-1/2}\|g\|_{L^2_\infty L^2}\bigr) \le C\nu^{-1}\mathcal{N},
+\]
+hence $\|v_z\|_{L^2_\infty L^2} \le C\nu^{-3/2}\mathcal{N}$, and~\eqref{eq:product-goal} holds.
+
+In the remaining case $l \ne 0$ and $\nu\kappa^2 < 4$. By complex conjugation and by the reflection $\theta \mapsto -\theta$ we may assume $l > 0$ and $n \ge 0$. From here on $q$ no longer denotes the pressure. Put
+\begin{equation}\label{eq:q-def}
+q := l/\nu, \qquad\text{so that}\qquad q \ge 2, \qquad l \ge \alpha = 2\pi/L_z, \qquad l^3 \le 4q, \qquad n \le 3\nu^{-1/2}.
+\end{equation}
+
+\subsection{Subtraction of the Transported Stokes Flow}
+Let $\eta$ solve~\eqref{eq:weighted} without the lift-up term, with the same initial value and the same force:
+\[
+\partial_t\eta = -\nu A_S\eta - \mathbb{P}(V\partial_z\eta) + c_0\nu\eta + \mathbb{P}g, \qquad \eta(0) = v_{\mathrm{in}} .
+\]
+Since $\operatorname{Re}\langle V\partial_z\eta, \eta\rangle = 0$, the energy identity for $\eta$ gives
+\begin{equation}\label{eq:eta-bound}
+\sup_t\|\eta\|_{L^2} + \nu^{1/2}\|\nabla\eta\|_{L^2_\infty L^2} \le C\mathcal{N}, \qquad\text{so}\qquad \|\eta\|_{L^2_\infty L^2} \le C\nu^{-1/2}\mathcal{N}.
+\end{equation}
+The difference $\zeta := v - \eta$ starts from zero and is driven by a purely axial force:
+\begin{equation}\label{eq:zeta}
+\partial_t\zeta = (L_\nu + c_0\nu)\zeta + \mathbb{P}(f_z e_z), \qquad \zeta(0) = 0, \qquad f_z := 2r\eta_r .
+\end{equation}
+We shall prove
+\begin{equation}\label{eq:zeta-goal}
+\|r\zeta_r\|_{L^2_\infty L^2} + \|\zeta_z\|_{L^2_\infty L^2} \le C(L_z)\nu^{-1}\mathcal{N}.
+\end{equation}
+Together with~\eqref{eq:eta-bound} this implies~\eqref{eq:product-goal}.
+
+By Lemma~\ref{lem:spectral-margin} and $c_0\nu \le \mu$, the semigroup generated by $L_\nu + c_0\nu$ on $H$ decays exponentially. Hence $v$ decays exponentially after the support of $g$, and so does $\eta$ by its energy identity. So $\zeta \in L^2(0,\infty;L^2)$, with a norm that does not enter the final bounds. Because $\zeta(0) = 0$, the extension of $\zeta$ by zero to $t < 0$ solves~\eqref{eq:zeta} on $\mathbb{R}$, and its Fourier transform in time satisfies
+\[
+(s - L_\nu)\widetilde\zeta(\tau) = \mathbb{P}\bigl(\widetilde f_z(\tau) e_z\bigr), \qquad s = -c_0\nu + i\tau, \qquad \tau \in \mathbb{R}.
+\]
+Put $\lambda = s/(il) + 1$ as in~\eqref{eq:lambda_def}. Then $l\lambda_i = c_0\nu \le \mu$, so all hypotheses of Propositions~\ref{prop:cwz-nonaxi} and~\ref{prop:cwz-axi} hold. We omit the tilde.
+
+By Proposition~\ref{prop:wu_forcing}, applied to the force $f_z e_z$, the reduced forces are
+\begin{equation}\label{eq:axial-forces}
+F_1 = -il\,r\partial_r f_z, \qquad F_2 = F_1 - \frac{2iln^2}{n^2+r^2l^2}f_z \quad (n \ge 1), \qquad G_\theta = -il\,\partial_r f_z \quad (n = 0).
+\end{equation}
+They contain only one radial derivative of $\eta$. Let $S = S(\tau)$ be the radial $L^2$ norm of $(F_1,F_2)$ or of $G_\theta$. By~\eqref{eq:eta-bound},
+\begin{equation}\label{eq:S-bound}
+\|S\|_{L^2_\tau} \le Cl\,\|\nabla\eta\|_{L^2_\infty L^2} \le Cl\,\nu^{-1/2}\mathcal{N}.
+\end{equation}
+Proposition~\ref{prop:wu_forcing} is stated for smooth forces. For fixed $\tau$ the velocity depends continuously in $L^2$ on the force in $L^2$. Smooth functions are dense in $H^1(D)$ on each angular mode, so the bounds below for the velocity in terms of $l\|f_z\|_{H^1(D)}$ extend to all $f_z \in H^1(D)$.
+
+\subsection{Axisymmetric Modes}
+Let $n = 0$. The swirl of $\zeta$ vanishes, because its equation has no force. For the rest we decompose $\Omega_1 = \Omega_1^{\mathrm{art}} + \beta_0\Omega_1^b$ as in the proof of Proposition~\ref{prop:axi-resolvent}. Since $\nu l = \nu^2 q$, the estimates~\eqref{eq:axi-art} and~\eqref{eq:axi-bdry-both} read
+\begin{equation}\label{eq:axi-visc}
+\|\Omega_1^{\mathrm{art}}\|_{L^2} \le C\nu^{-1}q^{-1/2}S, \qquad |\partial_r W_2^{\mathrm{art}}(1)| \le C\nu^{-1}q^{-5/6}S,
+\end{equation}
+and~\eqref{eq:cwz-72} together with the bound for $\widetilde A\|\Omega_1^b\|_{L^2}$ in that proof gives
+\begin{equation}\label{eq:axi-beta}
+|\beta_0|\,\|\Omega_1^b\|_{L^2} \le C\bigl((q|\lambda|)^{1/4} + q^{1/3} + 1 + l^{1/2}\bigr)|\partial_r W_2^{\mathrm{art}}(1)| .
+\end{equation}
+By~\eqref{eq:q-def}, $1 + l^{1/2} \le Cq^{1/6}$.
+
+If $|\lambda| \le 2$, the bracket in~\eqref{eq:axi-beta} is at most $Cq^{1/3}$, and~\eqref{eq:axi-visc} gives $|\beta_0|\|\Omega_1^b\|_{L^2} \le C\nu^{-1}q^{-1/2}S$.
+
+If $|\lambda| > 2$, then $\lambda_i = c_0/q \le \frac18$, so $\lambda_r - r^2$ has one sign on $(0,1)$ and $|\lambda_r - r^2| \ge c|\lambda|$. The imaginary part of the equation for $\Omega_1^{\mathrm{art}}$, tested with $\Omega_1^{\mathrm{art}}$, yields $\|\Omega_1^{\mathrm{art}}\|_{L^2} \le C(\nu q|\lambda|)^{-1}S$. The same bound holds for $|\partial_r W_2^{\mathrm{art}}(1)| = |\langle\Omega_1^{\mathrm{art}}, J\rangle|$, because $\|J\|_{L^2} \le \frac12$. Hence
+\[
+|\beta_0|\|\Omega_1^b\|_{L^2} \le C\nu^{-1}\bigl((q|\lambda|)^{-3/4} + q^{-2/3} + q^{-5/6}\bigr)S \le C\nu^{-1}q^{-1/2}S .
+\]
+
+In both cases $\|\Omega_1\|_{L^2} \le C\nu^{-1}q^{-1/2}S$. By Proposition~\ref{prop:vel_recovery_axi} and~\eqref{eq:S-bound}, and since $q^{-1/2}\,l\,\nu^{-1/2} = l^{1/2}$,
+\[
+\|\zeta_r\|_{L^2_\infty L^2} \le \frac{C\nu^{-1}l^{1/2}}{1+l^2}\,\mathcal{N}, \qquad
+\|\zeta_z\|_{L^2_\infty L^2} \le \frac{C\nu^{-1}l^{-1/2}}{(1+l^2)^{1/2}}\,\mathcal{N}.
+\]
+Since $l \ge \alpha$, this proves~\eqref{eq:zeta-goal} for $n = 0$.
+
+\subsection{Non-Axisymmetric Modes}\label{subsec:nonaxi-visc}
+Let $n \ge 1$. Put $a(r) := 2rl^2/(n^2+r^2l^2)$ and
+\begin{equation}\label{eq:mZA}
+m := n + l, \qquad Z := (nq)^{1/2} + (q^2|\lambda|)^{1/3}, \qquad A = (q|\lambda-1|)^{1/2} + q^{1/3} + m ,
+\end{equation}
+where $A$ is the scale~\eqref{eq:A-def}. Let $(W^{\mathrm{art}},W_1^{\mathrm{art}},U^{\mathrm{art}})$ and $\beta(W^b,W_1^b,U^b)$ be the two parts of the solution as in the proof of Proposition~\ref{prop:WU-box}. Since $|\nu nl|^{1/2} + |\nu\lambda l^2|^{1/3} = \nu Z$, the bounds~\eqref{eq:cwz-42-L2}, \eqref{eq:cwz-42-bdry}, and~\eqref{eq:cwz-61} give
+\begin{equation}\label{eq:art-beta}
+\|(W_1^{\mathrm{art}},U^{\mathrm{art}})\|_{L^2} \le \frac{CS}{\nu Z}, \qquad
+|\beta| \le \frac{CA\,m^{5/4}\,S}{\nu\,n\,q^{1/4}\,Z^{3/4}} .
+\end{equation}
+As in the proof of Lemma~\ref{lem:corrector-L2} we split the corrector,
+\[
+(W^b, W_1^b, U^b) = (W_a, U_a, U_a) + (W_e, W_{1,e}, U_e).
+\]
+The first part has the same function $U_a$ in the second and third place. The second part solves~\eqref{eq:art-sys} with a force $(F_{1,e},F_{2,e})$ whose norm $S_e$ satisfies, by the bounds in that proof,
+\begin{equation}\label{eq:Se}
+S_e \le C\bigl(\nu l^2n^2m^{-4}A^{-1/2} + n^2l\,m^{-5/2}A^{-2}\bigr).
+\end{equation}
+We also need that $U_a$ is concentrated at the wall. The following bound is shown in the proof of~\cite[Lemma~6.1]{CWZ2023}:
+\begin{equation}\label{eq:Ua-local}
+\Psi(\rho) := \int_0^\rho |U_a|^2\,r\,dr \le CA^{-1}e^{-c(1-\rho)A}, \qquad 0 < \rho \le 1 .
+\end{equation}
+To see it, note that the second bound in~\eqref{eq:cwz-51-52} is $\Psi \le CA(\rho)^{-1}\Psi'$. So $\Psi(\rho) \le \Psi(1)\exp(-c\int_\rho^1 A(r)\,dr)$, where $\Psi(1) \le CA^{-1}$, and $\int_\rho^1 A(r)\,dr \ge c(1-\rho)A$ by~\cite[Lemma~9.6]{CWZ2023}.
+
+\begin{lemma}\label{lem:combined}
+The combined artificial part satisfies $\|(W_1^{\mathrm{art}},U^{\mathrm{art}}) + \beta(W_{1,e},U_e)\|_{L^2} \le CS/(\nu Z)$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:cwz-42-L2}, $\|(W_{1,e},U_e)\|_{L^2} \le CS_e/(\nu Z)$. By~\eqref{eq:art-beta} it remains to show $|\beta|S_e \le CS$. The first term of~\eqref{eq:Se} contributes to $|\beta|S_e/S$ at most a constant times
+\[
+l^2n\,m^{-11/4}A^{1/2}q^{-1/4}Z^{-3/4}, \qquad\text{where}\qquad A^{1/2} \le C\bigl((q|\lambda|)^{1/4} + q^{1/4} + m^{1/2}\bigr).
+\]
+Since $Z \ge (q^2|\lambda|)^{1/3}$ and $Z \ge q^{1/2}$, the first two terms of $A^{1/2}$ contribute at most $Cl^{1/4}(q^{-1/2} + q^{-3/8})$, and the last one at most $Cl^{3/4}q^{-5/8}$. All of this is bounded because $l^3 \le 4q$. The second term of~\eqref{eq:Se} contributes at most a constant times
+\[
+n\,m^{-5/4}q^{3/4}A^{-1}Z^{-3/4}.
+\]
+If $|\lambda| \ge \frac12$, then $A \ge q^{1/3}$ and $Z \ge cq^{2/3}$. If $|\lambda| < \frac12$, then $A \ge cq^{1/2}$ and $Z \ge q^{1/2}$. In both cases the product is bounded.
+\end{proof}
+
+\begin{lemma}\label{lem:common-profile}
+The common profile satisfies
+\begin{equation}\label{eq:profile}
+m\|W_a\|_{L^2} + \|\partial_r W_a\|_{L^2} \le CA^{-3/2}, \qquad \|a\,\partial_r W_a\|_{L^2} \le C\min(1, l^2/n^2)\,A^{-3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall from~\eqref{eq:V1_def} and Lemma~\ref{lem:delta1_coercive} that $\|\phi\|_1^2 = \|\partial_r\phi\|_{L^2}^2 + n^2\|\phi/r\|_{L^2}^2 + l^2\|\phi\|_{L^2}^2$ and $\frac12\|\phi\|_1^2 \le -\operatorname{Re}\langle\widehat\Delta_1\phi,\phi\rangle$ for $\phi \in V_1$. In particular $m\|\phi\|_{L^2} \le C\|\phi\|_1$. By Hardy's inequality at $r = 1$, $\|\phi/(1-r)\|_{L^2} \le C\|\phi\|_1$. By~\eqref{eq:Ua-local},
+\[
+\|(1-r)U_a\|_{L^2}^2 = \int_0^1 2(1-\rho)\Psi(\rho)\,d\rho \le CA^{-3}.
+\]
+Testing $\widehat\Delta_1W_a = U_a$ with $W_a$ gives $\frac12\|W_a\|_1^2 \le \|(1-r)U_a\|_{L^2}\|W_a/(1-r)\|_{L^2} \le CA^{-3/2}\|W_a\|_1$. This is the first bound in~\eqref{eq:profile}.
+
+If $l \le n$, use $a \le 2l^2/n^2$. Let $l > n$. For $r \ge \frac12$ use $a \le 2/r \le 4$. For $r \le \frac12$ take a smooth cutoff $\chi$ with $\chi = 1$ on $[0,\frac12]$ and $\chi = 0$ on $[\frac34,1]$. Then
+\[
+\widehat\Delta_1(\chi W_a) = \chi U_a + 2\chi'\partial_r W_a + \bigl(\chi'' + (r^{-1}-a)\chi'\bigr)W_a ,
+\]
+and by~\eqref{eq:Ua-local} and the first bound in~\eqref{eq:profile} the right side is $O(A^{-3/2})$ in $L^2$. Coercivity gives $\|\chi W_a\|_1 \le Cm^{-1}A^{-3/2}$. Since $a \le l/n \le m$ by~\eqref{eq:coeff_bound}, the inner half contributes at most $CA^{-3/2}$ to $\|a\,\partial_rW_a\|_{L^2}$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:zeta-goal} for $n \ge 1$]
+Recall from~\eqref{eq:uz_algebra} that
+\begin{equation}\label{eq:recovery-zeta}
+r\zeta_r = W, \qquad 2il\zeta_z = U - W_1 - a\,\partial_r W .
+\end{equation}
+
+\emph{The combined artificial part.} By Lemma~\ref{lem:combined}, \eqref{eq:S-bound}, and $Z \ge (nq)^{1/2}$, its norm $\|(W_1,U)\|_{L^2}$ is at most $C\nu^{-1}(l/n)^{1/2}\mathcal{N}$ in $L^2_\tau$. Coercivity gives $\|W\|_1 \le Cm^{-1}\|W_1\|_{L^2}$, hence $\|W\|_{L^2} \le Cm^{-2}\|W_1\|_{L^2}$, and $\|a\,\partial_rW\|_{L^2} \le C\frac{l}{n}m^{-1}\|W_1\|_{L^2} \le C\|W_1\|_{L^2}$. So by~\eqref{eq:recovery-zeta} this part contributes to $r\zeta_r$ and $\zeta_z$ at most
+\[
+C\nu^{-1}\,l^{1/2}m^{-2}\,\mathcal{N} \qquad\text{and}\qquad C\nu^{-1}\,l^{-1/2}\,\mathcal{N}.
+\]
+Both are at most $C(L_z)\nu^{-1}\mathcal{N}$, because $m \ge \max(1,l)$ and $l \ge \alpha$.
+
+\emph{The common profile.} For the remaining triple $\beta(W_a,U_a,U_a)$ the difference $U - W_1$ in~\eqref{eq:recovery-zeta} vanishes identically. By~\eqref{eq:profile} its contributions to $r\zeta_r$ and $\zeta_z$ are at most
+\[
+C|\beta|A^{-3/2}\,m^{-1} \qquad\text{and}\qquad C|\beta|A^{-3/2}\,l^{-1}\min(1,l^2/n^2).
+\]
+Since $A \ge q^{1/3}$ and $Z \ge q^{1/2}$, \eqref{eq:art-beta} and~\eqref{eq:S-bound} give
+\[
+\bigl\||\beta|A^{-3/2}\bigr\|_{L^2_\tau} \le \frac{Cm^{5/4}}{\nu n}\,q^{-\frac14-\frac16-\frac38}\,l\,\nu^{-1/2}\mathcal{N}
+= C\nu^{-1}l^{1/2}\,\frac{m^{5/4}}{n}\,q^{-7/24}\mathcal{N}.
+\]
+If $n \ge l$, the two contributions are at most $C\nu^{-1}\mathcal{N}$ times $l^{1/2}n^{-3/4}$ and $l^{3/2}n^{-7/4}$, which are at most $1$. If $n < l$, both are at most $C\nu^{-1}\mathcal{N}$ times $l^{3/4}q^{-7/24}$, which is bounded because $l^3 \le 4q$.
+\end{proof}
+
+\subsection{Sum Over the Modes and the \texorpdfstring{$H^1$}{H1} Estimate}\label{subsec:sum-modes}
+
+\begin{proof}[Proof of Proposition~\ref{prop:viscous}]
+On each mode~\eqref{eq:product-goal} holds, so~\eqref{eq:two-factors} gives $E_0(v) + \|rv_r\|_{L^2_\infty L^2} \le C(L_z)\nu^{-1}\mathcal{N}$ there. We square and add over $(n,l)$. The supremum in time of the sum is at most the sum of the suprema. This proves~\eqref{eq:viscous-L2}.
+
+Let $v_{\mathrm{in}} \in H^1_{0,\sigma}(\Omega_L)$. The lower-order terms of $L_\nu$ are bounded from $H^1$ to $L^2$, so $v \in C([0,T];H^1_{0,\sigma}) \cap L^2(0,T;D(A_S))$ for every finite $T$, by the theory of the Stokes semigroup. In~\eqref{eq:level2} we bound $\|\partial_zv_r\|_{L^2}$ by $\|\nabla v\|_{L^2}$ and integrate. With $\mathcal{N}_1 := \|v_{\mathrm{in}}\|_{H^1} + \nu^{-1/2}\|g\|_{L^2_\infty L^2}$ and~\eqref{eq:viscous-L2},
+\begin{align*}
+\sup_t\|\nabla v\|_{L^2}^2 + \nu\|A_Sv\|_{L^2_\infty L^2}^2
+&\le C(L_z)\bigl(\mathcal{N}_1^2 + \nu^{-1/3}\|\nabla v\|_{L^2_\infty L^2}^2 + \nu^{-1}\|rv_r\|_{L^2_\infty L^2}^2\bigr)\\
+&\le C(L_z)\bigl(1 + \nu^{-1/3}\,\nu^{-3} + \nu^{-1}\,\nu^{-2}\bigr)\mathcal{N}_1^2 \le C(L_z)\nu^{-10/3}\mathcal{N}_1^2 .
+\end{align*}
+Taking square roots gives~\eqref{eq:viscous-H1}.
+\end{proof}
+
+\subsection{Nonlinear Stability}\label{sec:stability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+Let $\sigma = c_0\nu$. If $u$ solves~\eqref{eq:pertNS}, then $v = e^{\sigma t}u$ solves
+\begin{equation}\label{eq:fixed-point}
+\partial_tv = (L_\nu+\sigma)v - e^{-\sigma t}\,\mathbb{P}(v\cdot\nabla v), \qquad v(0) = u_{\mathrm{in}} .
+\end{equation}
+Let $\mathcal{X}$ be the space of all $v \in C([0,\infty);H^1_{0,\sigma}(\Omega_L)) \cap L^2(0,\infty;H^2(\Omega_L))$ with finite norm
+\[
+\|v\|_{\mathcal{X}} := \nu E_0(v) + \nu^{5/3}E_1(v) .
+\]
+By Proposition~\ref{prop:viscous}, the solution of~\eqref{eq:weighted} satisfies
+\begin{equation}\label{eq:X-linear}
+\|v\|_{\mathcal{X}} \le C(L_z)\bigl(\|v_{\mathrm{in}}\|_{H^1} + \nu^{-1/2}\|g\|_{L^2_\infty L^2}\bigr).
+\end{equation}
+By Agmon's inequality $\|v\|_{L^\infty} \le C(L_z)\|v\|_{H^1}^{1/2}\|v\|_{H^2}^{1/2}$ and Poincar\'e's inequality,
+\begin{align*}
+\|v\cdot\nabla w\|_{L^2_\infty L^2} &\le C(L_z)\,\|\nabla v\|_{L^2_\infty L^2}^{1/2}\,\|v\|_{L^2_\infty H^2}^{1/2}\,\sup_t\|w\|_{H^1}\\
+&\le C(L_z)\,\nu^{-\frac12\cdot\frac32}\,\nu^{-\frac12\cdot\frac{13}{6}}\,\nu^{-\frac53}\,\|v\|_{\mathcal{X}}\|w\|_{\mathcal{X}}
+= C(L_z)\,\nu^{-7/2}\|v\|_{\mathcal{X}}\|w\|_{\mathcal{X}} .
+\end{align*}
+By~\eqref{eq:X-linear} with $v_{\mathrm{in}} = 0$, the bilinear map that sends $(v,w)$ to the solution of~\eqref{eq:weighted} with force $-e^{-\sigma t}v\cdot\nabla w$ and zero data is bounded on $\mathcal{X}$ with norm at most $C(L_z)\nu^{-4}$. If $\|u_{\mathrm{in}}\|_{H^1} \le \varepsilon_2\nu^4$ and $\varepsilon_2 = \varepsilon_2(L_z)$ is small, then~\eqref{eq:fixed-point} is a contraction on the ball of radius $2C(L_z)\|u_{\mathrm{in}}\|_{H^1}$ in $\mathcal{X}$. Its fixed point gives a global strong solution $u = e^{-c_0\nu t}v$ with~\eqref{eq:decay-A} and $c = c_0$. It is real, because the complex conjugate is a fixed point too, and it is smooth for $t > 0$ by parabolic regularity~\cite{Temam2001}.
+
+\emph{Uniqueness.} Let $u$ be this solution, let $u'$ be another strong solution with the same data, and let $w = u - u'$. Then $u\cdot\nabla u - u'\cdot\nabla u' = w\cdot\nabla u + u'\cdot\nabla w$, and the last term is orthogonal to $w$. Since $\langle w\cdot\nabla u, w\rangle = -\langle w\cdot\nabla w, u\rangle$,
+\[
+\tfrac12\tfrac{d}{dt}\|w\|_{L^2}^2 + \nu\|\nabla w\|_{L^2}^2 \le \|w\|_{L^2}^2 + \|w\|_{L^2}\|\nabla w\|_{L^2}\|u\|_{L^\infty}
+\le \tfrac{\nu}{2}\|\nabla w\|_{L^2}^2 + \bigl(1 + \tfrac{1}{2\nu}\|u\|_{L^\infty}^2\bigr)\|w\|_{L^2}^2 .
+\]
+By Agmon's inequality $\|u\|_{L^\infty}^2$ is integrable in time on bounded intervals, so $w = 0$ by Gronwall's lemma.
+\end{proof}
+
+\subsection{Linear Estimates With the Fast Weight}
+The two parts of Theorem~\ref{thm:smooth} are proved together. We split the non-zero modes into the linear flow of the initial data and the part that is driven by the nonlinear force. Here $\sigma = \mu$ in~\eqref{eq:weighted}. The velocities and the projected forces lie in $H$, that is, they have no axial mean.
+
+The first lemma is the linear content of Proposition~\ref{prop:H1-spacetime}, in the notation of this appendix.
+
+\begin{lemma}[Force in $L^2$ and data in $H^1$]\label{lem:fast-force}
+Let $\sigma = \mu$, $v_{\mathrm{in}} \in H^1_{0,\sigma}(\Omega_L) \cap H$, and $g \in L^2(0,\infty;L^2(\Omega_L))$ with $P_0g = 0$. Then the solution of~\eqref{eq:weighted} satisfies
+\[
+E_0(v) \le C(L_z)\nu^{-33/16}M, \qquad E_1(v) \le C(L_z)\nu^{-131/48}M, \qquad M := \|v_{\mathrm{in}}\|_{H^1} + \|g\|_{L^2_\infty L^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may take $g$ with compact support in time. Then $v \in L^2(0,\infty;L^2)$ by Lemma~\ref{lem:spectral-margin}. On $[0,1]$ the identity~\eqref{eq:level1} gives $\sup_{t\le1}\|v\|_{L^2} \le CM$. Choose $\chi \in C^\infty(\mathbb{R})$ with $\chi = 0$ on $(-\infty,0]$, $\chi = 1$ on $[1,\infty)$, and $0 \le \chi' \le 2$. The function $\chi v$ solves $\partial_t(\chi v) = (L_\nu+\mu)(\chi v) + \mathbb{P}(\chi'v + \chi g)$ on $\mathbb{R}$, with a force of norm at most $CM$. By Plancherel's theorem in time and~\eqref{eq:thm-lin-L2} on the line $\operatorname{Re}s = -\mu$,
+\[
+\|v_r\|_{L^2_\infty L^2} + \|v_z\|_{L^2_\infty L^2} \le C(L_z)\nu^{-33/16}M, \qquad \|v\|_{L^2_\infty L^2} \le C(L_z)\nu^{-37/16}M .
+\]
+We integrate~\eqref{eq:level1} and use $\mu \le C(L_z)\nu^{1/2}$:
+\[
+E_0(v)^2 \le C(L_z)\bigl(1 + \nu^{1/2}\,\nu^{-37/8} + \nu^{-33/8} + \nu^{-37/16}\bigr)M^2 \le C(L_z)\nu^{-33/8}M^2 .
+\]
+In particular $\|\nabla v\|_{L^2_\infty L^2}^2 \le C(L_z)\nu^{-41/8}M^2$. We integrate~\eqref{eq:level2}, with $\|\partial_zv_r\|_{L^2} \le \|\nabla v\|_{L^2}$:
+\[
+E_1(v)^2 \le C(L_z)\bigl(1 + \nu^{-1/3}\,\nu^{-41/8} + \nu^{-1}\,\nu^{-33/8} + \nu^{-1}\bigr)M^2 \le C(L_z)\nu^{-131/24}M^2 . \qedhere
+\]
+\end{proof}
+
+For smooth data the linear flow is much smaller.
+
+\begin{lemma}[Linear flow of data in $H^3$]\label{lem:smooth-data}
+Let $\sigma = \mu$, $g = 0$, and $v_{\mathrm{in}} \in H^3(\Omega_L) \cap H^1_{0,\sigma}(\Omega_L) \cap H$. Then the solution $v = e^{\mu t}e^{tL_\nu}v_{\mathrm{in}}$ of~\eqref{eq:weighted} satisfies
+\[
+E_0(v) \le C(L_z)\nu^{-5/8}\|v_{\mathrm{in}}\|_{H^3}, \qquad E_1(v) \le C(L_z)\nu^{-5/4}\|v_{\mathrm{in}}\|_{H^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $\|v_{\mathrm{in}}\|_{H^3} = 1$. Write $L_\nu = -\nu A_S - B$ with $Bu = \mathbb{P}(V\partial_zu - 2ru_re_z)$, and subtract the damped Stokes flow $v_{\mathrm{st}}(t) := e^{(\mu-1)t}e^{-\nu tA_S}v_{\mathrm{in}}$. Both $v_{\mathrm{in}}$ and $\partial_zv_{\mathrm{in}}$ lie in $D(A_S)$: the field $\partial_zv_{\mathrm{in}}$ is in $H^2(\Omega_L)$ and divergence-free, and it vanishes on $\partial\Omega_L$ because $\partial_z$ is tangential there. The semigroup $e^{-\nu tA_S}$ is a contraction that commutes with $A_S$ and $\partial_z$, and $\mu \le \frac12$, so $\|v_{\mathrm{st}}(t)\|_{H^2} + \|\partial_zv_{\mathrm{st}}(t)\|_{H^2} \le C(L_z)e^{-t/2}$. The projection $\mathbb{P}$ is bounded on $H^2(\Omega_L)$, and $ru_r = x_h\cdot u$. Hence $\mathcal{G} := v_{\mathrm{st}} - Bv_{\mathrm{st}}$ satisfies $\|\mathcal{G}\|_{L^2_\infty H^2} \le C(L_z)$, and the difference $w := v - v_{\mathrm{st}}$ solves
+\[
+\partial_tw = (L_\nu + \mu)w + \mathcal{G}, \qquad w(0) = 0 .
+\]
+We extend $w$ and $\mathcal{G}$ by zero to $t < 0$. By Plancherel's theorem in time, \eqref{eq:thm-lin-H2}, and~\eqref{eq:thm-lin-dz},
+\[
+\|w_r\|_{L^2_\infty L^2} \le C(L_z)\nu^{-5/8}, \qquad \|w\|_{L^2_\infty L^2} \le C(L_z)\nu^{-27/32}, \qquad \|\partial_zw_r\|_{L^2_\infty L^2} \le C(L_z)\nu^{-17/16}.
+\]
+On each mode $(n,l)$ with $n \in \mathbb{Z}$ and $l \ne 0$, the proof of Theorem~\ref{thm:resolvent-H2} (for $n = 0$, Proposition~\ref{prop:axi-resolvent}) bounds $\|\hat u_r\|_{L^2}$ and $\|\hat u_z\|_{L^2}$ separately by factors $M_r(n,l)$ and $M_z(n,l)$ times the $H^2$ norm of the force. These factors do not depend on $\tau$, and $M_rM_z \le C(L_z)\nu^{-5/4}$. So we may apply Plancherel's theorem to $\hat w_r$ and to $\hat w_z$ and then multiply. By the Cauchy--Schwarz inequality in time and~\eqref{eq:Hk_orthog},
+\[
+\int_0^\infty|\langle rw_r, w_z\rangle|\,dt \le C(L_z)\sum_{n\in\mathbb{Z}}\sum_{l\ne0}\|\hat w_r\|_{L^2_\infty L^2}\|\hat w_z\|_{L^2_\infty L^2} \le C(L_z)\nu^{-5/4}\|\mathcal{G}\|_{L^2_\infty H^2}^2 .
+\]
+Since $v_{\mathrm{st}}$ is bounded in $L^2_\infty H^2$, all four bounds hold for $v = w + v_{\mathrm{st}}$ as well; the mixed terms in the last one are at most $C(L_z)\nu^{-27/32}$. Now~\eqref{eq:level1} gives
+\[
+E_0(v)^2 \le C(L_z)\bigl(1 + \nu^{1/2}\,\nu^{-27/16} + \nu^{-5/4}\bigr) \le C(L_z)\nu^{-5/4},
+\]
+so $\|\nabla v\|_{L^2_\infty L^2} \le C(L_z)\nu^{-9/8}$. We integrate~\eqref{eq:level2}, with H\"older's inequality in time for the second term:
+\[
+E_1(v)^2 \le C(L_z)\Bigl(1 + \nu^{-9/4} + \nu^{-\frac13}\,\nu^{-\frac{17}{16}\cdot\frac43}\,\nu^{-\frac98\cdot\frac23} + \nu^{-1}\,\nu^{-5/4}\Bigr) \le C(L_z)\nu^{-5/2}. \qedhere
+\]
+\end{proof}
+
+\subsection{The Axial Mean}
+Let $u$ be a strong solution of~\eqref{eq:pertNS} on $[0,T]$, let $\sigma \in \{c_0\nu, \mu\}$, and put
+\[
+v := e^{\sigma t}u_{\ne}, \qquad w_h := e^{c_0\nu t}u_{0,h}, \qquad w_z := e^{c_0\nu t}u_{0,z}.
+\]
+We average~\eqref{eq:pertNS} in $z$. Let $\mathbb{P}_D$ be the Leray projection on $D$ and $A_2 := -\mathbb{P}_D\Delta_h$. Since the products of two non-zero modes carry the factor $e^{(c_0\nu-2\sigma)t} \le 1$,
+\begin{align}
+\partial_tw_h + \nu A_2w_h - c_0\nu w_h &= -e^{-c_0\nu t}\,\mathbb{P}_D(w_h\cdot\nabla_hw_h) - e^{(c_0\nu-2\sigma)t}\,\mathbb{P}_DP_0(v\cdot\nabla v_h),\label{eq:rolls}\\
+\partial_tw_z - \nu\Delta_hw_z - c_0\nu w_z &= 2x_h\cdot w_h - e^{-c_0\nu t}\,w_h\cdot\nabla_hw_z - e^{(c_0\nu-2\sigma)t}P_0(v\cdot\nabla v_z).\label{eq:streak}
+\end{align}
+The rolls $w_h$ do not see the streak $w_z$. For $j \in \{h,z\}$ let
+\[
+E_{0,j} := \|w_j\|_{L^\infty_TH^1(D)} + \nu^{1/2}\|w_j\|_{L^2_TH^2(D)}, \qquad Q := \|v\cdot\nabla v\|_{L^2_TL^2(\Omega_L)} .
+\]
+
+\begin{lemma}[Axial mean]\label{lem:mean}
+There is a universal constant $c_{\mathrm{ns}} > 0$ such that $E_{0,h} \le c_{\mathrm{ns}}\nu$ implies
+\[
+E_{0,h} \le C(L_z)\bigl(\|u_{\mathrm{in}}\|_{H^1} + \nu^{-1/2}Q\bigr), \qquad
+E_{0,z} \le C(L_z)\bigl(\nu^{-1}E_{0,h} + \|u_{\mathrm{in}}\|_{H^1} + \nu^{-1/2}Q\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We take the inner product of~\eqref{eq:rolls} with $A_2w_h$. Since $c_0 \le \frac14\lambda_1(D)$, the term with $c_0$ is at most $\frac{\nu}{4}\|A_2w_h\|_{L^2}^2$. By Agmon's inequality on $D$,
+\[
+\int_0^T|\langle w_h\cdot\nabla_hw_h, A_2w_h\rangle|\,dt \le C\,\|\nabla_hw_h\|_{L^\infty_TL^2}\,\|\nabla_hw_h\|_{L^2_TL^2}^{1/2}\,\|A_2w_h\|_{L^2_TL^2}^{3/2} \le C\nu^{-1}E_{0,h}^3 \le Cc_{\mathrm{ns}}E_{0,h}^2 .
+\]
+The last force costs at most $\frac{\nu}{4}\|A_2w_h\|_{L^2_TL^2}^2 + C(L_z)\nu^{-1}Q^2$. If $c_{\mathrm{ns}}$ is small, the first claim follows. For the second we take the inner product of~\eqref{eq:streak} with $-\Delta_hw_z$. The lift-up term costs $C\nu^{-1}\|w_h\|_{L^2_TL^2}^2 \le C\nu^{-2}E_{0,h}^2$. For the advection term,
+\[
+\int_0^T|\langle w_h\cdot\nabla_hw_z, \Delta_hw_z\rangle|\,dt \le \|w_h\|_{L^4_TL^\infty}\|\nabla_hw_z\|_{L^4_TL^2}\|\Delta_hw_z\|_{L^2_TL^2} \le C\nu^{-1}E_{0,h}E_{0,z}^2 \le Cc_{\mathrm{ns}}E_{0,z}^2 ,
+\]
+which is absorbed. The last force is treated as before.
+\end{proof}
+
+\subsection{One Continuity Argument}
+We now prove Theorem~\ref{thm:smooth}. The same argument covers Theorem~\ref{thm:H1}, which is listed as well. Let $\delta := \|u_{\mathrm{in}}\|_X$ and
+\begin{equation}\label{eq:h-def}
+h := -e^{\sigma t}P_{\ne}(u\cdot\nabla u) = -P_{\ne}\bigl(u_0\cdot\nabla v + v_h\cdot\nabla_hu_0 + e^{-\sigma t}v\cdot\nabla v\bigr).
+\end{equation}
+On $[0,T]$ we write $v = v^{(1)} + v^{(2)}$, where $v^{(1)} = e^{\sigma t}e^{tL_\nu}u_{\ne}(0)$, and $v^{(2)}$ solves~\eqref{eq:weighted} with zero data and with the force $h$, extended by zero to $t > T$. In each case the estimates proved so far have the form
+\begin{equation}\label{eq:case-linear}
+E_i(v^{(1)}) \le C(L_z)\nu^{-a_i}\delta, \qquad E_i(v^{(2)}) \le C(L_z)\nu^{-f_i}\|h\|_{L^2_TL^2} \qquad (i = 0,1),
+\end{equation}
+with the exponents of Table~\ref{tab:cases}. There
+\begin{equation}\label{eq:k-b}
+k := \tfrac12 + \tfrac12a_0 + \tfrac32a_1, \qquad b := \max\bigl(k + f_0 - a_0,\; k + f_1 - a_1\bigr).
+\end{equation}
+The bounds for $v^{(2)}$ come from Proposition~\ref{prop:viscous} (viscous weight, with $\nu^{-1}\nu^{-1/2} = \nu^{-3/2}$ and $\nu^{-5/3}\nu^{-1/2} = \nu^{-13/6}$) and from Lemma~\ref{lem:fast-force} (fast weight). For data in $H^1$ the bounds for $v^{(1)}$ come from Lemma~\ref{lem:fast-force}.
+For data in $H^3$ they come from Lemma~\ref{lem:smooth-data}, which holds with the smaller weight $e^{c_0\nu t}$ as well.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Exponents in~\eqref{eq:case-linear} and~\eqref{eq:k-b}.}
+\label{tab:cases}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Result & Weight $\sigma$ & Data $X$ & $(a_0,a_1)$ & $(f_0,f_1)$ & $k$ & $(k+f_0-a_0,\,k+f_1-a_1)$ & $b$\\
+\midrule
+Theorem~\ref{thm:smooth}(i) & $c_0\nu$ & $H^3$ & $(\frac58,\frac54)$ & $(\frac32,\frac{13}{6})$ & $\frac{43}{16}$ & $(\frac{57}{16},\frac{173}{48})$ & $\frac{173}{48}$\\[2pt]
+Theorem~\ref{thm:H1} & $\mu$ & $H^1$ & $(\frac{33}{16},\frac{131}{48})$ & $(\frac{33}{16},\frac{131}{48})$ & $\frac{45}{8}$ & $(\frac{45}{8},\frac{45}{8})$ & $\frac{45}{8}$\\[2pt]
+Theorem~\ref{thm:smooth}(ii) & $\mu$ & $H^3$ & $(\frac58,\frac54)$ & $(\frac{33}{16},\frac{131}{48})$ & $\frac{43}{16}$ & $(\frac{33}{8},\frac{25}{6})$ & $\frac{25}{6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:joint}
+In each case of Table~\ref{tab:cases} there are $\nu_0(L_z)$, $\varepsilon(L_z) > 0$, and $C(L_z)$ such that for $0 < \nu \le \nu_0(L_z)$ and real $u_{\mathrm{in}} \in X \cap H^1_{0,\sigma}(\Omega_L)$ with $\delta \le \varepsilon\nu^b$, the system~\eqref{eq:pertNS} has a unique global strong solution, and for $T = \infty$
+\begin{equation}\label{eq:joint-bounds}
+E_0(v) \le C\nu^{-a_0}\delta, \qquad E_1(v) \le C\nu^{-a_1}\delta, \qquad \nu E_{0,z} + E_{0,h} \le C\bigl(1 + \nu^{b-k-\frac12}\bigr)\delta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use three inequalities between the exponents, which can be read off from Table~\ref{tab:cases}:
+\begin{equation}\label{eq:exponent-checks}
+a_1 \ge 1, \qquad b \ge 2 + \tfrac12(a_0+a_1), \qquad 2b - k - \tfrac12 \ge 1 .
+\end{equation}
+
+\emph{Products.} By the Sobolev and Gagliardo--Nirenberg inequalities,
+\begin{equation}\label{eq:Q-bound}
+Q \le C\|v\|_{L^\infty_TL^6}\|\nabla v\|_{L^2_TL^3} \le C\|v\|_{L^\infty_TH^1}\|\nabla v\|_{L^2_TL^2}^{1/2}\|v\|_{L^2_TH^2}^{1/2} \le C\nu^{-1/2}E_0(v)^{1/2}E_1(v)^{3/2} .
+\end{equation}
+By $H^1(D) \subset L^6(D)$ and Agmon's inequality on $\Omega_L$,
+\begin{equation}\label{eq:cross-bound}
+\begin{aligned}
+\|u_0\cdot\nabla v\|_{L^2_TL^2} + \|v_h\cdot\nabla_hu_0\|_{L^2_TL^2}
+&\le C\|u_0\|_{L^\infty_TH^1(D)}\bigl(\|\nabla v\|_{L^2_TL^3} + \|v\|_{L^2_TL^\infty}\bigr)\\
+&\le C(E_{0,h} + E_{0,z})\,\nu^{-1/2}\bigl(E_0(v)E_1(v)\bigr)^{1/2} .
+\end{aligned}
+\end{equation}
+
+\emph{Continuity argument.} Let $u$ be the strong solution on its maximal interval $[0,T_{\max})$. It lies in $C([0,T];H^1_{0,\sigma}) \cap L^2(0,T;H^2)$ for $T < T_{\max}$ \cite{Temam2001}. Let $B \ge 1$ be a constant that will depend only on $L_z$, and let $T_*$ be the supremum of all $T < T_{\max}$ with
+\begin{equation}\label{eq:bootstrap}
+\|h\|_{L^2_TL^2} \le B\nu^{-k}\delta^2 \qquad\text{and}\qquad E_{0,h} \le c_{\mathrm{ns}}\nu .
+\end{equation}
+Both quantities on the left are continuous in $T$. At $T = 0$ the first is zero and the second is at most $C\delta \le \frac12c_{\mathrm{ns}}\nu$, so $T_* > 0$. Let $T < T_*$. By~\eqref{eq:case-linear} and~\eqref{eq:bootstrap},
+\[
+E_i(v) \le C\nu^{-a_i}\delta\bigl(1 + B\nu^{-(k+f_i-a_i)}\delta\bigr) \le C\nu^{-a_i}\delta(1 + B\varepsilon) \le 2C\nu^{-a_i}\delta \qquad (i = 0,1),
+\]
+if $\varepsilon \le 1/B$. From here on $C$ does not depend on $B$. By~\eqref{eq:Q-bound}, $Q \le C\nu^{-k}\delta^2$. Lemma~\ref{lem:mean} gives
+\begin{equation}\label{eq:mean-closed}
+E_{0,h} \le C\bigl(\delta + \nu^{-k-\frac12}\delta^2\bigr), \qquad E_{0,z} \le C\bigl(\nu^{-1}\delta + \nu^{-k-\frac32}\delta^2\bigr).
+\end{equation}
+By the third inequality in~\eqref{eq:exponent-checks}, $E_{0,h} \le C(\varepsilon + \varepsilon^2)\nu \le \frac12c_{\mathrm{ns}}\nu$ for small $\varepsilon$. We insert~\eqref{eq:mean-closed} into~\eqref{eq:cross-bound}. The cross terms are at most
+\[
+C\nu^{-\frac32-\frac12(a_0+a_1)}\delta^2 + C\nu^{-k-2-\frac12(a_0+a_1)}\delta^3 \le C\nu^{-k}\delta^2 ,
+\]
+by the first two inequalities in~\eqref{eq:exponent-checks}, since $k - \frac32 - \frac12(a_0+a_1) = a_1 - 1$. With~\eqref{eq:h-def} we get $\|h\|_{L^2_TL^2} \le C'\nu^{-k}\delta^2$, where $C'$ does not depend on $B$. Now choose $B = 2C'$ and then $\varepsilon$ small. Both bounds in~\eqref{eq:bootstrap} hold with half the constants, so $T_* = T_{\max}$. Then $\|u(t)\|_{H^1}$ stays bounded, hence $T_{\max} = \infty$. The bounds~\eqref{eq:joint-bounds} follow from the estimates above with $\delta \le \varepsilon\nu^b$. Uniqueness was shown in the proof of Theorem~\ref{thm:stability}; it used only that one of the two solutions lies in $L^2(0,T;L^\infty)$ for every finite $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}(i)]
+This is the first case of Proposition~\ref{prop:joint}. Here $b - k - \frac12 = \frac{5}{12} > 0$, so for all $t \ge 0$
+\[
+\|u(t)\|_{L^2(\Omega_L)} \le C\nu^{-1}e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3}, \qquad \|u(t)\|_{H^1(\Omega_L)} \le C\nu^{-5/4}e^{-c_0\nu t}\|u_{\mathrm{in}}\|_{H^3} . \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}(ii)]
+Since the solution of~\eqref{eq:pertNS} is unique, the solution of Proposition~\ref{prop:joint} is that of part~(i). The bounds for $u_{\ne} = e^{-\mu t}v$ are the first two in~\eqref{eq:joint-bounds}. Here $b - k - \frac12 = \frac{47}{48} > 0$, which gives the factor $1$ for the rolls and $\nu^{-1}$ for the streak.
+\end{proof}
+
+\paragraph{Data that satisfy only the condition of order $\nu^4$.}
+Let $u$ be the solution of Theorem~\ref{thm:stability}. Choose $T$ by $c_0\nu T = \frac{79}{24}\log(1/\nu) + K$ with a constant $K = K(L_z) \ge 0$. By~\eqref{eq:decay-A} with $c = c_0$, $\|u(T)\|_{H^1} \le Ce^{-K}\nu^{-\frac53+\frac{79}{24}}\|u_{\mathrm{in}}\|_{H^1}$. Since $4 - \frac53 + \frac{79}{24} = \frac{45}{8}$, this is at most $\varepsilon_1\nu^{45/8}$ if $K$ is large enough. Theorem~\ref{thm:H1}, applied from the time $T$ on, gives
+\[
+\|u_{\ne}(t)\|_{H^1(\Omega_L)} \le C\nu^{-53/48}e^{-\mu(t-T)}\|u_{\mathrm{in}}\|_{H^1(\Omega_L)} \qquad (t \ge T).
+\]
+For this $T$ the factor $e^{\mu T}$ grows faster than every power of $\nu^{-1}$ as $\nu \to 0$, so this argument gives the fast decay only from the time $T$ on.
+
+
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
+
+\bibitem{AsenKreiss2006}
+P.-O.~\AA s\'en and G.~Kreiss,
+\emph{Resolvent bounds for pipe Poiseuille flow},
+J.\ Fluid Mech.\ \textbf{568} (2006), 451--471.
 
 \bibitem{BGM2017}
 J.~Bedrossian, P.~Germain, and N.~Masmoudi,
@@ -1936,6 +2455,11 @@ Ann.\ of Math.\ (2) \textbf{185} (2017), no.~2, 541--608.
 J.~Bedrossian, P.~Germain, and N.~Masmoudi,
 \emph{Stability of the Couette flow at high Reynolds numbers in two dimensions and three dimensions},
 Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{56} (2019), no.~3, 373--414.
+
+\bibitem{Chandler2026}
+J.~Chandler,
+\emph{Linear stability of Hagen--Poiseuille flow at every Reynolds number},
+preprint, December 2026; \href{https://doi.org/10.5281/zenodo.25445398}{doi:10.5281/zenodo.25445398}
 
 \bibitem{Chapman2002}
 S.~J.~Chapman,
@@ -1977,6 +2501,16 @@ D.~Goel,
 \emph{Plane Couette, plane Poiseuille and pipe flow stay globally stable beyond the energy limit},
 preprint, December 2026; \href{https://doi.org/10.5281/zenodo.25547909}{doi:10.5281/zenodo.25547909} \textperiodcentered{} \href{https://hexagonmath.org/2612.07008}{hexagonmath.org/2612.07008}
 
+\bibitem{GoelEnergy2026}
+D.~Goel,
+\emph{Worst-case energy growth in linearized pipe flow proven to scale as the Reynolds number squared},
+preprint, December 2026; \href{https://doi.org/10.5281/zenodo.25673497}{doi:10.5281/zenodo.25673497} \textperiodcentered{} \href{https://mathpreprints.org/LWDDW.XSPQS}{mathpreprints.org/LWDDW.XSPQS}
+
+\bibitem{GoelRadial2026}
+D.~Goel,
+\emph{Radial velocity in linearized pipe flow can grow by the cube root of the Reynolds number at prescribed times},
+preprint, December 2026; \href{https://doi.org/10.5281/zenodo.25672145}{doi:10.5281/zenodo.25672145} \textperiodcentered{} \href{https://mathpreprints.org/WGDCS.SSWPH}{mathpreprints.org/WGDCS.SSWPH}
+
 \bibitem{GongGuo2016}
 S.~Gong and Y.~Guo,
 \emph{Stability of Poiseuille flow in a pipe for large Reynolds number},
@@ -2009,10 +2543,20 @@ R.~R.~Kerswell,
 \emph{Recent progress in understanding the transition to turbulence in a pipe},
 Nonlinearity \textbf{18} (2005), no.~6, R17--R44.
 
+\bibitem{KLH1994}
+G.~Kreiss, A.~Lundbladh, and D.~S.~Henningson,
+\emph{Bounds for threshold amplitudes in subcritical shear flows},
+J.\ Fluid Mech.\ \textbf{270} (1994), 175--198.
+
 \bibitem{LWZ2020}
 T.~Li, D.~Wei, and Z.~Zhang,
 \emph{Pseudospectral bound and transition threshold for the 3D Kolmogorov flow},
 Comm.\ Pure Appl.\ Math.\ \textbf{73} (2020), no.~3, 465--557.
+
+\bibitem{Ma2026}
+Y.~Ma,
+\emph{The transition threshold of Hagen--Poiseuille pipe flow: prove or disprove that perturbations of size $o(1/\mathrm{Re})$ in $H^2$ do not trigger transition},
+Physics Commons, problem PC-90746, December 2026; \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5778}{GitHub issue 5778}
 
 \bibitem{MeseguerTrefethen2003}
 A.~Meseguer and L.~N.~Trefethen,
