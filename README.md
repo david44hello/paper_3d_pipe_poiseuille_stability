@@ -14,11 +14,15 @@ We prove the first rigorous nonlinear stability theorem with an explicit power-l
 
 Lean 4 source: https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/tree/main/lean
 
-Lean 4 (`v4.35.0`) checked proofs of all three main theorems of version 2 (Theorems 1.1, 1.2, and 1.3; theorem numbers identical to version 3) with three compared statements in `lean/RegistryChallenge.lean` proved in `lean/RegistrySolution.lean` (3 compared statements: 0 unconditional and 3 conditional on named external background inputs), checked against their stated declarations via `lake comparator` and independently verified with `nanoda 0.4.32`. The three cited external inputs passed as explicit theorem hypotheses—assumed rather than proved in this package—are: (1) Chen–Wei–Zhang (2023) radial estimates (`CWZ2023Inputs`), (2) standard linear Stokes and semigroup theory (`LinearInputs`), and (3) local Navier–Stokes strong-solution theory (`LocalTheory`). There are no custom Lean axioms (only Lean's standard axioms), no external computations, and no paper-specific nonlinear estimates assumed. Table 1, Remark 1.4, the non-axisymmetric part of Remark A.5, and Remark B.3(a) are outside the formalization.
+Theorems 1.1–1.3 have the same statements and numbers in versions 3 and 4. This formalization covers those three results under the hypotheses below. It does not cover Theorems 1.4 and 1.5 or their proofs in Appendix E, added in version 4.
+
+The Lean proofs of Theorems 1.1–1.3 assume the radial estimates of Chen, Wei and Zhang (2023) and standard linear Stokes and semigroup theory. Theorems 1.2 and 1.3 also assume local strong-solution theory for the Navier–Stokes equations. These background results are explicit hypotheses, not proved here. The library declares no custom axioms.
+
+Lean 4.35.0 and nanoda 0.4.32 checked the proofs. The `lake comparator` command checked the three proved theorems against their formal statements. Table 1, Remarks 1.6 and 1.7, the non-axisymmetric part of Remark A.5 and Remark B.3(a) are outside this formalization.
 
 The [Lean README](lean/README.md) details all 3 compared statements, hypotheses, and omissions. The [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md) index the individual declarations.
 
-Theorem numbers as in version 2 of the paper (identical to version 3).
+Theorem numbers as in version 4 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pipe_poiseuille_stability/
 
@@ -47,6 +51,7 @@ Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic times
 - **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 18:00:54 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981714** (`2026-12-26 18:16:39 UTC`)
 - **`v3-lean`** — [`timestamps/v3-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v3-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v3-lean/SHA256SUMS.txt) (257 files: lean/) | RFC 3161 (DigiCert): `2026-12-28 00:34:03 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 00:34 UTC`)
 - **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v3/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 20:30:24 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981890** (`2026-12-27 21:45:01 UTC`)
+- **`v4-lean`** — [`timestamps/v4-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v4-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_3d_pipe_poiseuille_stability/blob/main/timestamps/v4-lean/SHA256SUMS.txt) (257 files: lean/) | RFC 3161 (DigiCert): `2026-12-28 10:09:36 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 10:09 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

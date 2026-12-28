@@ -1,7 +1,9 @@
 <!-- LIVE-LINKS-START -->
 **Lean 4 and nanoda checked the proofs. Comparator checked the Lean statements.**
 
-All three main theorems (Theorems 1.1, 1.2, and 1.3) are proved conditionally on named external background inputs—Chen–Wei–Zhang (2023) radial estimates (`CWZ2023Inputs`), standard linear Stokes/semigroup theory (`LinearInputs`), and local Navier–Stokes strong-solution theory (`LocalTheory`)—passed as theorem parameters and not formalized in Lean. No paper-specific nonlinear estimates are assumed, and the library declares no custom axioms.
+Theorems 1.1–1.3 have the same statements and numbers in versions 3 and 4. This formalization covers those three results under the hypotheses below. It does not cover Theorems 1.4 and 1.5 or their proofs in Appendix E, added in version 4.
+
+The Lean proofs of Theorems 1.1–1.3 assume the radial estimates of Chen, Wei and Zhang (2023) and standard linear Stokes and semigroup theory. Theorems 1.2 and 1.3 also assume local strong-solution theory for the Navier–Stokes equations. These background results are explicit hypotheses, not proved here. The library declares no custom axioms.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
@@ -12,9 +14,13 @@ All three main theorems (Theorems 1.1, 1.2, and 1.3) are proved conditionally on
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pipe_poiseuille_stability/
 <!-- LIVE-LINKS-END -->
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 4 of the paper.
 
-**All three main theorems (Theorems 1.1, 1.2, and 1.3) are proved given explicit background hypotheses.**
+**Scope of the comparison**
+
+For each fixed axial period, Theorem 1.4 gives stability for H¹ data up to a constant times Re⁻⁴. Theorem 1.5 gives stability for H³ data up to a constant times Re^(−173/48) and faster decay of the nonzero axial modes from the start up to a constant times Re^(−25/6). The constants may depend on the period. The H³ proof in Lean uses the smaller data range of Theorem 1.2, with exponent 135/32.
+
+**Theorems 1.1–1.3 are proved given explicit background hypotheses.**
 All three results use the radial estimates in `CWZ2023Inputs` and the
 linear theory in `LinearInputs`. For Theorems 1.2 and 1.3, `HighInputs`
 and `LowInputs` each extend `LinearInputs` and `LocalTheory` with no
@@ -24,7 +30,7 @@ small-data bootstraps, and the decay bounds directly from `CWZ2023Inputs`,
 `LinearInputs`, and `LocalTheory`. The cited background results are parameters of the
 statements; Lean does not construct these records.
 
-**The wall estimate in Remark B.3(b).** Lean proves the regime split for
+**The two cases in Remark B.3(b).** Lean proves the regime split for
 all `m` and derives the corrected axisymmetric (`n = 0`) wall lower bound
 from the frozen and Airy comparison problems described below, without
 invoking Chen–Wei–Zhang Proposition 7.2 on that range. The non-axisymmetric
@@ -335,7 +341,7 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
    quantities (`HighIntervalBuild.lean`), with `HighDiskSup.lean`
    proving the disk embedding applied to the mean components.
 
-- **Further omissions** include Table 1 (literature comparison), Remark 1.4 (scope and open problem), the non-axisymmetric part of Remark A.5 on auxiliary equations with a frozen potential and the list of slips in Remark B.3(a).
+- **Further omissions** include Table 1 (literature comparison), Remarks 1.6 and 1.7 (scope and comparison of the thresholds), the non-axisymmetric part of Remark A.5 on auxiliary equations with a frozen potential and the misprints discussed in Remark B.3(a).
 
 See [WHAT_TO_READ.md](WHAT_TO_READ.md) for a detailed guide to the files, definitions, inputs, and verification runs, and [CLAIM_MAP.tsv](CLAIM_MAP.tsv) for the theorem-to-declaration map.
 
@@ -347,7 +353,7 @@ Install [elan](https://github.com/leanprover/elan) (which selects Lean `v4.35.0`
 lake build PipePoiseuille RegistrySolution RegistryChallenge && lake env lean PrintAxioms.lean
 ```
 
-The build should report `Build completed successfully`. For each main theorem, Lean prints the signature and the three standard kernel axioms. The input records appear in the signatures and do not count as kernel axioms.
+The build should report `Build completed successfully`. For each compared theorem, Lean prints the signature and the three standard kernel axioms. The input records appear in the signatures and do not count as kernel axioms.
 
 The three `sorry` placeholders in `RegistryChallenge.lean` mark comparison targets. The solution imports the proof library separately. Comparator needs the bundled `nanoda_bin` on the search path and a local package directory. From `lean/`, select the toolchain's binaries, confirm that the checker is available and run the comparison.
 

@@ -2,6 +2,8 @@ paper_claim	paper_label	lean_decl	lean_file	included_in_comparator	status	inputs
 Theorem 1.1	thm:linear	PipePoiseuille.theorem_1_1	PipePoiseuille/Paper/Statements.lean	yes	PROVED GIVEN	CWZ2023Inputs, LinearInputs
 Theorem 1.2	thm:main	PipePoiseuille.theorem_1_2	PipePoiseuille/Paper/Statements.lean	yes	PROVED GIVEN	CWZ2023Inputs, HighInputs (LinearInputs and LocalTheory)
 Theorem 1.3	thm:H1	PipePoiseuille.theorem_1_3	PipePoiseuille/Paper/Statements.lean	yes	PROVED GIVEN	CWZ2023Inputs, LowInputs (LinearInputs and LocalTheory)
+Theorem 1.4	thm:stability			no	not formalized	Fixed-period H¹ stability at the inverse fourth power of the Reynolds number and its proof in Appendix E.
+Theorem 1.5	thm:smooth			no	not formalized	Fixed-period H³ stability at exponent 173/48, faster decay from the start at exponent 25/6 and the proofs in Appendix E.
 Remark B.3(b)	rem:cwz-typos	PipePoiseuille.wall_regimes	PipePoiseuille/Proofs/AirySplit.lean	no	PROVED	the spectral bound with 0 < c ≤ 1/5 gives the frozen and Airy conditions on the two sides of the wall scale threshold
 Remark B.3(b)	rem:cwz-typos	PipePoiseuille.wall_cover	PipePoiseuille/Proofs/AiryRecovery.lean	no	PROVED	the two implications in wall_regimes yield WallRegime, including equality in the frozen case
 Proposition B.1(ii)	prop:cwz-nonaxi	PipePoiseuille.CWZ2023Inputs.prop_5_1_5_2_5_6	PipePoiseuille/Proofs/AiryRecovery.lean	no	PROVED GIVEN	wall_cover and CWZ2023Inputs.auxiliary_estimates give zero-trace uniqueness in radial L² and the normalized wall derivative and L² bounds at radius one

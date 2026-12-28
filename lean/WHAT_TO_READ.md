@@ -1,6 +1,8 @@
 # Reading the Lean 4 proofs of Hagen–Poiseuille stability
 
-Start with the three theorems in [PipePoiseuille/Paper/Statements.lean](PipePoiseuille/Paper/Statements.lean) and the definitions of their hypotheses in [RegistryDefs.lean](PipePoiseuille/Defs/RegistryDefs.lean). [RegistryChallenge.lean](RegistryChallenge.lean) gives the definitions and comparison targets together. The numbering below follows the printed paper, including Appendices A–D. Lean declaration names retain their own numbering. References prefixed by CWZ refer to the work cited as [6] in the paper.
+The proof files cover Theorems 1.1–1.3. The references to three main theorems in the source files refer to the earlier edition. Theorems 1.4 and 1.5 and their proofs in Appendix E of version 4 are outside this formalization.
+
+Start with the three compared theorems in [PipePoiseuille/Paper/Statements.lean](PipePoiseuille/Paper/Statements.lean) and the definitions of their hypotheses in [RegistryDefs.lean](PipePoiseuille/Defs/RegistryDefs.lean). [RegistryChallenge.lean](RegistryChallenge.lean) gives the definitions and comparison targets together. The numbering below follows the printed paper, including Appendices A–D. Lean declaration names retain their own numbering. References prefixed by CWZ refer to the 2023 paper by Chen, Wei and Zhang, reference [8] in version 4.
 
 | Paper result and Lean name | Main argument in `PipePoiseuille/Proofs/` | Hypotheses and scope |
 | --- | --- | --- |
