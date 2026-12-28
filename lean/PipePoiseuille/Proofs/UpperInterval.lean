@@ -19,6 +19,7 @@ public import PipePoiseuille.Proofs.HeatTransfer
 public import PipePoiseuille.Proofs.HeatFlow
 public import PipePoiseuille.Proofs.ForceJets
 public import PipePoiseuille.Proofs.Section5Nonlinear
+public import PipePoiseuille.Proofs.HighIntervalBuild
 
 /-!
 # Local a priori estimates in the H³ argument of Theorem 1.2
@@ -53,8 +54,10 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
     {u : ℝ → Space3 → Space3} {P : ℝ → Space3 → ℝ}
     (hu3 : InH3Pipe Lz u_in) (hu_le_nu : normH3Pipe Lz u_in ≤ ν) (hsol : IsStrongPertNSSolOn Lz ν u_in Tmax u P) :
     let μ := muOf hCWZ Lz ν
+    let C_hi := highIntervalC Lz hLz hPDE.toLinearInputs
+    let c_hi := highIntervalCns Lz hLz hPDE.toLinearInputs hPDE.toLocalTheory
     let c_mu := max 1 (cStarOf hCWZ * Lz ^ (-(1 / 2 : ℝ)))
-    let C0 := max (max (heatConst Lz hLz hPDE.toLinearInputs * C_lin) (highCost Lz hLz hPDE.toLinearInputs)) c_mu
+    let C0 := max (max (heatConst Lz hLz hPDE.toLinearInputs * C_lin) (highIntervalCost Lz hLz hPDE.toLinearInputs)) c_mu
     let C1 := 2 * C0 ^ 2
     let C2 := 6 * C0 ^ 2 * C1
     let C4 := max C2 (max (5 * C2 ^ 3) (max (2 * (120 * C2 ^ 8) ^ (1 / 2 : ℝ)) (2 * (4 * C2 ^ 4) ^ (1 / 2 : ℝ))))
@@ -63,12 +66,12 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
     let C_51 := 12 * C_s4 ^ 5
     let C_52 := 11 * (max C_s4 C_51) ^ 4
     let C_53 := 16 * (max C_s4 (max C_51 C_52)) ^ 3
-    let Cstar := max C_53 (max C_52 (max C_51 (max C_s4 hPDE.C_pde)))
+    let Cstar := max C_53 (max C_52 (max C_51 (max C_s4 C_hi)))
     ∃ (X E0h : ℝ → ℝ),
       ContinuousOn X (Ico 0 Tmax) ∧ ContinuousOn E0h (Ico 0 Tmax) ∧
       X 0 ≤ normH3Pipe Lz u_in + 3 * Cstar * normH3Pipe Lz u_in ^ 2 ∧ E0h 0 ≤ Cstar * normH3Pipe Lz u_in ∧
       (∀ T ∈ Ico 0 Tmax, 0 ≤ X T ∧ 0 ≤ E0h T) ∧
-      ∀ T ∈ Ioo (0 : ℝ) Tmax, E0h T ≤ highSmall Lz hLz hPDE.toLinearInputs hPDE.c_ns * ν →
+      ∀ T ∈ Ioo (0 : ℝ) Tmax, E0h T ≤ highSmall Lz hLz hPDE.toLinearInputs c_hi * ν →
         (X T ≤ normH3Pipe Lz u_in + Cstar * (ν ^ (-(135 / 32 : ℝ)) * X T ^ 2 +
             ν ^ (-(57 / 16 : ℝ)) * normH3Pipe Lz u_in * X T + ν ^ (-(233 / 32 : ℝ)) * X T ^ 3) ∧
          E0h T ≤ Cstar * normH3Pipe Lz u_in + Cstar * ν ^ (-(105 / 32 : ℝ)) * X T ^ 2 ∧
@@ -80,11 +83,14 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
              Cstar * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(137 / 32 : ℝ)) * X T ^ 2) ∧
            normH1Pipe Lz (u t) ≤ (1 + Real.sqrt Lz) * (Cstar * ν ^ (-(5 / 4 : ℝ)) * X T + E0h T +
              Cstar * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(137 / 32 : ℝ)) * X T ^ 2)) ∧
-           normLinfPipe Lz (u t) ≤ hPDE.C_pde * (Real.exp (-(c0Const * ν * t)) *
+           normLinfPipe Lz (u t) ≤ C_hi * (Real.exp (-(c0Const * ν * t)) *
              (Cstar * (normH3Pipe Lz u_in + ν ^ (-(151 / 32 : ℝ)) * X T ^ 2) +
               Cstar * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(137 / 32 : ℝ)) * X T ^ 2)) +
              Real.exp (-μ * t) * (Cstar * ν ^ (-(53 / 32 : ℝ)) * X T))) := by
-  intro μ c_mu C0 C1 C2 C4 C_cat C_s4 C_51 C_52 C_53 Cstar
+  intro μ C_hi c_hi c_mu C0 C1 C2 C4 C_cat C_s4 C_51 C_52 C_53 Cstar
+  have hChi_ge1 : 1 ≤ C_hi := highIntervalC_ge_one Lz hLz hPDE.toLinearInputs
+  have hChi_6400 : 6400 ≤ C_hi := highIntervalC_ge_6400 Lz hLz hPDE.toLinearInputs
+  have hchi_bds : 0 < c_hi ∧ c_hi ≤ 1 := highIntervalCns_bounds Lz hLz hPDE.toLinearInputs hPDE.toLocalTheory
   have hν1 : ν ≤ 1 := (hν.trans_lt (nu0Of_pos_and_lt_one hCWZ hLz hPDE.toLinearInputs).2).le
   have hnu := nu0_properties hCWZ hLz hPDE.toLinearInputs hν0 hν (l := 2 * Real.pi / Lz) (by rw [abs_of_pos (div_pos (mul_pos two_pos Real.pi_pos) hLz)])
   have hc0_pos : 0 < c0Const := (c0Const_pos_and_lt hPDE.toLinearInputs).1
@@ -100,20 +106,18 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   obtain ⟨hH2_all, hH2_cont, _⟩ := (hPDE.ns_local_wellposedness ν hν0).2.2 u_in Tmax u P hu3 hsol
   obtain ⟨h_L2H2, dth_L2L2, h_LinfL2, E0h, hc1, hc2, hc3, hc4, h01, h02, h04, hnn, hT⟩ :=
     high_interval_estimates hLz hPDE.toLinearInputs hν0 hμ_pos hμ_le_half hc0_pos hc0_le hc0ν_le hsol
-      hH2_all hH2_cont (hPDE.ns_H3_remaining ν μ c0Const Tmax
-        u_in u P hν0 hν1 hμ_pos hμ_le_half hc0_pos hc0_le hc0ν_le hTmax hu3 hu_le_nu hsol hker2)
-  have hcost0 : highCost Lz hLz hPDE.toLinearInputs ≤ C0 := (le_max_right _ _).trans (le_max_left _ _)
-  have hrollCost : 4 * highRollCost Lz hLz hPDE.toLinearInputs ^ 2 ≤ C0 := (le_max_left _ _).trans hcost0
+      hH2_all hH2_cont (high_interval_build hLz hPDE.toLinearInputs hPDE.toLocalTheory
+        hν0 hν1 hμ_pos hμ_le_half hc0_pos hc0_le hc0ν_le hTmax hu3 hsol)
+  have hcost0 : highIntervalCost Lz hLz hPDE.toLinearInputs ≤ C0 := (le_max_right _ _).trans (le_max_left _ _)
+  have hrollCost : 4 * highIntervalRollCost Lz hLz hPDE.toLinearInputs ^ 2 ≤ C0 := (le_max_left _ _).trans hcost0
   have hagmCost : Real.sqrt (agmonConst Lz) ≤ C0 :=
     (le_max_left _ _).trans ((le_max_right _ _).trans hcost0)
   have hinitCost : Lz ^ (-(1 / 2 : ℝ)) ≤ C0 :=
     (le_max_right _ _).trans ((le_max_right _ _).trans hcost0)
   let X : ℝ → ℝ := fun T => normH3Pipe Lz u_in + h_L2H2 T + ν * dth_L2L2 T + ν ^ (17 / 16 : ℝ) * h_LinfL2 T
   have hC0_ge1 : 1 ≤ C0 := (le_max_left _ _).trans (le_max_right _ _)
-  have hCpde_le_C0 : hPDE.C_pde ≤ C0 :=
-    ((heatConst_ge_Cpde Lz hLz hPDE.toLinearInputs).trans
-      (le_mul_of_one_le_right (by linarith only [heatConst_ge_one Lz hLz hPDE.toLinearInputs]) hClin)).trans
-      ((le_max_left _ _).trans (le_max_left _ _))
+  have hCpde_le_C0 : C_hi ≤ C0 :=
+    (highIntervalC_le_cost Lz hLz hPDE.toLinearInputs).trans hcost0
   have hSob_le_C0 : sobolevLinfConst Lz ≤ C0 :=
     ((heatConst_ge_sobolev Lz hLz hPDE.toLinearInputs).trans
       (le_mul_of_one_le_right (by linarith only [heatConst_ge_one Lz hLz hPDE.toLinearInputs]) hClin)).trans
@@ -131,7 +135,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   have hC52_ge1 : 1 ≤ C_52 := by
     have hm : 1 ≤ max C_s4 C_51 := hCs4_ge1.trans (le_max_left _ _)
     dsimp only [C_52]; nlinarith only [(one_le_pow₀ hm : (1 : ℝ) ≤ max C_s4 C_51 ^ 4)]
-  have hCstar_ge_pde : hPDE.C_pde ≤ Cstar :=
+  have hCstar_ge_pde : C_hi ≤ Cstar :=
     (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
   have hCstar_ge_Cs4 : C_s4 ≤ Cstar :=
     (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
@@ -209,7 +213,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   set dtvrz_L2 := timeL2 T (fun t => normL2Pipe Lz (fun x => selectRZ x (dtW t x)))
   set dtv_LinfL2 := sSup ((fun t => normL2Pipe Lz (dtW t)) '' Ioo 0 T)
   set grad_dtv_L2 := timeL2 T (fun t => normGradL2Pipe Lz (dtW t))
-  have hCpde_pos : 0 < hPDE.C_pde := zero_lt_one.trans_le hPDE.hC_pde
+  have hCpde_pos : 0 < C_hi := zero_lt_one.trans_le hChi_ge1
   have hE0_nn := hnnT.2.2.2
   have hh_nn := hnnT.1
   have hdth_nn := hnnT.2.1
@@ -326,29 +330,29 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   -- Lemma 4.4 & Proposition 4.5
   have hC0_le_C2 : C0 ≤ C2 := by dsimp only [C2]; nlinarith only [hC0_ge1, hC1_ge1, (one_le_pow₀ hC0_ge1 : (1 : ℝ) ≤ C0 ^ 2)]
   have hC1_le_C2 : C1 ≤ C2 := by dsimp only [C2]; nlinarith only [hC1_ge1, (one_le_pow₀ hC0_ge1 : (1 : ℝ) ≤ C0 ^ 2)]
-  have hCpde_C2 : hPDE.C_pde ≤ C2 := hCpde_le_C0.trans hC0_le_C2
+  have hCpde_C2 : C_hi ≤ C2 := hCpde_le_C0.trans hC0_le_C2
   have hvr_C2 : vr_L2L2 ≤ C2 * ν ^ (-(5 / 8 : ℝ)) * X T := hvr_X.trans (by gcongr)
   have hv_C2 : v_L2L2 ≤ C2 * ν ^ (-(27 / 32 : ℝ)) * X T := hv_X.trans (by gcongr)
   have hg_C2 : gradv_L2L2 ≤ C2 * ν ^ (-(9 / 8 : ℝ)) * X T := hgrad_L1.trans (by gcongr)
   have hH2_C2 : v_L2H2 ≤ C2 * ν ^ (-(7 / 4 : ℝ)) * X T := hvH2_L2.trans (by gcongr; dsimp only [C2]; linarith only [show 0 ≤ C0 ^ 2 * C1 by positivity])
   have hdz_C2 : dzvrz_L2 ≤ C2 * ν ^ (-(17 / 16 : ℝ)) * X T := hdz_X.trans (by gcongr)
   have hμ_C2 : μ ≤ C2 * ν ^ (1 / 2 : ℝ) := hμ_le_C0.trans (by gcongr)
-  obtain ⟨hdtv_raw0, hdtvrz_raw0⟩ := build_time_derivative_estimates (μ := μ) (C := hPDE.C_pde)
-    hLz hν0 hμ_pos.le (by linarith only [hPDE.constant_large]) hsol hTm hjets
-  have hdtv_raw : dtv_L2 ≤ (hPDE.C_pde + 8 * Lz) * (ν * v_L2H2 + μ * v_L2L2 + gradv_L2L2 + vr_L2L2 + h_L2H2 T) := by
+  obtain ⟨hdtv_raw0, hdtvrz_raw0⟩ := build_time_derivative_estimates (μ := μ) (C := C_hi)
+    hLz hν0 hμ_pos.le (by linarith only [hChi_6400]) hsol hTm hjets
+  have hdtv_raw : dtv_L2 ≤ (C_hi + 8 * Lz) * (ν * v_L2H2 + μ * v_L2L2 + gradv_L2L2 + vr_L2L2 + h_L2H2 T) := by
     dsimp only at hdtv_raw0; rwa [← hforce] at hdtv_raw0
-  have hdtvrz_raw : dtvrz_L2 ≤ (hPDE.C_pde + 8 * Lz) * (ν * v_L2H2 + μ * v_L2L2 + dzvrz_L2 + vr_L2L2 + h_L2H2 T) := by
+  have hdtvrz_raw : dtvrz_L2 ≤ (C_hi + 8 * Lz) * (ν * v_L2H2 + μ * v_L2L2 + dzvrz_L2 + vr_L2L2 + h_L2H2 T) := by
     dsimp only at hdtvrz_raw0; rwa [← hforce] at hdtvrz_raw0
-  have hdzkin_raw := build_kinetic_data_axial (μ := μ) (C := hPDE.C_pde) (B := dzvrz_L2 ^ 2)
-    hLz hν0 hμ_pos.le hsol hH2_cont hTm (by linarith only [hPDE.constant_large]) hjets
-  have hdzkin : KineticData (kineticSlabLaw Lz μ T u P (some (0, basis3 2))) (some 1) hPDE.C_pde ν μ
+  have hdzkin_raw := build_kinetic_data_axial (μ := μ) (C := C_hi) (B := dzvrz_L2 ^ 2)
+    hLz hν0 hμ_pos.le hsol hH2_cont hTm (by linarith only [hChi_6400]) hjets
+  have hdzkin : KineticData (kineticSlabLaw Lz μ T u P (some (0, basis3 2))) (some 1) C_hi ν μ
       (normH3Pipe Lz u_in) gradv_L2L2 (dzvrz_L2 ^ 2) (h_L2H2 T) (dzv_LinfL2 ^ 2 + ν * grad_dzv_L2 ^ 2) := by
     rw [hforce]; exact hdzkin_raw
   have hdz_en := kinetic_energy hν0 hμ_pos.le (sq_nonneg _) hn_gradv_L2L2 hh_nn hdzkin
     (heq (some (0,basis3 2)) (by simp [axialOrTemporal,basis3]))
     (fun _ hp => Option.some.inj hp ▸ heat_axial_lift hLz hsol hTm.2 hheat hrate) (by simp)
   have hC2_dt : 32 * (8 + 3 * C0) ^ 2 ≤ C2 := by
-    have hC0_big : 6400 ≤ C0 := hPDE.constant_large.trans hCpde_le_C0
+    have hC0_big : 6400 ≤ C0 := hChi_6400.trans hCpde_le_C0
     have h1 : 8 + 3 * C0 ≤ 4 * C0 := by linarith only [hC0_big]
     have h2 : 32 * (8 + 3 * C0) ^ 2 ≤ 512 * C0 ^ 2 := by
       have : (8 + 3 * C0) ^ 2 ≤ (4 * C0) ^ 2 := pow_le_pow_left₀ (by linarith) h1 2
@@ -365,9 +369,9 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
     obtain ⟨_, _, _, _, _, _, _, _, _, p', q', s', dp', dq', ds', dF', hF', hp', hq', hs',
       _, _, _, _, _, _, _, _, _, _, hYs', _, hmax'⟩ := hsec5'
     obtain ⟨_, _, hsup'⟩ := integrated_projection hLz hT'.2 hsol hF' hp' hq' hs'
-    have hbd_ae : ∀ᵐ t : ℝ, ‖F' t none‖ ≤ hPDE.C_pde * (A' * L' + (Z' + D') * L') := by
+    have hbd_ae : ∀ᵐ t : ℝ, ‖F' t none‖ ≤ C_hi * (A' * L' + (Z' + D') * L') := by
       filter_upwards [hsup', hmax'] with t h1 h2
-      have h3 : ‖p' t none + q' t none + s' t none‖ ≤ hPDE.C_pde * A' * L' + hPDE.C_pde * Z' * L' + hPDE.C_pde * D' * L' :=
+      have h3 : ‖p' t none + q' t none + s' t none‖ ≤ C_hi * A' * L' + C_hi * Z' * L' + C_hi * D' * L' :=
         (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add h2.1 h2.2.1)) h2.2.2)
       exact (h1.trans h3).trans_eq (by ring)
     have hess_lt : eLpNormEssSup (fun t => F' t none) volume ≠ ⊤ :=
@@ -391,7 +395,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   have hcat2 := hellip.1 (hforce_sup T hTm) hdt_bdd
   clear hkin_raw hkin hdzkin_raw hdzkin hdtkin_raw hdtkin hforce_sup hF_none_le hF_none_slices F_none projNone hv_L2L2_eq hdtv_raw0 hdtvrz_raw0
   clear_value v_LinfL2 gradv_L2L2 v_L2H2 dzv_LinfL2 grad_dzv_L2 dtv_L2 dtvrz_L2 dtv_LinfL2 grad_dtv_L2 vr_L2L2 v_L2L2 prod_L1 dzvrz_L2
-  have hCpde_Lz_C2 : hPDE.C_pde + 8 * Lz ≤ C2 := by
+  have hCpde_Lz_C2 : C_hi + 8 * Lz ≤ C2 := by
     have h8 : 8 * Lz ≤ C0 :=
       ((heatConst_ge_eight_Lz Lz hLz hPDE.toLinearInputs).trans
         (le_mul_of_one_le_right (by linarith only [heatConst_ge_one Lz hLz hPDE.toLinearInputs]) hClin)).trans
@@ -492,13 +496,13 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
           _ ≤ C4 * ν ^ (-(25 / 16 : ℝ)) * X T := by gcongr)
     have hsum : dtv_L2 + grad_dtv_L2 + grad_dzv_L2 + gradv_L2L2 + h_L2H2 T ≤ 5 * C4 * ν ^ (-(25 / 16 : ℝ)) * X T := by
       linarith only [hdtv_C4, hgrad_dtv, hgrad_C4, hgrad_dzv, hh_C4]
-    calc ν * v_L2H3 ≤ hPDE.C_pde * (5 * C4 * ν ^ (-(25 / 16 : ℝ)) * X T) :=
-          hcat3.trans (mul_le_mul_of_nonneg_left hsum (by linarith only [hPDE.hC_pde]))
+    calc ν * v_L2H3 ≤ C_hi * (5 * C4 * ν ^ (-(25 / 16 : ℝ)) * X T) :=
+          hcat3.trans (mul_le_mul_of_nonneg_left hsum (by linarith only [hChi_ge1]))
       _ ≤ C0 * (5 * C4 * ν ^ (-(25 / 16 : ℝ)) * X T) := mul_le_mul_of_nonneg_right hCpde_le_C0 (by positivity)
       _ = C_cat * ν ^ (-(25 / 16 : ℝ)) * X T := by dsimp only [C_cat]; ring
   -- Theorem 4.6 elliptic + 3D Agmon/GN hierarchy
   have hC2_le_Ccat : C2 ≤ C_cat := (show C2 ≤ C4 from le_max_left _ _).trans (le_mul_of_one_le_left (by positivity) (by linarith only [hC0_ge1] : 1 ≤ 5 * C0))
-  have hCpde_Ccat : hPDE.C_pde ≤ C_cat := hCpde_C2.trans hC2_le_Ccat
+  have hCpde_Ccat : C_hi ≤ C_cat := hCpde_C2.trans hC2_le_Ccat
   have hv1_Ccat : v_LinfH1 ≤ C_cat * ν ^ (-(5 / 4 : ℝ)) * X T := by
     have h1 : v_LinfH1 ≤ C2 * ν ^ (-(5 / 4 : ℝ)) * X T := by
       dsimp only [C2]; linarith only [hv_L2, mul_nonneg (Real.rpow_nonneg hν0.le (1 / 2 : ℝ)) hn_v_L2H2]
@@ -517,7 +521,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   -- Unify all Section 4 bounds under `C_s4`
   have hCcat_Cs4 : C_cat ≤ C_s4 := (le_max_left _ _).trans (le_max_left _ _)
   have hCcat2_Cs4 : C_cat ^ 2 ≤ C_s4 := (le_max_right _ _).trans (le_max_left _ _)
-  have hCpde_Cs4 : hPDE.C_pde ≤ C_s4 := hCpde_Ccat.trans hCcat_Cs4
+  have hCpde_Cs4 : C_hi ≤ C_s4 := hCpde_Ccat.trans hCcat_Cs4
   have hC4_Cs4 : C4 ≤ C_s4 := (by dsimp only [C_cat]; nlinarith only [hC0_ge1, hC4_ge1] : C4 ≤ C_cat).trans hCcat_Cs4
   have hv1_s4 : v_LinfH1 ≤ C_s4 * ν ^ (-(5 / 4 : ℝ)) * X T := hv1_Ccat.trans (by gcongr)
   have hv2_s4 : v_L2H2 ≤ C_s4 * ν ^ (-(7 / 4 : ℝ)) * X T := hv2_Ccat.trans (by gcongr)
@@ -537,8 +541,8 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   have hLam : 4 * c0Const ≤ lambda1Disk := by
     linarith only [(c0Const_pos_and_lt hPDE.toLinearInputs).2]
   have hcone : c0Const ≤ 1 := by linarith only [hc0_le, min_le_right lambda1Disk 1]
-  let Mroll := highRollCost Lz hLz hPDE.toLinearInputs
-  have hMroll : 1 ≤ Mroll := highRollCost_ge Lz hLz hPDE.toLinearInputs
+  let Mroll := highIntervalRollCost Lz hLz hPDE.toLinearInputs
+  have hMroll : 1 ≤ Mroll := highIntervalRollCost_ge_one Lz hLz hPDE.toLinearInputs
   have hC0_s4 : C0 ≤ C_s4 := hC0_le_C2.trans (hC2_le_Ccat.trans hCcat_Cs4)
   have hroll_s4 : 4 * Mroll ^ 2 ≤ C_s4 := hrollCost.trans hC0_s4
   have hroll_s4' : 8 * diskTestsConst Lz hLz hPDE.toLinearInputs ^ 3 ≤ C_s4 :=
@@ -546,14 +550,14 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
       ((show Mroll ≤ 4 * Mroll ^ 2 by nlinarith only [hMroll]).trans hroll_s4)
   have hs_E0h := hroll hE0h_direct
   obtain ⟨hs_E0hdt,hs_E0z⟩ :=
-    roll_and_streak_H3 hKdisk hPDE.hc_ns.2 hν0 hc0_pos.le hcone hLam hc0ν_le hu0_nn hu_le_nu
-      (by positivity) (by positivity) (by positivity) hE0_nn hU₀ hn_E0z2 hE0h_small (show hPDE.C_pde ≤ Mroll from le_max_left _ _)
+    roll_and_streak_H3 hKdisk hchi_bds.2 hν0 hc0_pos.le hcone hLam hc0ν_le hu0_nn hu_le_nu
+      (by positivity) (by positivity) (by positivity) hE0_nn hU₀ hn_E0z2 hE0h_small (show C_hi ≤ Mroll from le_max_left _ _)
       (hs_E0h.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))) hdiff hweight (hstreak hwall)
       (disk_equation hLz hsol hTm.2 .rollTime)
       (disk_equation hLz hsol hTm.2 .streakGradient)
   rw [← mul_assoc (ν ^ (-(1 / 2 : ℝ)))] at hs_E0h
   rw [← mul_assoc μ, ← add_assoc] at hs_E0hdt
-  have hE0h_le_nu : E0h T ≤ ν := hE0h_small.trans (mul_le_of_le_one_left hν0.le hPDE.hc_ns.2)
+  have hE0h_le_nu : E0h T ≤ ν := hE0h_small.trans (mul_le_of_le_one_left hν0.le hchi_bds.2)
   have hs_wh2 := elliptic_roll hKdisk hν0 hc0_pos.le hcone hE0_nn hn_E0h_dt (by positivity)
     hn_wh_H2 hE0h_small hroll2
   have hs_wh3 := elliptic_roll_H3 hKdisk hν0 hc0_pos.le hcone hE0_nn hn_E0h_dt (by positivity)
@@ -603,7 +607,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   have hM52_ge1 : 1 ≤ M52 := hCs4_ge1.trans (le_max_left _ _)
   have hCs4_M52 : C_s4 ≤ M52 := le_max_left _ _
   have hC51_M52 : C_51 ≤ M52 := le_max_right _ _
-  have hCpde_M52 : hPDE.C_pde ≤ M52 := hCpde_Cs4.trans hCs4_M52
+  have hCpde_M52 : C_hi ≤ M52 := hCpde_Cs4.trans hCs4_M52
   have hE0h_M52 : E0h T ≤ M52 * (normH3Pipe Lz u_in + ν ^ (-(105 / 32 : ℝ)) * X T ^ 2) := by
     have hC3 : C_s4 ^ 3 ≤ C_51 := by dsimp only [C_51]; nlinarith only [(one_le_pow₀ hCs4_ge1 : (1 : ℝ) ≤ C_s4 ^ 2), (one_le_pow₀ hCs4_ge1 : (1 : ℝ) ≤ C_s4 ^ 3)]
     exact h51_E0h.trans (mul_le_mul_of_nonneg_right (hC3.trans hC51_M52) (by positivity))
@@ -624,7 +628,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   have hCs4_M53 : C_s4 ≤ M53 := le_max_left _ _
   have hC51_M53 : C_51 ≤ M53 := (le_max_left _ _).trans (le_max_right _ _)
   have hC52_M53 : C_52 ≤ M53 := (le_max_right _ _).trans (le_max_right _ _)
-  have hCpde_M53 : hPDE.C_pde ≤ M53 := hCpde_Cs4.trans hCs4_M53
+  have hCpde_M53 : C_hi ≤ M53 := hCpde_Cs4.trans hCs4_M53
   have hE0z_M53 : E0z2 ≤ M53 * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(137 / 32 : ℝ)) * X T ^ 2) := by
     have hC : 4 * M52 ^ 3 ≤ C_52 := by change 4 * M52 ^ 3 ≤ 11 * M52 ^ 4; nlinarith only [hM52_ge1, (one_le_pow₀ hM52_ge1 : (1 : ℝ) ≤ M52 ^ 3)]
     exact h52_E0z.trans (mul_le_mul_of_nonneg_right (hC.trans hC52_M53) (by positivity))
@@ -703,7 +707,7 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
       (by positivity) (by positivity)))
     -- Part 2
     ((mul_le_mul_of_nonneg_left hs_dth hν0.le).trans (by
-      calc ν * (hPDE.C_pde * _) = hPDE.C_pde * (ν * _) := mul_left_comm ν hPDE.C_pde _
+      calc ν * (C_hi * _) = C_hi * (ν * _) := mul_left_comm ν C_hi _
         _ ≤ M53 * (ν * (M53 ^ 2 * ν ^ (-(103 / 32 : ℝ)) * X T ^ 2) +
             ν * (M53 * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(137 / 32 : ℝ)) * X T ^ 2)) * (M53 * ν ^ (-(25 / 16 : ℝ)) * X T) +
             ν * (M53 * (ν ^ (-(1 / 2 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(121 / 32 : ℝ)) * X T ^ 2)) * (M53 * ν ^ (-(119 / 64 : ℝ)) * X T) +
@@ -729,21 +733,21 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
         have h1 : normH3Pipe Lz u_in ≤ ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in := le_mul_of_one_le_left hu0_nn hp1
         have h2 : ν ^ (-(137 / 32 : ℝ)) * X T ^ 2 ≤ ν ^ (-(151 / 32 : ℝ)) * X T ^ 2 := mul_le_mul_of_nonneg_right hp2 (sq_nonneg _)
         linarith only [hE0z_M53, hwh2_M53, mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ M53), mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ M53)]
-      -- Note `2 * hPDE.C_pde ≤ M53` since `C_s4 ≥ 5 C0 C4 ≥ 5 hPDE.C_pde`!
-      have h2Cpde : 2 * hPDE.C_pde ≤ M53 := by
-        have : 2 * hPDE.C_pde ≤ C_cat := by dsimp only [C_cat]; nlinarith only [hC0_ge1, hCpde_le_C0, hC4_ge1]
+      -- Note `2 * C_hi ≤ M53` since `C_s4 ≥ 5 C0 C4 ≥ 5 C_hi`!
+      have h2Cpde : 2 * C_hi ≤ M53 := by
+        have : 2 * C_hi ≤ C_cat := by dsimp only [C_cat]; nlinarith only [hC0_ge1, hCpde_le_C0, hC4_ge1]
         exact this.trans (hCcat_Cs4.trans hCs4_M53)
       have h1 := mul_le_mul hLinf_M53 hv1_M53 hn_v_LinfH1 (by positivity)
       have h2 := mul_le_mul hEzwh hv1_M53 hn_v_LinfH1 (by positivity)
-      calc ν ^ (17 / 16 : ℝ) * (hPDE.C_pde * (v_LinfLinf * v_LinfH1 + (E0z2 + wh_H2) * v_LinfH1))
-          = hPDE.C_pde * (ν ^ (17 / 16 : ℝ) * (v_LinfLinf * v_LinfH1) + ν ^ (17 / 16 : ℝ) * ((E0z2 + wh_H2) * v_LinfH1)) := by ring
-        _ ≤ hPDE.C_pde * (ν ^ (17 / 16 : ℝ) * ((M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T)) +
+      calc ν ^ (17 / 16 : ℝ) * (C_hi * (v_LinfLinf * v_LinfH1 + (E0z2 + wh_H2) * v_LinfH1))
+          = C_hi * (ν ^ (17 / 16 : ℝ) * (v_LinfLinf * v_LinfH1) + ν ^ (17 / 16 : ℝ) * ((E0z2 + wh_H2) * v_LinfH1)) := by ring
+        _ ≤ C_hi * (ν ^ (17 / 16 : ℝ) * ((M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T)) +
             ν ^ (17 / 16 : ℝ) * ((2 * M53 * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(151 / 32 : ℝ)) * X T ^ 2)) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T))) := by
             exact mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_left h1 (Real.rpow_nonneg hν0.le _))
-              (mul_le_mul_of_nonneg_left h2 (Real.rpow_nonneg hν0.le _))) (by linarith only [hPDE.hC_pde])
-        _ ≤ (2 * hPDE.C_pde) * (ν ^ (17 / 16 : ℝ) * (M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T) +
+              (mul_le_mul_of_nonneg_left h2 (Real.rpow_nonneg hν0.le _))) (by linarith only [hChi_ge1])
+        _ ≤ (2 * C_hi) * (ν ^ (17 / 16 : ℝ) * (M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T) +
             ν ^ (17 / 16 : ℝ) * (M53 * (ν ^ (-(1 : ℝ)) * normH3Pipe Lz u_in + ν ^ (-(151 / 32 : ℝ)) * X T ^ 2)) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T)) := by
-            have hpos1 : 0 ≤ hPDE.C_pde * (ν ^ (17 / 16 : ℝ) * (M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T)) := by positivity
+            have hpos1 : 0 ≤ C_hi * (ν ^ (17 / 16 : ℝ) * (M53 * ν ^ (-(53 / 32 : ℝ)) * X T) * (M53 * ν ^ (-(5 / 4 : ℝ)) * X T)) := by positivity
             linarith only [hpos1]
         _ ≤ M53 * _ := mul_le_mul_of_nonneg_right h2Cpde (by positivity)))
   -- Assemble all conclusions with `Cstar`!
@@ -780,8 +784,8 @@ lemma route2_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
   refine ⟨hp1.trans (hv1_s4.trans (by gcongr)),
     hp2.trans (hH2_s4.trans (by gcongr)), hp3, hp4.trans hE0z_Cstar,
     hp5.trans (mul_le_mul_of_nonneg_left (add_le_add (add_le_add (hv1_s4.trans (by gcongr)) le_rfl) hE0z_Cstar) (by positivity)),
-    hp6.trans (mul_le_mul (show 100 ≤ hPDE.C_pde by linarith only [hPDE.constant_large]) (add_le_add
+    hp6.trans (mul_le_mul (show 100 ≤ C_hi by linarith only [hChi_6400]) (add_le_add
       (mul_le_mul_of_nonneg_left (add_le_add hwh2_Cstar hE0z_Cstar) (Real.exp_pos _).le)
-      (mul_le_mul_of_nonneg_left (hLinf_s4.trans (by gcongr)) (Real.exp_pos _).le)) (by positivity) (by linarith only [hPDE.hC_pde]))⟩
+      (mul_le_mul_of_nonneg_left (hLinf_s4.trans (by gcongr)) (Real.exp_pos _).le)) (by positivity) (by linarith only [hChi_ge1]))⟩
 
 end PipePoiseuille

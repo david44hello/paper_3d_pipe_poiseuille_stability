@@ -14,11 +14,11 @@ import PipePoiseuille.Proofs.Theorem13
 /-!
 # Main Theorems (Compared in `RegistryChallenge.lean`)
 
-Under the stated radial and PDE hypotheses, this file derives the three main conclusions of
-*Laminar 3D Periodic Pipe Flow Resists Turbulence Below a Power-Law Threshold at High Reynolds Number*.
-The H³ argument still assumes higher-order estimates in `HighInputs.ns_H3_remaining`.
+Under the stated radial and PDE background hypotheses, this file derives all three main
+theorems of *Laminar 3D Periodic Pipe Flow Resists Turbulence Below a Power-Law Threshold at
+High Reynolds Number* with no paper-specific nonlinear estimates assumed:
 - `theorem_1_1` (`thm:linear`): Quantitative uniform resolvent and enhanced-dissipation semigroup bounds.
-- `theorem_1_2` (`thm:main`): Conditional `H³` nonlinear stability with transition threshold `β = 135/32`.
+- `theorem_1_2` (`thm:main`): `H³` nonlinear stability with transition threshold `β = 135/32`.
 - `theorem_1_3` (`thm:H1`): Pure-`H¹` nonlinear stability with transition threshold `β = 45/8`.
 -/
 

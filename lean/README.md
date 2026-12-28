@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Lean 4 and nanoda checked the proofs. Comparator checked the Lean statements.**
 
-Theorems 1.1 and 1.3 follow from named background hypotheses. Theorem 1.2 is partial because it also assumes higher-order estimates from the paper's own proof. All three statements are conditional. The library declares no custom axioms.
+All three main theorems (Theorems 1.1, 1.2, and 1.3) are proved conditionally on named external background inputs—Chen–Wei–Zhang (2023) radial estimates (`CWZ2023Inputs`), standard linear Stokes/semigroup theory (`LinearInputs`), and local Navier–Stokes strong-solution theory (`LocalTheory`)—passed as theorem parameters and not formalized in Lean. No paper-specific nonlinear estimates are assumed, and the library declares no custom axioms.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
@@ -14,27 +14,22 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d_pipe_
 
 Theorem numbers as in version 2 of the paper.
 
-**Theorems 1.1 and 1.3 are proved given explicit background hypotheses.**
+**All three main theorems (Theorems 1.1, 1.2, and 1.3) are proved given explicit background hypotheses.**
 All three results use the radial estimates in `CWZ2023Inputs` and the
-linear theory in `LinearInputs`. For Theorem 1.3, `LowInputs` adds
-`LocalTheory` for strong solutions. Lean proves the H¹ estimates, the
-small-data bootstrap and the decay bounds. The cited background results
-are parameters of the statements. Lean does not construct these records.
+linear theory in `LinearInputs`. For Theorems 1.2 and 1.3, `HighInputs`
+and `LowInputs` each extend `LinearInputs` and `LocalTheory` with no
+additional fields. Lean proves all H¹ and H³ elliptic, interpolation,
+differentiated disk, streak-rate, and nonlinear product estimates, the
+small-data bootstraps, and the decay bounds directly from `CWZ2023Inputs`,
+`LinearInputs`, and `LocalTheory`. The cited background results are parameters of the
+statements; Lean does not construct these records.
 
-**Theorem 1.2 (H³ stability) is partial.** In addition to those records,
-`HighInputs.ns_H3_remaining` assumes some higher-order steps of the paper.
-These include stationary H³ estimates on the pipe, derivative interpolation,
-tests for the time derivative of the roll and the gradient of the streak,
-disk elliptic estimates, bounds on the streak equation and the higher
-product estimates. The field also supplies time-dependent representatives
-and a bound by `E0z2` on the weighted H² norm of the streak at each time
-in [0,T]. It asks for these estimates on each positive interval over the
-stated range of admissible weights.
-
-**The wall estimate in Remark B.3(b).** Lean proves the axisymmetric
-lower bound on the corrected range. The proof uses the two comparison
-problems described below. It does not invoke the statement of
-Chen–Wei–Zhang Proposition 7.2 on that range.
+**The wall estimate in Remark B.3(b).** Lean proves the regime split for
+all `m` and derives the corrected axisymmetric (`n = 0`) wall lower bound
+from the frozen and Airy comparison problems described below, without
+invoking Chen–Wei–Zhang Proposition 7.2 on that range. The non-axisymmetric
+(`n ≠ 0`) auxiliary wall bound on the corrected `WallRegime` range remains
+assumed in `CWZ2023Inputs.auxiliary_estimates`.
 
 **Solenoidal spaces.** Lean tests orthogonality to all smooth periodic
 gradients. For the H¹ no-slip space it also asks for approximation in H¹
@@ -102,7 +97,8 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
 
      For axisymmetric modes, `meridional_estimates` is the zero-boundary
      estimate of Proposition 7.1. `harmonic_profile` gives the normalized
-     harmonic test, its monotonicity and bounds as in Remark 9.2.
+     harmonic test, its monotonicity, the bounds of Remark 9.2, and the
+     additional lower bound `r^(1 + |l|) ≤ J(r)`.
      `frozen_profile` gives the estimates of Lemma 7.1 for a solution of
      the frozen equation. Lean constructs that solution in
      `FrozenExistence.lean`. The other comparison input, `airy_profile`,
@@ -147,12 +143,12 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
      The background references include Temam (2001), Galdi (2011)
      and Engel–Nagel. Their full specialization to the periodic pipe is
      assumed here.
-  4. `HighInputs` adds the open H³ hypotheses listed above.
-     `HighInterval` gives their precise scope. It quantifies over the
-     admissible parameters in `ns_H3_remaining`, which include more
-     weights than the particular choice used in Theorem 1.2. The
-     constants `C_pde` and `c_ns` may depend on the axial period.
-     They must satisfy the additional joint conditions in `DiskConstants`.
+  4. `HighInputs` and `LowInputs` each extend `LinearInputs` and
+     `LocalTheory` with no further fields. All higher-order pipe and
+     disk elliptic estimates, derivative interpolation bounds,
+     differentiated disk energy tests, streak-rate estimates, and
+     nonlinear product bounds in Theorem 1.2 are proved directly in
+     Lean via `high_interval_build` (`Proofs/HighIntervalBuild.lean`).
 
    `Proofs/ModeTypes.lean` states the component momentum equations and the
    vectors of the modal energy test. `Proofs/LinearFacts.lean` constructs
@@ -239,8 +235,8 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
    the Laplacian, axial transport and the lift. Lean constructs the kinetic tests
    on positive subintervals and passes to the endpoints in
    `KineticSlabs.lean` and `KineticDataBuild.lean`. The differentiated
-   tests use H² continuity and the assumed forcing representatives
-   in `jetSlices`. The time test uses a continuous forcing bound,
+   tests use H² continuity and the forcing representatives
+   in `jetSlices` (constructed in `HighProductsBuild.lean`). The time test uses a continuous forcing bound,
    its initial control and initial H³ norm at most ν. This is the
    smaller range needed here within Proposition 4.5.
    `AdvectiveDataBuild.lean` uses `jetSlices` and projection onto the
@@ -267,9 +263,13 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
    Stokes energy inequalities directly, eliminating `StokesData` and the
    pointwise `H¹` fluctuation assumptions from both `HighInputs` and
    `LowInputs`. The H³ proof derives the H² supremum in time by testing the
-   stationary equation against the projected negative Laplacian.
-   It derives the Agmon estimate for the velocity. The H³ elliptic and
-   derivative interpolation inequalities are inputs on auxiliary numbers.
+   stationary equation against the projected negative Laplacian, and
+   derives the 3D stationary pipe Stokes H³ estimate (`HighPipeStokesGen.lean`,
+   `HighPipeStokesH3.lean`) from axial differentiation, infinitesimal
+   rotation, and the weighted disk Hessian identity (`HighDiskH3.lean`).
+   It derives the velocity Agmon estimate as well as the non-zero-wall
+   3D L⁴ and L∞ derivative interpolation bounds (`HighPipeInterp.lean`)
+   and H³ time-interpolation majorants (`HighH3Signals.lean`).
 
    In the application of Proposition D.1, Lean uses the **full** initial
    H¹ norm in Y, together with the L² forcing norm. The printed estimate
@@ -292,15 +292,24 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
    weighted equations and their time or spatial derivatives on each
    subinterval specified by `diskLaw`. This identifies the rate, diffusion,
    mean, source and combined remaining terms. For the differentiated roll
-   the grouping assigns the weight correction to the source. In Theorem 1.2 the undifferentiated roll estimate follows from
-   the spatial test. The two higher tests (`rollTime` and
-   `streakGradient`) still use `DiskTests` for the test vectors,
-   identities, product bounds and limit data. In `StreakRate` each
-   of the five fields has three entries, its value and its two
-   horizontal derivatives. The norm used in the mixed time product
-   is therefore L² in time and H¹ on the disk. Lean obtains the
-   identity for these three entries from the averaged equation.
-   The bounds on the four right-hand terms remain hypotheses.
+   the grouping assigns the weight correction to the source. In Theorem 1.2,
+   `HighTimeDeriv.lean` establishes unconditional L∞(0,T;L²) and L²(0,T;H¹)
+   regularity of `∂_t u`, `∂_t v`, and the weighted roll time derivative
+   `∂_t w_h` (with its `t → 0⁺` bound), together with L²(0,T;H¹) regularity
+   of the streak time derivative `∂_t u_{0,z}`, directly from `LocalTheory`
+   H² continuity and time-differentiated energy testing. `HighDiskH3.lean` proves the boundary-free weighted disk Hessian
+   identity, the 2D scalar streak H³ bound `‖Z‖_{H³} ≤ 60 ‖∇ΔZ‖₂`, and the
+   2D stationary disk Stokes H³ estimate. `HighDiskTests.lean` constructs
+   both higher `DiskTests` instances (`.rollTime` and `.streakGradient`)
+   with physical energies `U₀`, `E0h_dt`, and `E0z2`. `HighDiskElliptic.lean`
+   builds the stationary disk `EllipticTest DiskSlice` and `EllipticTest DiskFirst`
+   witnesses and the full three-entry `StreakRate` witness (value and both
+   horizontal derivatives, measuring L² in time and H¹ on the disk).
+   `HighProductsBuild.lean` constructs all `TimeL2` jet representatives and
+   proves every spatial Leibniz/Hölder and time-derivative estimate in
+   `UpperProducts`. `HighIntervalBuild.lean` combines these modules into
+   `high_interval_build`, discharging the entire `HighInterval` predicate
+   directly from `LinearInputs` and `LocalTheory`.
    For H¹ data, `LowProductsBuild.lean` constructs the three products in
    `ProductSlices` and the spatial estimates in `LowSpatial`. The proof
    obtains the L⁶, L³ and supremum estimates on the periodic pipe,
@@ -319,25 +328,12 @@ The library proves the algebraic and functional-analytic steps listed in [the gu
    without assuming `DiskTests` for Theorem 1.3.
 
    For Theorem 1.2, Lean derives the continuity of the time signals,
-   the initial roll bound and the comparisons for the full H¹ and
-   supremum norms. `HighDiskSup.lean` proves the disk embedding applied
-   to the mean components. The remaining stationary `EllipticTest`
-   witnesses are abstract. For Proposition 5.3, `jetSlices` identifies all three products of the
-   physical velocity, their three first and nine second spatial derivatives
-   and their time derivatives, extended by zero after differentiation.
-   The forcing norms are those of the projected convection up to sign.
-   Lean proves joint smoothness of the mean, splits the forcing and
-   compares every entry using orthogonality, including the undifferentiated
-   component for the essential supremum. It integrates the spatial bounds,
-   retaining the auxiliary quantity for the third derivatives of the mean.
-   The scalars `v_L2H3`, `wh_H3`, `E0h_dt`, `dv_LinfL4`, `dv_L2L4`,
-   `d2v_L2L4` and `dv_L2Linf` are constrained by inequalities.
-   No condition equates them to the corresponding physical H³ norms,
-   roll derivative energy or derivative norms in (4.17), or requires
-   them to bound those quantities. `E0z2` controls the weighted streak
-   H² values without specifying its H³ dissipation.
-   Existence of the L² representatives, the bounds on auxiliary signals,
-   and the spatial Leibniz and Hölder estimates remain inputs.
+   the initial roll bound, the comparisons for the full H¹ and supremum
+   norms, the stationary pipe and disk H³ elliptic estimates, the
+   higher disk energy tests, the streak rate bounds, and the full
+   `UpperProducts` spatial and time-derivative estimates on physical
+   quantities (`HighIntervalBuild.lean`), with `HighDiskSup.lean`
+   proving the disk embedding applied to the mean components.
 
 - **Further omissions** include Table 1 (literature comparison), Remark 1.4 (scope and open problem), the non-axisymmetric part of Remark A.5 on auxiliary equations with a frozen potential and the list of slips in Remark B.3(a).
 

@@ -11,8 +11,8 @@ Combines the linear bounds (`theorem_1_1_at_cStar`), Section 4 (`prop_4_3_level1
 `prop_4_3_level2_derivation`, `lem_4_4_prop_4_5_derivation`, `thm_4_6_elliptic_interp_derivation`),
 and Section 5 (`lem_5_1_wh_derivation`, `lem_5_2_wz_derivation`, `prop_5_3_nonlinear_H3_derivation`,
 `route2_bootstrap_closure_algebra`, `continuity_bootstrap_coupled`) into the conditional
-proof of Theorem 1.2 (`theorem_1_2_proof`). This uses `HighInputs.ns_H3_remaining`
-for the higher estimates listed in the guide.
+proof of Theorem 1.2 (`theorem_1_2_proof`), deriving all higher-order interval estimates
+directly from `LinearInputs` and `LocalTheory` via `high_interval_build`.
 -/
 
 @[expose] public section
@@ -54,10 +54,13 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
   have hc0_lt : (1 / 4 : ℝ) < (1 / 4 : ℝ) * lambda1Disk := by linarith only [hPDE.lambda1_disk_gt]
   refine ⟨hc0_lt, ?_⟩
   obtain ⟨C_lin, hClin, hThm11⟩ := theorem_1_1_at_cStar hCWZ Lz hLz hPDE.toLinearInputs
-  have hCpde_pos : 0 < hPDE.C_pde := zero_lt_one.trans_le hPDE.hC_pde
+  set C_hi := highIntervalC Lz hLz hPDE.toLinearInputs
+  set c_hi := highIntervalCns Lz hLz hPDE.toLinearInputs hPDE.toLocalTheory
+  have hChi_ge1 : 1 ≤ C_hi := highIntervalC_ge_one Lz hLz hPDE.toLinearInputs
+  have hCpde_pos : 0 < C_hi := zero_lt_one.trans_le hChi_ge1
   have hnu0_info := nu0Of_pos_and_lt_one hCWZ hLz hPDE.toLinearInputs
   set c_mu := max 1 (cStarOf hCWZ * Lz ^ (-(1 / 2 : ℝ)))
-  set C0 := max (max (heatConst Lz hLz hPDE.toLinearInputs * C_lin) (highCost Lz hLz hPDE.toLinearInputs)) c_mu
+  set C0 := max (max (heatConst Lz hLz hPDE.toLinearInputs * C_lin) (highIntervalCost Lz hLz hPDE.toLinearInputs)) c_mu
   set C1 := 2 * C0 ^ 2
   set C2 := 6 * C0 ^ 2 * C1
   set C4 := max C2 (max (5 * C2 ^ 3) (max (2 * (120 * C2 ^ 8) ^ (1 / 2 : ℝ)) (2 * (4 * C2 ^ 4) ^ (1 / 2 : ℝ))))
@@ -66,12 +69,12 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
   set C_51 := 12 * C_s4 ^ 5
   set C_52 := 11 * (max C_s4 C_51) ^ 4
   set C_53 := 16 * (max C_s4 (max C_51 C_52)) ^ 3
-  set Cstar := max C_53 (max C_52 (max C_51 (max C_s4 hPDE.C_pde)))
+  set Cstar := max C_53 (max C_52 (max C_51 (max C_s4 C_hi)))
   have hCstar_ge1 : 1 ≤ Cstar := by
-    have : 1 ≤ hPDE.C_pde := hPDE.hC_pde
-    exact this.trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))))
-  let δH := highSmall Lz hLz hPDE.toLinearInputs hPDE.c_ns
-  have hδH : 0 < δH ∧ δH ≤ 1 := highSmall_bounds Lz hLz hPDE.toLinearInputs hPDE.hc_ns
+    exact hChi_ge1.trans ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))))
+  let δH := highSmall Lz hLz hPDE.toLinearInputs c_hi
+  have hδH : 0 < δH ∧ δH ≤ 1 := highSmall_bounds Lz hLz hPDE.toLinearInputs
+    (highIntervalCns_bounds Lz hLz hPDE.toLinearInputs hPDE.toLocalTheory)
   set ε0 := min (δH / (4 * Cstar)) (1 / (32 * Cstar))
   have hε0_pos : 0 < ε0 := lt_min (div_pos hδH.1 (by positivity)) (div_pos one_pos (by positivity))
   have hε0_le1 : ε0 ≤ 1 / (32 * Cstar) := min_le_right _ _
@@ -91,7 +94,7 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
     have h1 : Cstar * ε0 ≤ 1 / 32 := by
       have := (le_div_iff₀ (by positivity : 0 < 32 * Cstar)).mp hε0_le1; linarith
     nlinarith only [h1, hCstar_ge1, hε0_pos]
-  set C_out := max (6 * hPDE.C_pde * Cstar) (4 * Cstar)
+  set C_out := max (6 * C_hi * Cstar) (4 * Cstar)
   have hCout_pos : 0 < C_out := lt_of_lt_of_le (by positivity) (le_max_right _ _)
   refine ⟨nu0Of hCWZ Lz, ε0, 2 * C_out, hnu0_info.1, hnu0_info.2, hε0_pos, by linarith, ?_⟩
   intro ν hν0 hν_le μ u_in hu3 hu10 hu_small
@@ -221,7 +224,7 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
     have hwh2_le : Cstar * (normH3Pipe Lz u_in + ν ^ (-(151 / 32 : ℝ)) * X T ^ 2) ≤
         2 * Cstar * ν ^ (-(1 : ℝ)) * a := (mul_le_mul_of_nonneg_left (add_le_add hu0_nu1 h151_le) (zero_le_one.trans hCstar_ge1)).trans_eq (by ring)
     have h4C_le : 4 * Cstar ≤ C_out := le_max_right _ _
-    have h6C_le : 6 * hPDE.C_pde * Cstar ≤ C_out := le_max_left _ _
+    have h6C_le : 6 * C_hi * Cstar ≤ C_out := le_max_left _ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · calc normH1Pipe Lz (nonZeroAxialR Lz (u t))
           = Real.exp (-μ * t) * (Real.exp (μ * t) * normH1Pipe Lz (nonZeroAxialR Lz (u t))) := by
@@ -264,16 +267,16 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
           have := mul_le_mul_of_nonneg_left hXT_le (by positivity : 0 ≤ Cstar * ν ^ (-(5 / 4 : ℝ))); linarith only [this]
         linarith only [h1, hET_le, hE0z_le]) (by positivity))
     · calc normLinfPipe Lz (u t)
-          ≤ hPDE.C_pde * (Real.exp (-((1 / 4 : ℝ) * ν * t)) * (2 * Cstar * ν ^ (-(1 : ℝ)) * a + 2 * Cstar * ν ^ (-(1 : ℝ)) * a) +
+          ≤ C_hi * (Real.exp (-((1 / 4 : ℝ) * ν * t)) * (2 * Cstar * ν ^ (-(1 : ℝ)) * a + 2 * Cstar * ν ^ (-(1 : ℝ)) * a) +
               Real.exp (-μ * t) * (Cstar * ν ^ (-(53 / 32 : ℝ)) * (2 * a))) :=
             hp6.trans (mul_le_mul_of_nonneg_left (add_le_add
               (mul_le_mul_of_nonneg_left (add_le_add hwh2_le hE0z_le) (Real.exp_pos _).le)
               (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hXT_le (by positivity)) (Real.exp_pos _).le))
-              (by linarith only [hPDE.hC_pde]))
-        _ ≤ (6 * hPDE.C_pde * Cstar) * (ν ^ (-(1 : ℝ)) * Real.exp (-((1 / 4 : ℝ) * ν * t)) +
+              (by linarith only [hChi_ge1]))
+        _ ≤ (6 * C_hi * Cstar) * (ν ^ (-(1 : ℝ)) * Real.exp (-((1 / 4 : ℝ) * ν * t)) +
               ν ^ (-(53 / 32 : ℝ)) * Real.exp (-μ * t)) * a := by
-            have h1 : 0 ≤ hPDE.C_pde * Cstar * ν ^ (-(1 : ℝ)) * Real.exp (-((1 / 4 : ℝ) * ν * t)) * a := by positivity
-            have h2 : 0 ≤ hPDE.C_pde * Cstar * ν ^ (-(53 / 32 : ℝ)) * Real.exp (-μ * t) * a := by positivity
+            have h1 : 0 ≤ C_hi * Cstar * ν ^ (-(1 : ℝ)) * Real.exp (-((1 / 4 : ℝ) * ν * t)) * a := by positivity
+            have h2 : 0 ≤ C_hi * Cstar * ν ^ (-(53 / 32 : ℝ)) * Real.exp (-μ * t) * a := by positivity
             linarith only [h1, h2]
         _ ≤ C_out * (ν ^ (-(1 : ℝ)) * Real.exp (-((1 / 4 : ℝ) * ν * t)) +
               ν ^ (-(53 / 32 : ℝ)) * Real.exp (-μ * t)) * a := by gcongr

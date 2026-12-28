@@ -1,12 +1,1 @@
-Repository License
-
 Copyright (C) Dave Goel 2026--now. All rights reserved.
-
-All files in this repository — including the manuscript files under `paper/`,
-the Lean 4 formalization under `lean/`, and the repository documentation —
-are protected by copyright with all rights reserved, unless a specific file
-or directory carries an explicit third-party license notice.
-
-No license or right to copy, modify, redistribute, or create derivative works
-is granted beyond what applicable law permits, except where an explicit
-third-party license applies to identified third-party material.
