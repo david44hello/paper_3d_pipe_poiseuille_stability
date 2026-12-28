@@ -21,7 +21,6 @@ open MeasureTheory Set FourierTransform
 open Filter Topology
 open scoped ContDiff
 
-def closedPipe : Set Space3 := {y | radSq3 y ≤ 1}
 
 lemma open_sub_closed : PipeOpen ⊆ closedPipe := fun _ h => (show _ < (1 : ℝ) from h).le
 

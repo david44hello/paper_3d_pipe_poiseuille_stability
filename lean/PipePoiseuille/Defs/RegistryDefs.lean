@@ -17,8 +17,8 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 /-!
 # Core Definitions for 3D Hagen--Poiseuille Pipe Flow Nonlinear Stability
 Theorem 1.1 depends on the radial estimates and the linear background facts below.
-Theorems 1.2 and 1.3 also use the local strong-solution theory (`LocalTheory`);
-no paper-specific nonlinear estimate is assumed.
+Theorems 1.2 to 1.5 use local strong-solution theory. Theorems 1.4 and 1.5
+also use the linear regularity assumptions specified below.
 -/
 @[expose] public section
 noncomputable section
@@ -215,6 +215,8 @@ structure CWZ2023Inputs where
       l * lam.im ≤ min c3 (min c4 c5) * (|ν * (n : ℝ) * l|) ^ (1 / 2 : ℝ) → WallRegime (min c3 (min c4 c5)) |(n : ℝ)| l ν lam →
       IsRadialStrongZero Ua → IsRadialStrongZero Wa → (∀ r ∈ Set.Ioo (0 : ℝ) 1,
         -(ν : ℂ) * delta1 n l Ua r + Complex.I * (l : ℂ) * (lam - ((r ^ 2 : ℝ) : ℂ)) * Ua r = 0 ∧ delta1 n l Wa r = Ua r) → Wa 1 = 0 →
+      MemLp (deriv (deriv Ua)) 2 (volume.restrict (Set.Ioo (0 : ℝ) 1)) →
+      MemLp (deriv (deriv Wa)) 2 (volume.restrict (Set.Ioo (0 : ℝ) 1)) →
       ((Ua 1 = 0 → radL2Norm Ua = 0) ∧ (Ua 1 = 1 → C_cwz⁻¹ * (cwzA n l ν lam 1)⁻¹ ≤ ‖deriv Wa 1‖ ∧ radL2Norm Ua ≤ C_cwz * (cwzA n l ν lam 1) ^ (-(1 / 2 : ℝ))))
   lemma_6_1_prop_6_1 :
     ∀ (n : ℤ) (l ν : ℝ) (lam : ℂ) (Wb W1b Ub Ua Wa : ℝ → ℂ), n ≠ 0 → l ≠ 0 → 0 < ν → ν < c6 * min |l| 1 → l * lam.im ≤ c6 * (|ν * (n : ℝ) * l|) ^ (1 / 2 : ℝ) →
@@ -262,8 +264,7 @@ structure CWZ2023Inputs where
   harmonic_profile : ∀ l : ℝ, l ≠ 0 → ∃ J : ℝ → ℝ, ContinuousOn J (Set.Icc 0 1) ∧
     (∀ r ∈ Set.Icc (0 : ℝ) 1, 0 ≤ J r ∧ J r ≤ r) ∧ IsRadialStrongZero (fun r => (J r : ℂ)) ∧
     J 1 = 1 ∧ (∀ r ∈ Set.Ioo (0 : ℝ) 1, deltaAxi l (fun s => (J s : ℂ)) r = 0) ∧
-    ContDiffOn ℝ 1 J (Set.Icc 0 1) ∧ MonotoneOn J (Set.Icc 0 1) ∧
-    ∀ r ∈ Set.Icc (0 : ℝ) 1, r ^ (1 + |l|) ≤ J r
+    ContDiffOn ℝ 1 J (Set.Icc 0 1) ∧ MonotoneOn J (Set.Icc 0 1)
   /-- The inhomogeneous zero boundary estimate (CWZ, Proposition 7.1). -/
   meridional_estimates :
     ∀ (l ν : ℝ) (lam : ℂ), l ≠ 0 → 0 < ν → ν < c9 * min |l| 1 → l * lam.im ≤ min c7 c8 * (|ν * l|) ^ (1 / 2 : ℝ) →
@@ -345,5 +346,62 @@ def DissipationBound (Lz ν μ C : ℝ) : Prop := ∀ u₀ u, InHPipeC Lz u₀ �
     let B := 4 * Real.exp 2 ^ 2 * (1 + μ * (C * ν ^ (-(37 / 16 : ℝ))) ^ 2 +
       (C * ν ^ (-(33 / 16 : ℝ))) ^ 2) * normL2Pipe Lz u₀ ^ 2
     IntegrableOn D (Ioi 0) ∧ (∫ t in Ioi (0 : ℝ), D t) ≤ B ∧ ∀ T, 0 ≤ T → (Real.exp (μ*T) * normL2Pipe Lz (u T))^2 + (∫ t in Ioc 0 T, D t) ≤ B
+
+/-! ## Additional linear evolution hypotheses for the larger-data theorems -/
+abbrev TimeL2 (E : Type) [NormedAddCommGroup E] := Lp (α := ℝ) E 2 volume
+abbrev JetIndex := Option (Fin 3 × Option (Fin 3))
+abbrev RealFlow := ℝ → Space3 → Space3
+abbrev H2Data (Lz : ℝ) := PiLp 2 (fun _ : JetIndex => PipeVelocity Lz)
+def closedPipe : Set Space3 := {y | radSq3 y ≤ 1}
+def closedTube (T : ℝ) : Set (ℝ × Space3) := Ioo 0 T ×ˢ closedPipe
+
+def DrivenOn (carrier : RealFlow) (Lz ν : ℝ) (u_in : Space3 → Space3) (T : ℝ)
+    (u : ℝ → Space3 → Space3) (P : ℝ → Space3 → ℝ) : Prop := 0 < T ∧ (∀ t : ℝ, 0 ≤ t → t < T → InH10SigmaPipeR Lz (u t)) ∧ (∀ᵐ x ∂pipeMeasure Lz, u 0 x = u_in x) ∧
+  (∀ t0 : ℝ, 0 ≤ t0 → t0 < T → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 ≤ t → t < T → |t - t0| < δ → normH1Pipe Lz (fun x => u t x - u t0 x) < ε) ∧
+  (∀ T1 : ℝ, 0 < T1 → T1 < T → IntegrableOn (fun t : ℝ => normH2Pipe Lz (u t) ^ 2) (Set.Ioo (0 : ℝ) T1) volume) ∧ (∀ t : ℝ, 0 < t → t < T →
+    ContDiffOn ℝ ∞ (u t) PipeOpen ∧ IsAxialPeriodic Lz (u t) ∧ ContDiffOn ℝ ∞ (P t) PipeOpen ∧ IsAxialPeriodic Lz (P t) ∧
+    (∀ x : Space3, radSq3 x = 1 → u t x = 0)) ∧ (ContDiffOn ℝ ∞ (fun p : ℝ × Space3 => u p.1 p.2)
+      (Set.Ioo (0 : ℝ) T ×ˢ {x : Space3 | radSq3 x ≤ 1}) ∧ ∀ t ∈ Set.Ioo (0 : ℝ) T, InH2Pipe Lz (u t) ∧ InH3Pipe Lz (u t) ∧
+      ContDiffOn ℝ ∞ (P t) {x : Space3 | radSq3 x ≤ 1}) ∧ (∀ t : ℝ, 0 < t → t < T → ∀ x : Space3, x ∈ PipeOpen → deriv (fun s : ℝ => u s x) t - ν • lap3R (u t) x +
+      poiseuilleV x • partial3 2 (u t) x + mkSpace3 0 0 (-2 * WfieldR (u t) x) + grad3R (P t) x = -advect3R (carrier t) (carrier t) x ∧ div3R (u t) x = 0)
+
+/-- Existence and finite-time regularity of the unweighted homogeneous linear response.
+This background premise contains no uniform bound in ν, period or time. -/
+def LinearRegularity (Lz : ℝ) : Prop :=
+  ∀ ν : ℝ, 0 < ν → ∀ u₀ : Space3 → Space3, InH3Pipe Lz u₀ → InH10SigmaPipeR Lz u₀ →
+    ∀ Tmax : ℝ, 0 < Tmax → ∃ (v : RealFlow) (Q : ℝ → Space3 → ℝ),
+      DrivenOn 0 Lz ν u₀ Tmax v Q
+
+/-- The force is smooth before the cutoff, and zero afterwards. -/
+def TruncatedSource (Lz T : ℝ) (H : TimeL2 (PipeVelocity Lz)) : Prop :=
+  ∃ f : ℝ × Space3 → Space3C, ContDiffOn ℝ ∞ f (closedTube T) ∧
+    ∀ᵐ t : ℝ, (t ∈ Ioo (0 : ℝ) T → ∀ᵐ x ∂pipeMeasure Lz, H t x = f (t,x)) ∧
+      (t ∉ Ioo (0 : ℝ) T → H t = 0)
+
+/-- Strong evolution of the transported Stokes field without the lift term.
+The last nine slots of J are padding for the H¹ graph. -/
+structure TransportOrbit (Lz ν σ T : ℝ) (H : TimeL2 (PipeVelocity Lz))
+    (E : ℝ → PipeVelocity Lz) (J : ℝ → H2Data Lz) : Prop where
+  cont : ContinuousOn E (Ici 0)
+  diff : ∀ t, 0 < t → t ≠ T → DifferentiableAt ℝ E t
+  meas : AEStronglyMeasurable J volume
+  localH1 : ∀ R > (0 : ℝ), IntegrableOn (fun t => ‖J t‖^2) (Ioc 0 R)
+  field : ∀ᵐ t : ℝ, (t ≤ 0 → J t = 0) ∧
+    (0 < t → J t none = E t ∧ InDomainLnu Lz (E t) ∧ InHPipeC Lz (E t) ∧
+      (∀ i, HasWeakDerivPipe Lz i (J t none) (J t (some (i,none)))) ∧
+      (∀ i j, J t (some (i,some j)) = 0) ∧
+      ∃ P, InH1Pipe Lz P ∧ IsAxialPeriodic Lz P ∧
+        ∀ᵐ x ∂pipeMeasure Lz, deriv E t x - (ν : ℂ) • weakLapPipe Lz (E t) x +
+          (poiseuilleV x : ℂ) • weakDerivPipe Lz 2 (E t) x + weakGradPipeC Lz P x =
+            σ • E t x + H t x)
+
+/-- A linear parabolic existence and local regularity premise for a given
+smooth skew transport and a mean-free, truncated, square-integrable source. -/
+def TransportRegularity (Lz : ℝ) : Prop :=
+  ∀ (ν σ T : ℝ), 0 < ν → 0 < T →
+    ∀ (v₀ : PipeVelocity Lz), InHPipeC Lz v₀ →
+    ∀ (H : TimeL2 (PipeVelocity Lz)), TruncatedSource Lz T H →
+    (∀ᵐ t : ℝ, ∀ᵐ x ∂pipeMeasure Lz, axialMeanC Lz (H t) x = 0) →
+    ∃ E J, TransportOrbit Lz ν σ T H E J ∧ E 0 = v₀
 
 end PipePoiseuille

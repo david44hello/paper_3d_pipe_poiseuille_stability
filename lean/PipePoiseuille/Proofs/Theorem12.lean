@@ -25,7 +25,7 @@ open MeasureTheory Set
 
 set_option maxHeartbeats 850000 in
 theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
-    ∃ cStar c0 : ℝ, 0 < cStar ∧ 0 < c0 ∧
+    ∃ cStar c0 : ℝ, cStar = cStarOf hCWZ ∧ c0 = 1/4 ∧ 0 < cStar ∧ 0 < c0 ∧
       ∀ (Lz : ℝ) (hLz : 0 < Lz) (_hPDE : HighInputs Lz hLz),
         c0 < (1 / 4 : ℝ) * lambda1Disk ∧
         ∃ ν0 ε0 C : ℝ, 0 < ν0 ∧ ν0 < 1 ∧ 0 < ε0 ∧ 0 < C ∧
@@ -47,7 +47,7 @@ theorem theorem_1_2_proof (hCWZ : CWZ2023Inputs) :
                   C * (ν ^ (-(1 : ℝ)) * Real.exp (-(c0 * ν * t)) + ν ^ (-(53 / 32 : ℝ)) * Real.exp (-μ * t)) *
                     normH3Pipe Lz u_in ≤ (2 * C) * ε0 * ν ^ (41 / 16 : ℝ) * Real.exp (-(c0 * ν * t)) ∧
                   normLinfPipe Lz (u t) ≤ C * ε0 * ν ^ (41 / 16 : ℝ) * Real.exp (-(c0 * ν * t))) := by
-  refine ⟨cStarOf hCWZ, 1 / 4, cStarOf_pos hCWZ, by norm_num, ?_⟩
+  refine ⟨cStarOf hCWZ, 1 / 4, rfl, rfl, cStarOf_pos hCWZ, by norm_num, ?_⟩
   intro Lz hLz hPDE
   have hc0_eq : c0Const = (1 / 4 : ℝ) := by
     unfold c0Const; rw [min_eq_right (by linarith only [hPDE.lambda1_disk_gt])]; ring

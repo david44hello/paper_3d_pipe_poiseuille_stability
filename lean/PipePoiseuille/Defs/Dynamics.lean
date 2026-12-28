@@ -52,9 +52,6 @@ def DampedGraph (ν μ K a : ℝ) (S : ℝ → ℝ) : Prop :=
     ∀ᵐ t : ℝ, (t ≤ 0 → S t = 0) ∧ (0 < t → S t ≤ K * A t ∧
       HasSum (fun i => (Real.exp ((μ - 1 - ν * d i) * t) * b i) ^ 2) (A t ^ 2))
 
-/-- The H² data are bundled as the field, its three first derivatives
-and its nine second derivatives in a Hilbert direct sum. -/
-abbrev H2Data (Lz : ℝ) := PiLp 2 (fun _ : JetIndex => PipeVelocity Lz)
 
 def weakJet (Lz : ℝ) (f : Space3 → Space3C) : JetIndex → Space3 → Space3C
   | none => f

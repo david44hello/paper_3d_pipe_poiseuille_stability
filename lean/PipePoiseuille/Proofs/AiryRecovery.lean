@@ -2,6 +2,8 @@
 module
 
 public import PipePoiseuille.Proofs.HarmonicTest
+public import PipePoiseuille.Proofs.HarmonicLower
+public import PipePoiseuille.Proofs.AuxiliaryRegularity
 public import PipePoiseuille.Proofs.AirySplit
 public import PipePoiseuille.Proofs.RadialCorrector
 public import PipePoiseuille.Proofs.AiryAbsorb
@@ -45,7 +47,9 @@ theorem CWZ2023Inputs.prop_5_1_5_2_5_6 (cwz : CWZ2023Inputs) :
     (min_le_right _ _).trans ((min_le_right _ _).trans cwz.small_cases.1)
   have he : |ν * |(n : ℝ)| * l| = |ν * (n : ℝ) * l| := by simp [abs_mul]
   have hh := wall_cover (m := |(n : ℝ)|) (z := lam) hc hc' (abs_nonneg _) hν hl (by rw [he]; exact hs)
-  exact cwz.auxiliary_estimates n l ν lam U W hn hl hν hv hs hh
+  intro hU hW heq hw
+  obtain ⟨hU₂,hW₂⟩ := auxiliary_second_deriv_memLp hn hν hU hW heq
+  exact cwz.auxiliary_estimates n l ν lam U W hn hl hν hv hs hh hU hW heq hw hU₂ hW₂
 
 set_option maxHeartbeats 800000 in
 theorem CWZ2023Inputs.prop_7_1_7_2 (cwz : CWZ2023Inputs) :
@@ -99,7 +103,8 @@ theorem CWZ2023Inputs.prop_7_1_7_2 (cwz : CWZ2023Inputs) :
     rw [mul_one]
     exact hs.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity))
   have hreg := wall_regimes cwz.hc8.1 cwz.small_cases.2 zero_le_one hν hl hs'
-  obtain ⟨J,hcont,hbound,hregJ,hwall,harm,hj,hmono,hjlow⟩ := cwz.harmonic_profile l hl
+  obtain ⟨J,hcont,hbound,hregJ,hwall,harm,hj,hmono⟩ := cwz.harmonic_profile l hl
+  have hjlow := harmonic_lower hregJ hwall harm
   have htest := harmonic_test hregJ hwall harm
   refine ⟨?_,?_,J,hcont,hbound,htest⟩
   · intro φ F hj₀ hf he hw

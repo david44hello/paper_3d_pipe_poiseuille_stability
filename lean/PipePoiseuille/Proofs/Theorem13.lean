@@ -398,7 +398,7 @@ lemma route1_step_on_interval (hCWZ : CWZ2023Inputs) {Lz : ℝ} (hLz : 0 < Lz)
 
 set_option maxHeartbeats 500000 in
 theorem theorem_1_3_proof (hCWZ : CWZ2023Inputs) :
-    ∃ cStar c0 : ℝ, 0 < cStar ∧ 0 < c0 ∧
+    ∃ cStar c0 : ℝ, c0 = 1/4 ∧ 0 < cStar ∧ 0 < c0 ∧
       ∀ (Lz : ℝ) (hLz : 0 < Lz) (_hPDE : LowInputs Lz hLz),
         c0 < (1 / 4 : ℝ) * lambda1Disk ∧
         ∃ ν0 ε1 C : ℝ, 0 < ν0 ∧ ν0 < 1 ∧ 0 < ε1 ∧ 0 < C ∧
@@ -416,7 +416,7 @@ theorem theorem_1_3_proof (hCWZ : CWZ2023Inputs) :
                   normH1Pipe Lz (nonZeroAxialR Lz (u t)) ≤ C * ν ^ (-(131 / 48 : ℝ)) * Real.exp (-μ * t) * normH1Pipe Lz u_in ∧
                   normH1Disk (zeroModeHoriz Lz (u t)) ≤ C * ν ^ (-(1 / 2 : ℝ)) * Real.exp (-(c0 * ν * t)) * normH1Pipe Lz u_in ∧
                   normH1Disk (zeroModeAxial Lz (u t)) ≤ C * ν ^ (-(3 / 2 : ℝ)) * Real.exp (-(c0 * ν * t)) * normH1Pipe Lz u_in) := by
-  refine ⟨cStarOf hCWZ, 1 / 4, cStarOf_pos hCWZ, by norm_num, ?_⟩
+  refine ⟨cStarOf hCWZ, 1 / 4, rfl, cStarOf_pos hCWZ, by norm_num, ?_⟩
   intro Lz hLz hPDE
   have hc0_eq : c0Const = (1 / 4 : ℝ) := by
     unfold c0Const; rw [min_eq_right (by linarith [hPDE.lambda1_disk_gt])]; ring

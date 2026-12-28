@@ -5,7 +5,9 @@
   "theorem_names": [
     "PipePoiseuille.theorem_1_1",
     "PipePoiseuille.theorem_1_2",
-    "PipePoiseuille.theorem_1_3"
+    "PipePoiseuille.theorem_1_3",
+    "PipePoiseuille.theorem_1_4",
+    "PipePoiseuille.theorem_1_5"
   ],
   "permitted_axioms": [
     "propext",

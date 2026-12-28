@@ -11,3 +11,9 @@ public import PipePoiseuille
 
 #check @PipePoiseuille.theorem_1_3
 #print axioms PipePoiseuille.theorem_1_3
+
+#check @PipePoiseuille.theorem_1_4
+#print axioms PipePoiseuille.theorem_1_4
+
+#check @PipePoiseuille.theorem_1_5
+#print axioms PipePoiseuille.theorem_1_5

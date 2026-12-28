@@ -160,7 +160,6 @@ def OrbitEnergy (Lz : ℝ) : Prop :=
         HasDerivAt (fun s => normL2Pipe Lz (u s) ^ 2)
           (4 * (inner ℂ p z).re - 2 * ν * normGradL2Pipe Lz (u t) ^ 2) t
 
-abbrev TimeL2 (E : Type) [NormedAddCommGroup E] := Lp (α := ℝ) E 2 volume
 abbrev SlabVector := Lp (α := ℝ × Space3) Space3 2 volume
 def fluctuation (Lz μ t : ℝ) (u : Space3 → Space3) (x : Space3) := Real.exp (μ * t) • nonZeroAxialR Lz u x
 abbrev Field := ℝ × Space3 → Space3
@@ -231,9 +230,7 @@ def lineMean (Lz : ℝ) (x : Space2) (f : Space3 → ℝ) : ℝ := Lz⁻¹ * ∫
 def ZeroStreakTrace (Lz Tmax : ℝ) (u : ℝ → Space3 → Space3) : Prop := ∀ t ∈ Set.Ioo (0 : ℝ) Tmax, ∀ x : Space2, x 0 ^ 2 + x 1 ^ 2 = 1 →
     Tendsto (lap2R (zeroModeAxial Lz (u t))) (𝓝[Disk] x) (𝓝 0)
 def weightedConvection (μ t : ℝ) (u : Space3 → Space3) (x : Space3) := Real.exp (μ * t) • advect3R u u x
-abbrev JetIndex := Option (Fin 3 × Option (Fin 3))
 abbrev PipeJet (Lz : ℝ) := PiLp 2 (fun _ : JetIndex => Lp Space3 2 (pipeMeasure Lz))
-abbrev RealFlow := ℝ → Space3 → Space3
 def jetField (f : Space3 → Space3) : JetIndex → Space3 → Space3
   | none => f
   | some (i,none) => partial3 i f

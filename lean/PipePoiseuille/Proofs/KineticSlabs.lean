@@ -35,7 +35,6 @@ lemma closedPipe_convex : Convex ℝ closedPipe := by
   change y 0 ^ 2 + y 1 ^ 2 ≤ 1 at hy
   linarith only [mul_le_mul_of_nonneg_left hx ha, mul_le_mul_of_nonneg_left hy hb, hab]
 
-def closedTube (T : ℝ) : Set (ℝ × Space3) := Ioo 0 T ×ˢ closedPipe
 
 lemma closedTube_convex (T : ℝ) : Convex ℝ (closedTube T) :=
   (convex_Ioo (0 : ℝ) T).prod closedPipe_convex
